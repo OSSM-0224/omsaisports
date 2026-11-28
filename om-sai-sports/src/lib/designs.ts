@@ -1,5 +1,3 @@
-export type DesignCategory = "sports" | "festival" | "commercial";
-
 export interface JerseyDesign {
   id: string;
   title: string;

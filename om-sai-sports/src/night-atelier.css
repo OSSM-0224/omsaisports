@@ -167,8 +167,9 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
 .clients-head h2{margin:0;font-size:clamp(2.9rem,6.2vw,6rem);line-height:.94}
 .clients-head p{max-width:340px;margin:0 0 8px;font-size:.9rem;line-height:1.65;color:#a9a29b}
 .client-marquee{margin:10px 0}
-.client-marquee span{padding:12px 20px;border:1px solid var(--line);background:rgba(247,241,233,.025);color:#d8d1c8;font:500 .92rem "Space Grotesk";letter-spacing:-.02em}
+.client-marquee span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);background:rgba(247,241,233,.025);color:#d8d1c8;font:500 .92rem "Space Grotesk";letter-spacing:-.02em}
 .client-marquee span.acronym{color:var(--ink)}
+.client-logo{height:32px;width:auto;flex:none;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.85}
 
 /* ——— Gallery ——— */
 .gallery-section{padding-top:clamp(112px,12vw,152px);border-top:1px solid var(--line)}
@@ -359,6 +360,7 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
   .clients-head h2{margin-left:0;font-size:clamp(2.7rem,12vw,4.4rem)}
   .clients-head p{margin-top:16px;font-size:.84rem}
   .client-marquee span{font-size:.82rem;padding:10px 15px}
+  .client-logo{height:26px}
   .design-grid{gap:30px 12px}
   .design-image,.design-card.tall .design-image{height:214px}
   .design-caption{display:block;position:relative;padding-right:0}

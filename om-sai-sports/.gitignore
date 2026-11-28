@@ -21,6 +21,8 @@ Thumbs.db
 # The site only needs the runtime GLB in public/models/.
 assets/model/
 *.abc
+__pycache__/
+*.pyc
 
 # Logs
 npm-debug.log*
