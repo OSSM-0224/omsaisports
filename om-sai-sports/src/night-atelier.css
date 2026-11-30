@@ -169,7 +169,8 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
 .client-marquee{margin:10px 0}
 .client-marquee span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);background:rgba(247,241,233,.025);color:#d8d1c8;font:500 .92rem "Space Grotesk";letter-spacing:-.02em}
 .client-marquee span.acronym{color:var(--ink)}
-.client-logo{height:32px;width:auto;flex:none;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.85}
+.client-logo{height:32px;width:auto;flex:none;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.85;transition:filter .5s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.client-marquee span:hover .client-logo{filter:grayscale(0) brightness(1) invert(0);opacity:1;transform:scale(1.08)}
 
 /* ——— Gallery ——— */
 .gallery-section{padding-top:clamp(112px,12vw,152px);border-top:1px solid var(--line)}

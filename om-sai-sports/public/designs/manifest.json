@@ -157,6 +157,29 @@
       ],
       "isNew": true,
       "image": "/designs/sports/sahs1.webp"
+    },
+    {
+      "id": "ryan1",
+      "title": "Ryan Sports Edition",
+      "category": "sports",
+      "tag": "Sports Jersey",
+      "image": "/designs/sports/ryan1.png",
+      "thumb": "/designs/sports/ryan1.png",
+      "accent": "#000046",
+      "silhouette": "athletic",
+      "madeFor": "Ryan",
+      "seasonYear": "2026",
+      "jerseyNumber": "01",
+      "colors": [
+        "#000046",
+        "#f4f4f4"
+      ],
+      "specs": [
+        "Sports kit",
+        "Sublimation print",
+        "Team identity"
+      ],
+      "isNew": true
     }
   ]
 }
