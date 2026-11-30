@@ -104,7 +104,6 @@ export default function DesignStageViewer({
   const introRef = useRef(0);
   const idleTimer = useRef<number | null>(null);
   const hotspotRef = useRef<HotspotId | null>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const reducedMotion = useReducedMotion();
   const canRender3D = useMemo(() => hasWebGL(), []);
@@ -492,20 +491,6 @@ export default function DesignStageViewer({
           className="dsv-stage-wrap"
           aria-label={`3D stage for ${design.title}`}
           onPointerDown={markInteraction}
-          onTouchStart={(event) => {
-            const touch = event.touches[0];
-            if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY };
-          }}
-          onTouchEnd={(event) => {
-            const start = touchStart.current;
-            const touch = event.changedTouches[0];
-            touchStart.current = null;
-            if (!start || !touch) return;
-            const dx = touch.clientX - start.x;
-            const dy = touch.clientY - start.y;
-            if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-            changeDesign(designs[(index + (dx < 0 ? 1 : -1) + designs.length) % designs.length].id);
-          }}
         >
           <div ref={stageVisualRef} className="dsv-stage-visual">
             <FloorRing madeFor={madeFor} />
