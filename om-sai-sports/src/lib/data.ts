@@ -1,4 +1,4 @@
-import type { Client, Design } from "../types";
+import type { Design } from "../types";
 import { supabase } from "./supabase";
 
 const pics = [
@@ -19,39 +19,6 @@ export const seedDesigns: Design[] = pics.map((p, i) => ({
   createdAt: new Date(Date.now() - i * 86400000).toISOString(),
   featured: i < 3,
   alt: `${titles[i]} custom sportswear design`
-}));
-
-const clientLogos: Record<string, string> = {
-  MNR: "/school/MNR-Schools-logo-horizontal.png",
-  NHPS: "/school/nhps.png",
-  "St Xavier’s": "/school/st.xaivers.png",
-  "Ryan International": "/school/Ryan%20International.png",
-  Vishwajyot: "/school/Vishwajot.png",
-  "Uran Education": "/school/Uran%20Education%20Society.png",
-  Reliance: "/school/Reliance%20foundation%20school.png",
-  Hiranandani: "/school/Hiranandani%20Trust%20School.png",
-  CCHS: "/school/CCHS.png",
-  Sterling: "/school/NCRD.png",
-  BVPT: "/school/Bharti%20Vidyapeth.png",
-  "Saraswati College": "/school/Saraswati%20college.png",
-  "SNG International School": "/school/sng%20international.png",
-  "St Mary Convent": "/school/ST%20Mary%20Vashi.png",
-  AKTC: "/school/AKTC.png",
-  "CJM Kharghar": "/school/CJM%20Kharghar.png",
-  "Empyrean School": "/school/Empyrean%20School.png",
-  "Cygnet School": "/school/Cygnet%20School.png",
-  "St Mary High School": "/school/St%20Mary%20High%20School.png",
-  "Palamuru University": "/school/PALAMURU%20UNIVERSITY.png",
-  "Narayan Group": "/school/narayan%20group.png",
-  "St Lawerence": "/school/St%20Lawerence.png",
-};
-
-const clientNames = ["MNR", "NHPS", "St Augustine", "St Xavier’s", "Ryan International", "Vishwajyot", "Apeejay", "Uran Education", "Don Bosco", "Reliance", "Hiranandani", "CCHS", "Sterling", "BVPT", "Saraswati College", "SNG International School", "Pillai College", "Cambridge", "Indo Scot", "St Mary Convent", "Higher School Alibaug", "AKTC", "CJM Kharghar", "Empyrean School", "Cygnet School", "St Mary High School", "Palamuru University", "Narayan Group", "St Lawerence"];
-
-export const clients: Client[] = clientNames.map((name, i) => ({
-  id: String(i),
-  name,
-  logoUrl: clientLogos[name],
 }));
 
 type DesignRow = {
