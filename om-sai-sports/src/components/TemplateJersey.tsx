@@ -184,20 +184,20 @@ export default function TemplateJersey({
       fabric.needsUpdate = true;
     }
 
-    // Sleeves follow the design accent; the collar/placket use the fixed
-    // colour from public/designs/settings.json.
+    // Per-design overrides win; otherwise sleeves follow the accent and the
+    // collar/placket use the fixed colour from public/designs/settings.json.
     const trim = trimMaterial.current;
     if (trim) {
-      trim.color.set(design.accent || "#ff5a24");
+      trim.color.set(design.sleeveColor || design.accent || "#ff5a24");
       trim.needsUpdate = true;
     }
 
     const collar = collarMaterial.current;
     if (collar) {
-      collar.color.set(collarColor);
+      collar.color.set(design.collarColor || collarColor);
       collar.needsUpdate = true;
     }
-  }, [texture, design.accent, collarColor]);
+  }, [texture, design.accent, design.sleeveColor, design.collarColor, collarColor]);
 
   useEffect(() => {
     if (!ready || announced.current) return;
