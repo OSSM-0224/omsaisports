@@ -1,4 +1,4 @@
-.dc-card{
+.dc-card {
   --dc: #6b0f1a;
   --dc2: #e8dcc0;
   --dc-cream: #f4efe6;
@@ -27,15 +27,25 @@
   transform: translateZ(0);
   -webkit-tap-highlight-color: transparent;
 }
-.dc-card:focus-visible{
+
+.dc-card:focus-visible {
   outline: 3px solid var(--dc-orange);
   outline-offset: 4px;
 }
-.dc-base,.dc-grain,.dc-number,.dc-stage,.dc-top,.dc-hangtag,.dc-info,.dc-info::before{
+
+.dc-base,
+.dc-grain,
+.dc-number,
+.dc-stage,
+.dc-top,
+.dc-hangtag,
+.dc-info,
+.dc-info::before {
   position: absolute;
   pointer-events: none;
 }
-.dc-base{
+
+.dc-base {
   inset: 0;
   z-index: 0;
   background: radial-gradient(
@@ -44,7 +54,8 @@
     #0c0c0d 72%
   );
 }
-.dc-grain{
+
+.dc-grain {
   inset: 0;
   z-index: 1;
   opacity: 0.06;
@@ -53,7 +64,8 @@
     url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   background-size: 160px 160px;
 }
-.dc-number{
+
+.dc-number {
   top: 6%;
   right: -4%;
   z-index: 1;
@@ -66,18 +78,21 @@
   letter-spacing: -0.06em;
   user-select: none;
 }
-.dc-stage{
+
+.dc-stage {
   inset: 12% 0 38% 0;
   z-index: 2;
 }
-.dc-jersey-wrap{
+
+.dc-jersey-wrap {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.dc-jersey{
+
+.dc-jersey {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -89,18 +104,22 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+
 /* GSAP owns the jersey transforms in DesignCard.tsx.
    Adding a CSS transform here would stack with GSAP and push the front half off-card. */
-.dc-jersey-front{
+
+.dc-jersey-front {
   z-index: 3;
   filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28));
 }
-.dc-jersey-back{
+
+.dc-jersey-back {
   z-index: 2;
   opacity: 0.95;
   filter: brightness(0.85) saturate(0.96) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.24));
 }
-.dc-jersey-composite{
+
+.dc-jersey-composite {
   height: 100%;
   width: auto;
   aspect-ratio: 2 / 3;
@@ -108,13 +127,16 @@
   background-repeat: no-repeat;
   background-size: 200% 100%;
 }
-.dc-jersey-composite.dc-jersey-front{
+
+.dc-jersey-composite.dc-jersey-front {
   background-position: 0% 50%;
 }
-.dc-jersey-composite.dc-jersey-back{
+
+.dc-jersey-composite.dc-jersey-back {
   background-position: 100% 50%;
 }
-.dc-floor{
+
+.dc-floor {
   position: absolute;
   left: 15%;
   right: 15%;
@@ -125,7 +147,8 @@
   filter: blur(2px);
   transform: translateZ(0);
 }
-.dc-sides{
+
+.dc-sides {
   position: absolute;
   top: 60px;
   left: 16px;
@@ -143,7 +166,8 @@
   text-transform: uppercase;
   pointer-events: none;
 }
-.dc-top{
+
+.dc-top {
   top: 0;
   left: 0;
   right: 0;
@@ -154,10 +178,16 @@
   gap: 12px;
   padding: 16px;
 }
-.dc-chip,.dc-arrow,.dc-view3d,.dc-spec,.dc-swatch{
+
+.dc-chip,
+.dc-arrow,
+.dc-view3d,
+.dc-spec,
+.dc-swatch {
   pointer-events: auto;
 }
-.dc-chip{
+
+.dc-chip {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
@@ -175,7 +205,8 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
-.dc-new{
+
+.dc-new {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -192,14 +223,16 @@
   transform-origin: left center;
   box-shadow: 0 6px 18px rgba(255, 90, 0, 0.28);
 }
-.dc-top-left{
+
+.dc-top-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
   min-width: 0;
 }
-.dc-arrow{
+
+.dc-arrow {
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
@@ -211,12 +244,14 @@
   background: transparent;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
-.dc-arrow svg{
+
+.dc-arrow svg {
   width: 18px;
   height: 18px;
   display: block;
 }
-.dc-hangtag{
+
+.dc-hangtag {
   top: 0;
   left: 50%;
   z-index: 4;
@@ -225,7 +260,8 @@
   margin-left: -28px;
   transform-origin: top center;
 }
-.dc-hangtag-string{
+
+.dc-hangtag-string {
   position: absolute;
   top: -18px;
   left: 50%;
@@ -233,7 +269,8 @@
   height: 24px;
   background: rgba(244, 239, 230, 0.35);
 }
-.dc-hangtag-body{
+
+.dc-hangtag-body {
   position: absolute;
   top: 4px;
   left: 0;
@@ -251,7 +288,8 @@
   letter-spacing: 0.12em;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
 }
-.dc-hangtag-hole{
+
+.dc-hangtag-hole {
   position: absolute;
   top: 2px;
   left: 50%;
@@ -262,14 +300,16 @@
   background: #0c0c0d;
   box-shadow: 0 0 0 2px rgba(244, 239, 230, 0.9);
 }
-.dc-info{
+
+.dc-info {
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 5;
   padding: 56px 18px 20px;
 }
-.dc-info::before{
+
+.dc-info::before {
   content: "";
   left: 0;
   right: 0;
@@ -278,7 +318,8 @@
   z-index: -1;
   background: linear-gradient(180deg, rgba(12, 12, 13, 0) 0%, rgba(12, 12, 13, 0.92) 48%, rgba(12, 12, 13, 0.98) 100%);
 }
-.dc-meta{
+
+.dc-meta {
   font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
   font-size: 11px;
   line-height: 1;
@@ -288,7 +329,8 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
-.dc-title{
+
+.dc-title {
   margin: 10px 0 0;
   max-width: 14ch;
   font-family: "Space Grotesk", sans-serif;
@@ -304,14 +346,16 @@
   text-wrap: balance;
   hyphens: auto;
 }
-.dc-specs{
+
+.dc-specs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 12px;
   min-height: 28px;
 }
-.dc-spec{
+
+.dc-spec {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -326,27 +370,31 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
-.dc-bottom{
+
+.dc-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: 14px;
 }
-.dc-swatches{
+
+.dc-swatches {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
 }
-.dc-swatch{
+
+.dc-swatch {
   width: 14px;
   height: 14px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
   flex: 0 0 auto;
 }
-.dc-view3d{
+
+.dc-view3d {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -366,34 +414,48 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
-.dc-view3d::before{
+
+.dc-view3d::before {
   content: "";
   position: absolute;
   inset: -6px -4px;
 }
-.dc-card:hover .dc-arrow,.dc-card:focus-visible .dc-arrow{
+
+.dc-card:hover .dc-arrow,
+.dc-card:focus-visible .dc-arrow {
   background: var(--dc-orange);
   border-color: var(--dc-orange);
   color: #0c0c0d;
 }
-.dc-card:hover .dc-view3d,.dc-card:focus-visible .dc-view3d,.dc-view3d:hover{
+
+.dc-card:hover .dc-view3d,
+.dc-card:focus-visible .dc-view3d,
+.dc-view3d:hover {
   background: var(--dc-orange);
   border-color: var(--dc-orange);
   color: #0c0c0d;
 }
-@media (max-width: 360px) {.dc-top{
+
+@media (max-width: 360px) {
+  .dc-top {
     padding: 14px;
   }
-.dc-info{
+  .dc-info {
     padding: 52px 14px 16px;
   }
-.dc-chip{
+  .dc-chip {
     font-size: 11px;
     padding: 7px 10px;
   }
-.dc-view3d{
+  .dc-view3d {
     padding: 0 12px;
-  }}
-@media (prefers-reduced-motion: reduce) {.dc-arrow,.dc-view3d,.dc-card{
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-arrow,
+  .dc-view3d,
+  .dc-card {
     transition: none !important;
-  }}
+  }
+}

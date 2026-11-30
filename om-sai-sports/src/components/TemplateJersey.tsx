@@ -8,7 +8,7 @@ import type { SpinState } from "../lib/spin";
 import { DEFAULT_COLLAR_COLOR, getCollarColor } from "../lib/showcaseSettings";
 
 // The Blender-authored template with the collar/placket already on its own
-// material. This is the corrected normal-sleeves posture exported from the cache.
+// material. Keep the original filename so it is easy to swap from assets/model.
 const TEMPLATE_URL = "/models/3D%20Mockup%20normal%20sleeves%20animation.glb";
 const MODEL_HEIGHT = 3.3;
 
