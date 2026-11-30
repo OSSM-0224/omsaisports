@@ -1,19 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./features/hero/Hero";
-import Gallery from "./features/gallery/Gallery";
-import Clients from "./sections/Clients";
-import Story from "./sections/Story";
-import Process from "./sections/Process";
-import Facts from "./sections/Facts";
-import Journal from "./sections/Journal";
-import Contact from "./sections/Contact";
+import UnderConstruction from "./sections/UnderConstruction";
 import Footer from "./sections/Footer";
 import Admin from "./features/admin/Admin";
 import DesignDetail from "./features/design/DesignDetail";
-import { getDesigns } from "./lib/data";
-import type { Design } from "./types";
 
 const DesignShowcase = lazy(() => import("./components/DesignShowcase"));
 
@@ -35,14 +27,8 @@ function ShowcasePage() {
 
 function Home() {
   const { search } = useLocation();
-  const [designs, setDesigns] = useState<Design[]>([]);
-  useEffect(() => {
-    let active = true;
-    getDesigns().then((next) => { if (active) setDesigns(next); }).catch(() => {});
-    return () => { active = false; };
-  }, []);
   if (new URLSearchParams(search).get("mode") === "designs") return <ShowcasePage />;
-  return <><Navbar /><main><Hero /><Clients /><Gallery designs={designs} /><Story /><Process /><Facts /><Journal designs={designs} /><Contact /></main><Footer /></>;
+  return <><Navbar /><main><Hero /><UnderConstruction /></main><Footer /></>;
 }
 
 function HashScroll() {
