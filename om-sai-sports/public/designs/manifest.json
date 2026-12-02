@@ -12,15 +12,8 @@
       "madeFor": "SLHS",
       "seasonYear": "2026",
       "jerseyNumber": "24",
-      "colors": [
-        "#8d2438",
-        "#e8dcc0"
-      ],
-      "specs": [
-        "Polo collar",
-        "Raglan sleeves",
-        "Sublimation print"
-      ]
+      "colors": ["#8d2438", "#e8dcc0"],
+      "specs": ["Polo collar", "Raglan sleeves", "Sublimation print"]
     },
     {
       "id": "ganpati1",
@@ -34,15 +27,8 @@
       "madeFor": "Ganpati Utsav",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#000828",
-        "#f4efe6"
-      ],
-      "specs": [
-        "Festival edition",
-        "Sublimation print",
-        "Custom artwork"
-      ]
+      "colors": ["#000828", "#f4efe6"],
+      "specs": ["Festival edition", "Sublimation print", "Custom artwork"]
     },
     {
       "id": "nhps1",
@@ -56,15 +42,8 @@
       "madeFor": "NHPS",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#8da8c1",
-        "#0d1533"
-      ],
-      "specs": [
-        "Sports kit",
-        "Sublimation print",
-        "Team identity"
-      ],
+      "colors": ["#8da8c1", "#0d1533"],
+      "specs": ["Sports kit", "Sublimation print", "Team identity"],
       "isNew": true
     },
     {
@@ -72,22 +51,15 @@
       "title": "BVPT Sports Edition",
       "category": "sports",
       "tag": "Sports Jersey",
-      "image": "/designs/sports/bvpt1.webp",
+      "image": "/designs/sports/bvpt1.png",
       "thumb": "/thumbnails/bvpt1.webp",
       "accent": "#03707c",
       "silhouette": "athletic",
       "madeFor": "BVPT",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#03707c",
-        "#f4efe6"
-      ],
-      "specs": [
-        "Sports kit",
-        "Sublimation print",
-        "Team identity"
-      ],
+      "colors": ["#03707c", "#f4efe6"],
+      "specs": ["Sports kit", "Sublimation print", "Team identity"],
       "isNew": true
     },
     {
@@ -102,15 +74,8 @@
       "madeFor": "Devi Utsav",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#ffffff",
-        "#d4a017"
-      ],
-      "specs": [
-        "Festival edition",
-        "Sublimation print",
-        "Custom artwork"
-      ]
+      "colors": ["#ffffff", "#d4a017"],
+      "specs": ["Festival edition", "Sublimation print", "Custom artwork"]
     },
     {
       "id": "devi2",
@@ -124,15 +89,8 @@
       "madeFor": "Devi Utsav",
       "seasonYear": "2026",
       "jerseyNumber": "02",
-      "colors": [
-        "#e3f9c8",
-        "#0c0c0d"
-      ],
-      "specs": [
-        "Festival edition",
-        "Sublimation print",
-        "Custom artwork"
-      ],
+      "colors": ["#e3f9c8", "#0c0c0d"],
+      "specs": ["Festival edition", "Sublimation print", "Custom artwork"],
       "isNew": true
     },
     {
@@ -146,15 +104,8 @@
       "madeFor": "SAHS",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#c0c0c0",
-        "#002080"
-      ],
-      "specs": [
-        "Sports kit",
-        "Sublimation print",
-        "Team identity"
-      ],
+      "colors": ["#c0c0c0", "#002080"],
+      "specs": ["Sports kit", "Sublimation print", "Team identity"],
       "isNew": true,
       "image": "/designs/sports/sahs1.webp"
     },
@@ -172,15 +123,8 @@
       "madeFor": "Ryan",
       "seasonYear": "2026",
       "jerseyNumber": "01",
-      "colors": [
-        "#000046",
-        "#f4f4f4"
-      ],
-      "specs": [
-        "Sports kit",
-        "Sublimation print",
-        "Team identity"
-      ],
+      "colors": ["#000046", "#f4f4f4"],
+      "specs": ["Sports kit", "Sublimation print", "Team identity"],
       "isNew": true
     }
   ]

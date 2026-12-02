@@ -11,6 +11,9 @@ import { DEFAULT_COLLAR_COLOR, getCollarColor } from "../lib/showcaseSettings";
 // material. Keep the original filename so it is easy to swap from assets/model.
 const TEMPLATE_URL = "/models/3D%20Mockup%20normal%20sleeves%20animation.glb";
 const MODEL_HEIGHT = 3.3;
+// The fabric can be split across more than one mesh (body, placket, ...).
+// Every material with one of these names receives the active design texture.
+const FABRIC_MATERIALS = ["Main Design", "JerseyFabric", "Front"];
 
 useGLTF.preload(TEMPLATE_URL);
 
@@ -80,7 +83,7 @@ export default function TemplateJersey({
   const group = useRef<THREE.Group>(null);
   const pivot = useRef<THREE.Group>(null);
   const announced = useRef(false);
-  const fabricMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
+  const fabricMaterials = useRef<THREE.MeshStandardMaterial[]>([]);
   const trimMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const collarMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const placeholder = useRef<{ map: THREE.Texture | null; color: THREE.Color } | null>(null);
@@ -106,6 +109,7 @@ export default function TemplateJersey({
 
   useEffect(() => {
     const owned: THREE.Material[] = [];
+    const fabrics: THREE.MeshStandardMaterial[] = [];
 
     scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
@@ -114,15 +118,20 @@ export default function TemplateJersey({
       const clones = list.map((material) => {
         const clone = material.clone();
         owned.push(clone);
+        if (
+          clone instanceof THREE.MeshStandardMaterial &&
+          (object.name === "MainJersey" || FABRIC_MATERIALS.includes(clone.name))
+        ) {
+          fabrics.push(clone);
+        }
         return clone;
       });
       object.material = Array.isArray(original) ? clones : clones[0];
     });
 
-    const fabric = findMaterial(scene, ["MainJersey"], ["Main Design", "JerseyFabric", "Front"]);
-    fabricMaterial.current = fabric;
-    placeholder.current = fabric
-      ? { map: fabric.map, color: fabric.color.clone() }
+    fabricMaterials.current = fabrics;
+    placeholder.current = fabrics[0]
+      ? { map: fabrics[0].map, color: fabrics[0].color.clone() }
       : null;
     trimMaterial.current = findMaterial(
       scene,
@@ -137,7 +146,7 @@ export default function TemplateJersey({
 
     return () => {
       for (const material of owned) material.dispose();
-      fabricMaterial.current = null;
+      fabricMaterials.current = [];
       trimMaterial.current = null;
       collarMaterial.current = null;
       placeholder.current = null;
@@ -174,8 +183,7 @@ export default function TemplateJersey({
   }, [design.image, anisotropy]);
 
   useEffect(() => {
-    const fabric = fabricMaterial.current;
-    if (fabric) {
+    for (const fabric of fabricMaterials.current) {
       // While a new texture loads, fall back to the template's own placeholder
       // instead of holding a texture that the cache may have disposed.
       fabric.map = texture ?? placeholder.current?.map ?? null;
