@@ -16,12 +16,12 @@ function StitchDiagram() {
         aria-hidden="true"
         focusable="false"
       >
-        <rect x="0.75" y="0.75" width="418.5" height="298.5" stroke="rgba(247,241,233,.14)" />
+        <rect x="0.75" y="0.75" width="418.5" height="298.5" stroke="var(--line)" />
 
         {/* A flat jersey panel, drawn as a cutting-room schematic. */}
         <path
           d="M103 70 L154 52 Q210 86 266 52 L317 70 L344 112 L313 132 L303 112 L303 236 Q210 254 117 236 L117 112 L107 132 L76 112 Z"
-          stroke="#F7F1E9"
+          stroke="var(--ink)"
           strokeWidth="1.5"
         />
 
@@ -29,34 +29,34 @@ function StitchDiagram() {
         <path
           className="uc-seam-live"
           d="M117 112 H303"
-          stroke="#FF5A00"
+          stroke="var(--accent)"
           strokeWidth="2.5"
           strokeDasharray="11 8"
         />
         <path
           d="M129 236 H291"
-          stroke="rgba(247,241,233,.32)"
+          stroke="var(--line)"
           strokeWidth="1.5"
           strokeDasharray="5 8"
         />
 
         {/* Needle, eye first, with a loose thread behind it. */}
         <g transform="rotate(-20 303 112)">
-          <path d="M303 112 L371 69" stroke="#F7F1E9" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M371 69 L379 63" stroke="#FF5A00" strokeWidth="3.5" strokeLinecap="round" />
-          <ellipse cx="307" cy="110" rx="4.5" ry="2.6" stroke="#FF5A00" strokeWidth="1.5" transform="rotate(-31 307 110)" />
+          <path d="M303 112 L371 69" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M371 69 L379 63" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="307" cy="110" rx="4.5" ry="2.6" stroke="var(--accent)" strokeWidth="1.5" transform="rotate(-31 307 110)" />
         </g>
         <path
           d="M303 112 C327 146 299 174 337 200 C368 222 350 249 388 262"
-          stroke="#FF5A00"
+          stroke="var(--accent)"
           strokeWidth="1.5"
           strokeDasharray="2 7"
           strokeLinecap="round"
         />
 
-        <circle cx="88" cy="88" r="3" fill="#FF5A00" />
-        <circle cx="332" cy="222" r="3" fill="#F7F1E9" />
-        <text x="103" y="278" fill="#8F8880" fontFamily="'Space Grotesk', sans-serif" fontSize="9" letterSpacing="2.2">
+        <circle cx="88" cy="88" r="3" fill="var(--accent)" />
+        <circle cx="332" cy="222" r="3" fill="var(--ink)" />
+        <text x="103" y="278" fill="var(--muted)" fontFamily="'Space Grotesk', sans-serif" fontSize="9" letterSpacing="2.2">
           SEAM 01 / IN PROGRESS
         </text>
       </svg>

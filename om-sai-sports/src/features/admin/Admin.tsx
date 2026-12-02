@@ -9,6 +9,7 @@ import type { SiteSettings } from "../../lib/siteSettings";
 import { HeroBackground } from "../hero/HeroBackground";
 import type { Category, Design } from "../../types";
 import { Film, Image as ImageIcon, LogOut, Plus, Save, Trash2, Upload } from "lucide-react";
+import ThemeToggle from "../../components/theme/ThemeToggle";
 
 const categories: Category[] = ["School", "College", "Club", "Cricket", "Football", "Kabaddi", "Running", "Custom"];
 const emptyForm = { title: "", category: "School" as Category, description: "", alt: "" };
@@ -222,6 +223,7 @@ export default function Admin() {
   if (!session) {
     return (
       <main className="admin-page">
+        <ThemeToggle floating />
         <div className="admin-box">
           <a className="admin-brand" href="/" aria-label="OM SAI SPORTS — home">
             <img src="/brand/oss-logo-full.png" alt="OM SAI SPORTS" width="760" height="453" />
@@ -242,6 +244,7 @@ export default function Admin() {
 
   return (
     <main className="admin-page">
+      <ThemeToggle floating />
       <div className="admin-dashboard">
         <header>
           <div><span className="eyebrow">OM SAI SPORTS / PRIVATE</span><h1>Design desk.</h1></div>

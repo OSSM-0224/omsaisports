@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowUpRight, X } from "lucide-react";
+import ThemeToggle from "./theme/ThemeToggle";
 
 const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "919999999999";
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
@@ -286,19 +287,22 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <button
-            ref={triggerRef}
-            className="pill-menu"
-            type="button"
-            data-cursor="OPEN"
-            onClick={openMenu}
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            aria-controls="site-menu"
-          >
-            <span>Menu</span>
-            <span className="pill-menu-dots" aria-hidden="true"><i /><i /><i /><i /></span>
-          </button>
+          <div className="pill-actions">
+            <ThemeToggle />
+            <button
+              ref={triggerRef}
+              className="pill-menu"
+              type="button"
+              data-cursor="OPEN"
+              onClick={openMenu}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-controls="site-menu"
+            >
+              <span>Menu</span>
+              <span className="pill-menu-dots" aria-hidden="true"><i /><i /><i /><i /></span>
+            </button>
+          </div>
 
           <span
             className="pill-progress"

@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import "../design-showcase.css";
 import { getDesigns, type JerseyDesign } from "../lib/designs";
 import DesignCard, { type DesignCardDesign } from "./DesignCard";
+import ThemeToggle from "./theme/ThemeToggle";
 
 const Design3DModal = lazy(() => import("./Design3DModal"));
 
@@ -141,9 +142,12 @@ export default function DesignShowcase() {
             <a className="pill-link" data-text="Archive" href="/designs"><span>Archive</span></a>
             <a className="pill-link" data-text="Contact" href={ORDER_HREF}><span>Contact</span></a>
           </nav>
-          <a className="pill-menu" href={ORDER_HREF}>
-            <span>Order Jersey</span>
-          </a>
+          <div className="pill-actions">
+            <ThemeToggle />
+            <a className="pill-menu" href={ORDER_HREF}>
+              <span>Order Jersey</span>
+            </a>
+          </div>
         </div>
       </header>
 

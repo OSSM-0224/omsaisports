@@ -1,0 +1,704 @@
+/* ══════════════════════════════════════════════════════════════
+   TOPSTITCH THEME SYSTEM
+   Light / dark tokens, the theme toggle and the GSAP cloth switch.
+   Loaded after night-atelier.css so it can paint the light world.
+   ══════════════════════════════════════════════════════════════ */
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) {
+  --bg: #f2ece2;
+  --surface: #e9e1d4;
+  --ink: #16120f;
+  --accent: #e14b00;
+  --accent-ink: #0c0c0d;
+  --muted: #6b6258;
+  --line: rgba(22, 18, 15, 0.16);
+  --fg: var(--ink);
+  --thread: var(--accent);
+  --shadow: rgba(22, 18, 15, 0.38);
+  color-scheme: light;
+  background: var(--bg);
+  scrollbar-color: #c9bcaa var(--bg);
+}
+
+/* The clone can be either theme, whichever way we are switching. */
+.stitch-overlay[data-theme="dark"] {
+  --bg: #0c0c0d;
+  --surface: #121112;
+  --ink: #f7f1e9;
+  --accent: #ff5a00;
+  --accent-ink: #0c0c0d;
+  --muted: #a9a29b;
+  --line: rgba(247, 241, 233, 0.14);
+  --fg: var(--ink);
+  --thread: var(--accent);
+  --shadow: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ——— Toggle ——— */
+.pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:hover::after {
+  border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  opacity: 0.55;
+}
+
+.theme-toggle:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle--floating {
+  position: fixed;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  right: 18px;
+  z-index: 60;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (max-width: 700px) {
+  .theme-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .theme-toggle--floating {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: 14px;
+  }
+}
+
+/* ——— Stitch overlay ——— */
+.stitch-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9990;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+  color: var(--ink);
+  will-change: clip-path;
+  contain: paint;
+}
+
+.stitch-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.stitch-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9991;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch-overlay,
+  .stitch-canvas {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT WORLD
+   Undo the dark-only surfaces from night-atelier.css while keeping
+   the layout tweaks. Panels that are meant to be dark (menu, contact,
+   the 3D viewer, the archive preview) keep their own token scope.
+   ══════════════════════════════════════════════════════════════ */
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) input:-webkit-autofill,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) textarea:-webkit-autofill,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+}
+
+/* Buttons */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-outline {
+  border-color: rgba(22, 18, 15, 0.22);
+  background: rgba(22, 18, 15, 0.025);
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-outline:hover {
+  background: rgba(22, 18, 15, 0.06);
+  border-color: rgba(22, 18, 15, 0.4);
+  box-shadow: 0 8px 20px rgba(22, 18, 15, 0.08);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-orange {
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px rgba(225, 75, 0, 0.2);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-orange:hover {
+  background: #f05a0e;
+}
+
+/* Navigation */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(250, 246, 240, 0.74) 54%,
+    rgba(255, 255, 255, 0.64)
+  );
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 18, 15, 0.05),
+    0 16px 38px rgba(22, 18, 15, 0.12), 0 2px 8px rgba(22, 18, 15, 0.05);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill::after {
+  border-color: rgba(22, 18, 15, 0.055);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill.is-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.97),
+    rgba(250, 246, 240, 0.92)
+  );
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 18, 15, 0.05),
+    0 18px 42px rgba(22, 18, 15, 0.15), 0 3px 10px rgba(22, 18, 15, 0.06);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .brand-sub {
+  color: #6b6258;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link {
+  color: #5c534b;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link:hover,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link[aria-current] {
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 8px 18px rgba(22, 18, 15, 0.18);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu:hover {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 22px rgba(22, 18, 15, 0.24);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu-dots {
+  background: rgba(12, 12, 13, 0.14);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu:hover .pill-menu-dots {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The full-screen menu stays a dark atelier card. */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .menu-dialog {
+  --bg: #0c0c0d;
+  --ink: #f7f1e9;
+  --muted: #a9a29b;
+  --line: rgba(247, 241, 233, 0.14);
+  --accent-ink: #0c0c0d;
+  color: #f7f1e9;
+}
+
+/* Hero */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .eyebrow-chip {
+  color: #6b6258;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-lede span:first-child {
+  color: #2b241e;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-lede span:last-child {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .latest-sticker {
+  box-shadow: 4px 5px 0 rgba(22, 18, 15, 0.94);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-scroll-cue,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-counter {
+  color: var(--muted);
+}
+
+/* Clients */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .clients-section {
+  background: #ece4d8;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .clients-head p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .section-head > p {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-marquee span {
+  border-color: var(--line);
+  background: rgba(22, 18, 15, 0.025);
+  color: #3f3831;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-marquee span.acronym {
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-logo {
+  filter: grayscale(1) brightness(0);
+  opacity: 0.64;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-marquee span:hover .client-logo {
+  filter: grayscale(0) brightness(1) invert(0);
+  opacity: 1;
+}
+
+/* Gallery / archive cards on the home surface */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .gallery-section {
+  border-top-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .archive-count,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .search,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-caption span,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related-card span {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter {
+  color: #5c534b;
+  border-color: var(--line);
+  background: rgba(22, 18, 15, 0.015);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter:hover {
+  background: rgba(22, 18, 15, 0.06);
+  color: var(--ink);
+  border-color: rgba(22, 18, 15, 0.28);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter.active,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter.active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .search input {
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-image,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related-card img {
+  background: #e3d9c9;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .image-open {
+  background: rgba(242, 236, 226, 0.9);
+  color: var(--ink);
+  border-color: rgba(22, 18, 15, 0.16);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .empty-state {
+  border-color: var(--line);
+  background: rgba(22, 18, 15, 0.02);
+}
+
+/* Story */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-copy p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .timeline {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-photo {
+  background: #e3d9c9;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-photo:after {
+  background: linear-gradient(
+    to top,
+    rgba(242, 236, 226, 0.55),
+    transparent 45%
+  );
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-photo figcaption {
+  color: #f7f1e9;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .signature {
+  color: var(--ink);
+}
+
+/* Process */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-card > span {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art {
+  background: #f4eee4;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-2 {
+  background: #efe7da;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-3 {
+  background: #ece3d5;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-4 {
+  background: #f1eadf;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-card:hover .step-art {
+  background: #f8f2e8;
+  border-color: rgba(225, 75, 0, 0.36);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-card p {
+  color: var(--muted);
+}
+
+/* Facts */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .facts-section {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .fact span {
+  color: var(--muted);
+}
+
+/* Journal */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .journal-card img {
+  background: #e3d9c9;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .journal-card > span {
+  color: var(--muted);
+}
+
+/* Contact stays a dark, inverse band. */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-section {
+  --ink: #f7f1e9;
+  --muted: #a9a29b;
+  --line: rgba(247, 241, 233, 0.14);
+  --accent-ink: #0c0c0d;
+  background: #0b0a09;
+  color: var(--ink);
+  border-top-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-section h2,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-details a,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-details span {
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-section p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form label {
+  color: #a9a29b;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form input,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form textarea {
+  color: var(--ink);
+  border-bottom-color: rgba(247, 241, 233, 0.24);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form input::placeholder,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form textarea::placeholder,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .contact-form small {
+  color: #8f8880;
+}
+
+/* Footer */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer {
+  background: #ece4d8;
+  border-top-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer p {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer > div a {
+  color: #3f3831;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer > small {
+  color: #6b6258;
+  border-top-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer-brand img {
+  filter: drop-shadow(0 10px 24px rgba(22, 18, 15, 0.14));
+}
+
+/* Lightbox */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-content {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 44px 110px rgba(22, 18, 15, 0.45);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-info p {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-close:hover,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-arrow:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Design detail */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-media {
+  background: #e3d9c9;
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-tag {
+  color: #f7f1e9;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-copy > p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-note {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-meta,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-meta div {
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-meta dt,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-loading {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-meta dd,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related-card h3 {
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related-card img {
+  border-color: var(--line);
+}
+
+/* Admin */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-box {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 34px 90px rgba(22, 18, 15, 0.16);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-box p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-upload > p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-list small,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-hero-note,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .upload-drop span {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-box input,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields input,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields select,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields textarea {
+  background: #f6f0e6;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-upload,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-hero,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-list > div {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-switch-track {
+  background: #cfc4b5;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-list button {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-list button:hover {
+  color: var(--accent);
+}
+
+/* Under construction */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-meta,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-kicker,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-lede,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-diagram-foot,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-orders-head,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-num,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-state,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-footnote {
+  color: var(--muted);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order:hover {
+  background: rgba(22, 18, 15, 0.03);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-track {
+  border-top-color: rgba(22, 18, 15, 0.22);
+}
+
+/* Archive (DesignShowcase) surfaces */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-site .button-outline {
+  border-color: rgba(22, 18, 15, 0.24);
+  background: rgba(22, 18, 15, 0.04);
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-site .button-outline:hover {
+  border-color: var(--accent);
+  background: rgba(225, 75, 0, 0.1);
+  color: var(--ink);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-card {
+  background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(22, 18, 15, 0.06) 44%,
+      transparent 68%
+    ),
+    radial-gradient(
+      120% 80% at 50% 28%,
+      rgba(225, 75, 0, 0.14),
+      #e7ded1 72%
+    );
+  background-size: 220% 100%, 100% 100%;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-state {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 18, 15, 0.035),
+    rgba(22, 18, 15, 0.01)
+  );
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-order-band {
+  background: radial-gradient(
+      70% 120% at 100% 0%,
+      rgba(225, 75, 0, 0.14),
+      transparent 65%
+    ),
+    #ece4d8;
+}
+
+/* The archive preview modal and the 3D stage stay dark on purpose. */
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-dialog {
+  --ds-ink: #f7f1e9;
+  --ds-muted: #a9a29b;
+  --ds-line: rgba(247, 241, 233, 0.14);
+  --ds-bg: #0c0c0d;
+  --ds-surface: #121010;
+  --ink: #f7f1e9;
+  --muted: #a9a29b;
+  --line: rgba(247, 241, 233, 0.14);
+  --accent-ink: #0c0c0d;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-icon-btn {
+  border-color: rgba(247, 241, 233, 0.16);
+  background: rgba(12, 12, 13, 0.45);
+  color: #f7f1e9;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-icon-btn:hover {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: #0c0c0d;
+}

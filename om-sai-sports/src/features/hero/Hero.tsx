@@ -4,6 +4,7 @@ import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 import { HeroBackground } from "./HeroBackground.tsx";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
 import type { SiteSettings } from "../../lib/siteSettings";
+import { useTheme } from "../../components/theme/ThemeProvider";
 
 const counterValues = ["01", "02", "03", "04", "05"];
 
@@ -26,6 +27,7 @@ const SCULPTURE_TWEAKS = {
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const { theme } = useTheme();
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
   const [activeCard, setActiveCard] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -101,7 +103,7 @@ export default function Hero() {
       className={`hero${scrolled ? " is-scrolled" : ""}`}
       ref={heroRef}
     >
-      <HeroBackground settings={settings} appearance="dark" />
+      <HeroBackground settings={settings} appearance={theme} />
       <div className="hero-copy">
         <h1>
           <span>WE DRESS</span>
@@ -157,11 +159,11 @@ export default function Hero() {
           mobileSrc="/HeroSectionbackgrounImage.png"
           mobileDarkSrc="/HeroSectionbackgrounImage.png"
           imageAlt="OM SAI SPORTS custom jersey collection in a liquid particle wall"
-          theme="dark"
-          background="#0C0C0D"
+          theme={theme}
+          background={theme === "dark" ? "#0C0C0D" : "#F2ECE2"}
           darkBackground="#0C0C0D"
-          textColor="#F7F1E9"
-          accentColor="#FF5A00"
+          textColor={theme === "dark" ? "#F7F1E9" : "#16120F"}
+          accentColor={theme === "dark" ? "#FF5A00" : "#E14B00"}
           headingFont="'Space Grotesk', 'DM Sans', sans-serif"
           accentFont="'Space Grotesk', 'DM Sans', sans-serif"
           bodyFont="'DM Sans', sans-serif"
