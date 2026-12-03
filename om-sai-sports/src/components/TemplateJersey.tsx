@@ -5,10 +5,14 @@ import * as THREE from "three";
 import type { JerseyDesign } from "../lib/designs";
 import { loadDesignTexture } from "../lib/designTextures";
 import type { SpinState } from "../lib/spin";
-import { DEFAULT_COLLAR_COLOR, getCollarColor } from "../lib/showcaseSettings";
+import {
+  DEFAULT_COLLAR_COLOR,
+  getShowcaseColors,
+  type ShowcaseColors,
+} from "../lib/showcaseSettings";
 
-// The Blender-authored template with the collar/placket already on its own
-// material. Keep the original filename so it is easy to swap from assets/model.
+// The Blender-authored template with the sleeves, collar and placket each on
+// their own material. Keep the original filename so it is easy to swap from assets/model.
 const TEMPLATE_URL = "/models/3D%20Mockup%20normal%20sleeves%20animation.glb";
 const MODEL_HEIGHT = 3.3;
 // The fabric can be split across more than one mesh (body, placket, ...).
@@ -86,15 +90,16 @@ export default function TemplateJersey({
   const fabricMaterials = useRef<THREE.MeshStandardMaterial[]>([]);
   const trimMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const collarMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
+  const placketMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const placeholder = useRef<{ map: THREE.Texture | null; color: THREE.Color } | null>(null);
   const anisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
 
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const [ready, setReady] = useState(false);
-  const [collarColor, setCollarColor] = useState(DEFAULT_COLLAR_COLOR);
+  const [showcaseColors, setShowcaseColors] = useState<ShowcaseColors | null>(null);
 
   useEffect(() => {
-    getCollarColor().then(setCollarColor);
+    getShowcaseColors().then(setShowcaseColors);
   }, []);
 
   const { scene: sourceScene } = useGLTF(TEMPLATE_URL);
@@ -143,12 +148,14 @@ export default function TemplateJersey({
       ["CollarTrim"],
       ["Collar Colour", "CollarTrim"],
     );
+    placketMaterial.current = findMaterial(scene, ["Placket"], ["Placket"]);
 
     return () => {
       for (const material of owned) material.dispose();
       fabricMaterials.current = [];
       trimMaterial.current = null;
       collarMaterial.current = null;
+      placketMaterial.current = null;
       placeholder.current = null;
     };
   }, [scene]);
@@ -193,7 +200,8 @@ export default function TemplateJersey({
     }
 
     // Per-design overrides win; otherwise sleeves follow the accent and the
-    // collar/placket use the fixed colour from public/designs/settings.json.
+    // collar/placket use the colours from public/designs/settings.json. The
+    // placket inherits the collar unless it has been assigned its own colour.
     const trim = trimMaterial.current;
     if (trim) {
       trim.color.set(design.sleeveColor || design.accent || "#ff5a24");
@@ -202,10 +210,30 @@ export default function TemplateJersey({
 
     const collar = collarMaterial.current;
     if (collar) {
-      collar.color.set(design.collarColor || collarColor);
+      collar.color.set(
+        design.collarColor || showcaseColors?.collarColor || DEFAULT_COLLAR_COLOR,
+      );
       collar.needsUpdate = true;
     }
-  }, [texture, design.accent, design.sleeveColor, design.collarColor, collarColor]);
+
+    const placket = placketMaterial.current;
+    if (placket) {
+      placket.color.set(
+        design.placketColor ||
+          design.collarColor ||
+          showcaseColors?.placketColor ||
+          DEFAULT_COLLAR_COLOR,
+      );
+      placket.needsUpdate = true;
+    }
+  }, [
+    texture,
+    design.accent,
+    design.sleeveColor,
+    design.collarColor,
+    design.placketColor,
+    showcaseColors,
+  ]);
 
   useEffect(() => {
     if (!ready || announced.current) return;

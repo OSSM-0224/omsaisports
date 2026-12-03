@@ -8,6 +8,7 @@ export interface JerseyDesign {
   accent?: string;
   sleeveColor?: string;
   collarColor?: string;
+  placketColor?: string;
   silhouette?: "athletic" | "oversized" | "polo";
   madeFor?: string;
   seasonYear?: string;
