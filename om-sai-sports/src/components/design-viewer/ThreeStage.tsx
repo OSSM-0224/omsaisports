@@ -237,7 +237,7 @@ function Scene({
   });
 
   const handleModelClick = (event: ThreeEvent<MouseEvent>) => {
-    if (!import.meta.env.DEV) return;
+    if (process.env.NODE_ENV === "production") return;
     event.stopPropagation();
     const group = jerseyGroup.current;
     const local = group ? group.worldToLocal(scratch.copy(event.point)) : event.point;

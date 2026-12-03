@@ -1,0 +1,198 @@
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import Providers from "./providers";
+import { BRAND } from "@/lib/config";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
+
+import "../styles.css";
+import "../night-atelier.css";
+import "../topstitch.css";
+import "../design-showcase.css";
+import "../components/design-card.css";
+import "../components/design-viewer/viewer.css";
+
+const ogImage = "/HeroSectionbackgrounImage.png";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: "OM SAI SPORTS — Jerseys with a story",
+    template: `%s — ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "custom jerseys Navi Mumbai",
+    "school jerseys",
+    "college jerseys",
+    "club sportswear",
+    "cricket jerseys",
+    "football jerseys",
+    "teamwear manufacturer",
+    "OM SAI SPORTS",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "sports",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: SITE_NAME,
+    title: "OM SAI SPORTS — Jerseys with a story",
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: ogImage,
+        alt: "OM SAI SPORTS custom jersey collection",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OM SAI SPORTS — Jerseys with a story",
+    description: SITE_DESCRIPTION,
+    images: [ogImage],
+  },
+  icons: {
+    icon: [{ url: "/favicon.png", sizes: "64x64", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F2ECE2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0C0D" },
+  ],
+};
+
+const themeInitScript = `(function(){try{var t=localStorage.getItem("oss-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}}catch(e){}})();`;
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": absoluteUrl("/#business"),
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: absoluteUrl("/brand/oss-shield.png"),
+  description: SITE_DESCRIPTION,
+  foundingDate: String(BRAND.foundedYear),
+  founder: {
+    "@type": "Person",
+    name: BRAND.founder,
+  },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BRAND.address,
+    addressLocality: "Navi Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "410206",
+    addressCountry: "IN",
+  },
+  areaServed: BRAND.region,
+  telephone: BRAND.phoneDisplay,
+  email: BRAND.email,
+  sameAs: [BRAND.instagramUrl],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/cursor/cursor.css" />
+      </head>
+      <body>
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+        <canvas className="cursor-thread" id="cursor-thread" aria-hidden="true" />
+        <div className="cursor" id="cursor" aria-hidden="true">
+          <div className="cursor__shirt" id="cursor-shirt">
+            <div className="cursor__float" id="cursor-float">
+              <img
+                className="cursor__image cursor__sleeve cursor__sleeve--left"
+                id="cursor-sleeve-left"
+                src="/cursor/jersey-sleeve-left.png"
+                width="400"
+                height="375"
+                alt=""
+                draggable={false}
+              />
+              <img
+                className="cursor__image cursor__sleeve cursor__sleeve--right"
+                id="cursor-sleeve-right"
+                src="/cursor/jersey-sleeve-right.png"
+                width="400"
+                height="375"
+                alt=""
+                draggable={false}
+              />
+              <img
+                className="cursor__image cursor__body"
+                id="cursor-image"
+                src="/cursor/jersey-body.png"
+                width="400"
+                height="375"
+                alt=""
+                draggable={false}
+              />
+              <span className="cursor__crest" id="cursor-crest" aria-hidden="true">
+                <img
+                  src="/brand/oss-shield.png"
+                  width="280"
+                  height="349"
+                  alt=""
+                  draggable={false}
+                />
+              </span>
+            </div>
+          </div>
+          <span className="cursor__dot" id="cursor-dot" />
+          <span className="cursor__label" id="cursor-label" />
+          <span className="cursor__burst" id="cursor-burst" />
+        </div>
+
+        <div id="root">
+          <Providers>{children}</Providers>
+        </div>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <Script src="/cursor/cursor.js" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}

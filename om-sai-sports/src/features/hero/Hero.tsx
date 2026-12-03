@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import SculptureHero from "@/components/ui/liquid-sculpture-hero";
-import { HeroBackground } from "./HeroBackground.tsx";
+import { HeroBackground } from "./HeroBackground";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
 import type { SiteSettings } from "../../lib/siteSettings";
 import { useTheme } from "../../components/theme/ThemeProvider";
@@ -122,7 +122,7 @@ export default function Hero() {
             Explore designs <ArrowDownRight size={17} />
           </a>
           <a
-            href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER || "919999999999"}`}
+            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999"}`}
             className="button button-outline"
             target="_blank"
             rel="noreferrer"

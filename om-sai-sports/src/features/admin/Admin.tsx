@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "../../lib/supabase";
 import { deleteDesign, getDesigns, saveDesign } from "../../lib/data";
@@ -22,7 +24,7 @@ function splitFileName(name: string) {
 }
 
 export default function Admin() {
-  const nav = useNavigate();
+  const router = useRouter();
   const [session, setSession] = useState<Session | null>(null);
   const [items, setItems] = useState<Design[]>([]);
   const [busy, setBusy] = useState(false);
@@ -236,7 +238,7 @@ export default function Admin() {
             <button className="button button-orange" disabled={!isSupabaseConfigured}>Sign in</button>
           </form>
           <small>{msg}</small>
-          <button className="text-link" onClick={() => nav("/")}>← Back to website</button>
+          <button className="text-link" onClick={() => router.push("/")}>← Back to website</button>
         </div>
       </main>
     );

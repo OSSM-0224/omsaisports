@@ -9,8 +9,7 @@ export const BRAND = {
   instagramHandle: "@omsaisports.in",
   instagramUrl: "https://instagram.com",
   whatsappNumber:
-    (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) ||
-    "919820000000",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919820000000",
 };
 
 export function buildWhatsAppUrl(message: string): string {

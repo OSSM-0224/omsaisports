@@ -1,13 +1,15 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import ThemeToggle from "./theme/ThemeToggle";
 
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "919999999999";
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999";
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "hello@omsaisports.com";
-const contactPhone = import.meta.env.VITE_CONTACT_PHONE || "+91 XXXXX XXXXX";
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@omsaisports.com";
+const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 XXXXX XXXXX";
 
 type PillLink = { label: string; hash?: string; href?: string };
 
@@ -106,7 +108,7 @@ function prefersReducedMotion() {
 }
 
 export default function Navbar() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const isHome = pathname === "/";
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);

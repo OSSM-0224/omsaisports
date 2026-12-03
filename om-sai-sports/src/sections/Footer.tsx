@@ -1,4 +1,6 @@
-import { useLocation } from "react-router-dom";
+"use client";
+
+import { usePathname } from "next/navigation";
 import BeamWordmarkFooter, {
   type FooterColumn,
   type FooterSocial,
@@ -7,7 +9,7 @@ import { BRAND } from "../lib/config";
 
 const whatsappNumber = BRAND.whatsappNumber.replace(/\D/g, "");
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || BRAND.email;
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || BRAND.email;
 const instagramUrl = `https://instagram.com/${BRAND.instagramHandle.replace(/^@/, "")}`;
 
 const WhatsAppIcon = (
@@ -25,7 +27,7 @@ const MailIcon = (
 );
 
 export default function Footer() {
-  const isHome = useLocation().pathname === "/";
+  const isHome = usePathname() === "/";
   const hash = (id: string) => (isHome ? id : `/${id}`);
 
   const socials: FooterSocial[] = [

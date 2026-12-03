@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, type MotionValue, useReducedMotion } from "motion/react";
-import { getHeroVideoSources } from "../../lib/storage.ts";
+import { getHeroVideoSources } from "../../lib/storage";
 import type { SiteSettings } from "../../lib/siteSettings";
 
 interface HeroBackgroundProps {
