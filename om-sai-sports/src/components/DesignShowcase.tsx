@@ -33,7 +33,13 @@ function GallerySkeleton() {
     <div className="ds-gallery-grid" aria-hidden="true">
       {Array.from({ length: 8 }, (_, index) => (
         <div className="ds-gallery-cell ds-gallery-cell-skeleton" key={index}>
-          <div className="ds-skeleton-card" />
+          <div className="ds-skeleton-card">
+            <div className="ds-skeleton-media" />
+            <div className="ds-skeleton-body">
+              <span className="ds-skeleton-line ds-skeleton-line-sm" />
+              <span className="ds-skeleton-line" />
+            </div>
+          </div>
         </div>
       ))}
     </div>

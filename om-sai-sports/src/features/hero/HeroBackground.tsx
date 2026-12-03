@@ -294,7 +294,9 @@ export function HeroBackground({
       depth: false,
       stencil: false,
       powerPreference: "low-power",
-      preserveDrawingBuffer: false,
+      // Keep the last frame readable so the theme switch can copy the hero
+      // into its isolated clone instead of showing a blank canvas.
+      preserveDrawingBuffer: true,
     });
 
     if (!gl) {

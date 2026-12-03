@@ -466,7 +466,8 @@ class LiquidEngine {
       depth: false,
       stencil: false,
       premultipliedAlpha: true,
-      preserveDrawingBuffer: false,
+      // Readable after the frame so the theme switch can snapshot the shirt.
+      preserveDrawingBuffer: true,
       powerPreference: "high-performance",
     }) as WebGL2RenderingContext | null;
     if (!gl) throw new Error("WebGL2 unavailable");

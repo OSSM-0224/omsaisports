@@ -78,22 +78,19 @@ function syncFormValues(source: HTMLElement, clone: HTMLElement) {
 
 /** A cloned <canvas> is blank; paint the live one into a 2D copy. */
 function copyCanvases(source: HTMLElement, target: ParentNode) {
-  const from = source.querySelectorAll("canvas");
-  const to = target.querySelectorAll("canvas");
+  const from = source.querySelectorAll<HTMLCanvasElement>("canvas");
+  const to = target.querySelectorAll<HTMLCanvasElement>("canvas");
   from.forEach((src, index) => {
     const dst = to[index];
-    if (
-      !(src instanceof HTMLCanvasElement) ||
-      !(dst instanceof HTMLCanvasElement)
-    ) {
-      return;
-    }
+    if (!dst) return;
     try {
-      const copy = document.createElement("canvas");
+      const targetDoc = (target as Node).ownerDocument ?? (target as Document);
+      const copy = targetDoc.createElement("canvas");
       copy.width = src.width;
       copy.height = src.height;
       copy.className = dst.className;
-      copy.style.cssText = dst.style.cssText;
+      copy.style.cssText = dst.getAttribute("style") ?? "";
+      copy.dataset.stitchCopy = "1";
       const ctx = copy.getContext("2d");
       if (!ctx) return;
       ctx.drawImage(src, 0, 0);
@@ -180,15 +177,21 @@ export default function TopstitchTransition() {
 
       busy = true;
 
-      /* New-theme layer: an isolated document so both themes style cleanly. */
+      /*
+       * The clone is the OUTGOING theme and stays static on top of the live
+       * page. The live page switches to the new theme immediately, then the
+       * stitch clip opens over the live page. Because the reveal shows the
+       * real page (not a frozen clone), the hero shader, React copy and all
+       * CSS tokens change together with the wipe instead of after it.
+       */
       const overlay = document.createElement("div");
       overlay.className = "stitch-overlay";
-      overlay.dataset.theme = request.to;
+      overlay.dataset.theme = request.from;
       overlay.setAttribute("aria-hidden", "true");
       overlay.setAttribute("inert", "");
       overlay.style.width = `${vw}px`;
       overlay.style.height = `${vh}px`;
-      overlay.style.clipPath = "polygon(0 0,0 0,0 0)";
+      overlay.style.visibility = "hidden";
 
       const frame = document.createElement("iframe");
       frame.className = "stitch-frame";
@@ -207,7 +210,7 @@ export default function TopstitchTransition() {
       syncFormValues(root, clone);
 
       const { css, links } = collectStyles();
-      frame.srcdoc = buildFrameDocument(request.to, clone, css, links);
+      frame.srcdoc = buildFrameDocument(request.from, clone, css, links);
 
       const canvas = document.createElement("canvas");
       canvas.className = "stitch-canvas";
@@ -217,6 +220,7 @@ export default function TopstitchTransition() {
       canvas.height = Math.round(vh * dpr);
       canvas.style.width = `${vw}px`;
       canvas.style.height = `${vh}px`;
+      canvas.style.zIndex = "9993";
       document.body.appendChild(canvas);
 
       const ctx = canvas.getContext("2d");
@@ -257,7 +261,8 @@ export default function TopstitchTransition() {
         fx: new Fibers(),
         sfx: () => {},
         setClip: (value: string) => {
-          overlay.style.clipPath = value;
+          if (!started || finished) return;
+          root.style.clipPath = value;
         },
         needle: null as unknown as EngineEnv["needle"],
       };
@@ -268,6 +273,8 @@ export default function TopstitchTransition() {
       let finishCall: gsap.core.Tween | null = null;
       let finished = false;
       let started = false;
+      let copyWatch = 0;
+      let paintCount = 0;
 
       const syncFrame = () => {
         const win = frame.contentWindow;
@@ -279,10 +286,15 @@ export default function TopstitchTransition() {
 
       const cleanup = () => {
         gsap.ticker.remove(frameStep);
+        window.clearInterval(copyWatch);
         finishCall?.kill();
         finishCall = null;
         timeline?.kill();
         timeline = null;
+        root.style.clipPath = "";
+        root.style.position = "";
+        root.style.zIndex = "";
+        root.style.willChange = "";
         overlay.remove();
         canvas.remove();
         if (cleanupCurrent === cleanup) cleanupCurrent = null;
@@ -292,7 +304,8 @@ export default function TopstitchTransition() {
       const finish = () => {
         if (finished) return;
         finished = true;
-        request.apply();
+        // The live page is already on the new theme; unclipping it above the
+        // old clone makes the final frame land with no late colour snap.
         cleanup();
       };
 
@@ -319,30 +332,77 @@ export default function TopstitchTransition() {
         finishCall = gsap.delayedCall(TRANSITION_SECONDS, finish);
       };
 
+      const beginReveal = () => {
+        if (started || finished) return;
+
+        // The old-theme clone now covers the viewport, so the live page can
+        // switch theme without flashing. Lift the live page above the clone
+        // and clip it open from nothing.
+        window.clearInterval(copyWatch);
+        overlay.style.visibility = "visible";
+        root.style.position = "relative";
+        root.style.zIndex = "9992";
+        root.style.willChange = "clip-path";
+        root.style.clipPath = "polygon(0 0,0 0,0 0)";
+
+        request.apply();
+
+        // Stitch thread/pigment follow the incoming theme.
+        const target = getComputedStyle(document.documentElement);
+        colors.bg = readToken(target, "--bg", colors.bg);
+        colors.fg = readToken(target, "--ink", colors.fg);
+        colors.thread = readToken(target, "--accent", colors.thread);
+        colors.shadow = readToken(target, "--shadow", colors.shadow);
+
+        // Give React + the hero shader a couple of frames to paint the new
+        // theme underneath the clone before the first stitch opens.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => requestAnimationFrame(start)),
+        );
+      };
+
       /**
-       * The iframe can take a while to fire `load` (web fonts hold it up), so
-       * play the reference's 2.6 s right away and only use `load` to paint the
-       * cloned canvases into the fresh document.
+       * The iframe starts as a blank document; its `load` event waits for every
+       * image, which can be later than the switch itself. Poll until the parsed
+       * clone has canvases, then snapshot the live WebGL frames.
        */
+      const paintCanvases = () => {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.querySelector("canvas")) return false;
+        copyCanvases(root, doc);
+        return true;
+      };
+
+      copyWatch = window.setInterval(() => {
+        if (started || finished) {
+          window.clearInterval(copyWatch);
+          return;
+        }
+        if (!paintCanvases()) return;
+        paintCount += 1;
+        if (paintCount >= 3) window.clearInterval(copyWatch);
+      }, 120);
+
       const onFrameLoad = () => {
+        if (finished) return;
         try {
           const doc = frame.contentDocument;
           const win = frame.contentWindow;
           if (doc) {
-            doc.documentElement.dataset.theme = request.to;
+            doc.documentElement.dataset.theme = request.from;
             if (doc.body) doc.body.style.margin = "0";
             win?.scrollTo(0, window.scrollY);
-            copyCanvases(root, doc);
           }
         } catch {
           /* keep the stitched background if the frame cannot be read */
         }
         syncFrame();
-        start();
+        if (!started) paintCanvases();
+        beginReveal();
       };
 
       frame.addEventListener("load", onFrameLoad, { once: true });
-      requestAnimationFrame(() => requestAnimationFrame(start));
+      requestAnimationFrame(() => requestAnimationFrame(beginReveal));
 
       frameStep(gsap.ticker.time, 16.7);
       gsap.ticker.add(frameStep);
