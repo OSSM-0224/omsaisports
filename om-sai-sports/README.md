@@ -1,16 +1,25 @@
 # OM SAI SPORTS — Design Showcase
 
-A responsive editorial-style jersey manufacturing showcase built with React 19, Vite, TypeScript, Tailwind CSS and Framer Motion. The public experience is a design portfolio: no cart, checkout, pricing or purchase flow.
+A responsive editorial-style jersey manufacturing showcase built with **Next.js 16 (App Router)**, React 19, TypeScript, Tailwind CSS and Framer Motion. The public experience is a design portfolio: no cart, checkout, pricing or purchase flow.
 
 ## Features
 
+- Server-rendered home, design archive and per-design pages for SEO.
 - Full-bleed hero with a deferred Cloudinary video, a raw-WebGL silk-fabric shader fallback, a local poster for first paint, scroll choreography and a live card counter.
 - Responsive Design Wall hero, client marquee, story, process, facts, journal and WhatsApp contact form.
 - Design archive with category filters, search and keyboard-accessible lightbox.
-- Shareable design pages at `/design/:id` with WhatsApp inquiry prefilled with the selected Design ID and title.
+- Shareable design pages at `/design/[id]` with WhatsApp inquiry prefilled with the selected Design ID and title.
 - `/admin` Supabase Auth login, Cloudinary image/video upload, design records and hero background settings.
 - 12 locally seeded demo designs when Supabase is not configured or has no rows.
 - CSS design tokens in `src/styles.css`; reduced-motion, data-saver and slow-connection fallbacks.
+
+## SEO
+
+- `src/app/layout.tsx` defines global metadata, Open Graph/Twitter cards, icons and LocalBusiness JSON-LD.
+- Each page exports its own `metadata` / `generateMetadata()` with canonical URLs.
+- `/design/[id]` is pre-rendered from Supabase/seed data with per-design metadata and CreativeWork JSON-LD.
+- `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt`.
+- Set `NEXT_PUBLIC_SITE_URL` to the production domain so canonical, Open Graph and sitemap URLs are absolute.
 
 ## Local setup
 
@@ -20,7 +29,25 @@ cp .env.example .env
 npm run dev
 ```
 
-Set `VITE_WHATSAPP_NUMBER` to the full international number with country code and no `+` or spaces. Update the phone/email values to the real business contact details.
+Open `http://localhost:3000`. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the full international number with country code and no `+` or spaces. Update the phone/email values to the real business contact details.
+
+Build and run the production server with:
+
+```bash
+npm run build
+npm run start
+```
+
+## Routes
+
+| Route            | Rendering                            |
+| ---------------- | ------------------------------------ |
+| `/`              | Server page, client islands          |
+| `/designs`       | Server page with server-loaded data  |
+| `/design/[id]`   | SSG + ISR, per-design metadata       |
+| `/admin`         | Client app, `noindex`                |
+| `/sitemap.xml`   | Generated sitemap                    |
+| `/robots.txt`    | Generated crawl rules                |
 
 ## Supabase setup
 
@@ -28,7 +55,7 @@ Set `VITE_WHATSAPP_NUMBER` to the full international number with country code an
 2. Run `supabase/schema.sql` in the SQL Editor.
 3. Replace `YOUR_ADMIN_EMAIL@example.com` in the SQL policies with the one administrator email.
 4. Create that user in Supabase Authentication. Disable public signups after creating the account.
-5. Add the project URL and anon key to `.env` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+5. Add the project URL and anon key to `.env` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
 Public visitors can read design records. Writes are restricted by RLS to the configured admin email. Never put a Supabase service-role key in this frontend.
 
@@ -45,15 +72,15 @@ The same schema creates the single-row `site_settings` table (`hero_video_url`, 
 
 1. Create a Cloudinary account.
 2. Create an **unsigned** upload preset and allow both image and video uploads, with appropriate format / size limits.
-3. Set `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`.
+3. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` and `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET`.
 4. Uploads are delivered as secure Cloudinary URLs; add automatic format and quality transformations (`f_auto,q_auto`) through a Cloudinary delivery transformation or update the image URL helper for your preferred delivery policy.
 
 The Cloudinary upload preset is public by design for unsigned uploads. Restrict it in Cloudinary (allowed formats, file size, folder, moderation as appropriate). For stronger production security, proxy uploads through a serverless function that signs requests.
 
 ## Deployment
 
-- **Vercel:** Import the repository, set the `VITE_*` environment variables, build command `npm run build`, output directory `dist`. `vercel.json` includes the SPA rewrite so `/design/:id` deep links resolve.
-- **Cloudflare Pages:** Connect the repository, set build command `npm run build`, output directory `dist`. `_redirects` contains the SPA fallback (`/* /index.html 200`).
+- **Vercel:** Import the repository. Next.js is auto-detected; keep the default build command `npm run build` and no output directory override. Add the `NEXT_PUBLIC_*` environment variables.
+- **Other Node hosts:** Run `npm run build`, then `npm run start`. No SPA rewrite or static `dist/` output is needed.
 
 ## Notes before production
 

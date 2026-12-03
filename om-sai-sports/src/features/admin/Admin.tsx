@@ -98,8 +98,8 @@ export default function Admin() {
       input.value = "";
       return;
     }
-    const cloud = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-    const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+    const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
     if (!cloud || !preset) {
       setMsg("Add Cloudinary cloud name and unsigned upload preset.");
       input.value = "";
@@ -153,8 +153,8 @@ export default function Admin() {
       return;
     }
 
-    const cloud = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-    const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+    const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
     if (!cloud || !preset) {
       setHeroMsg("Add Cloudinary cloud name and unsigned upload preset.");
       input.value = "";

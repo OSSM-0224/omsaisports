@@ -49,7 +49,10 @@ function readToken(name: string, fallback: string) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  // Start with the server-safe default; the init script in the root layout
+  // applies the stored theme to <html> before paint, and this effect syncs
+  // React state to it after hydration.
+  const [theme, setTheme] = useState<Theme>("dark");
   const [technique, setTechnique] = useState<StitchTechnique>(
     STITCH_TECHNIQUES[0],
   );
@@ -76,7 +79,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyTheme(themeRef.current);
+    applyTheme(readInitialTheme());
   }, [applyTheme]);
 
   const toggleTheme = useCallback(

@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import "./design-card.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 

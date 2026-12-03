@@ -6,7 +6,6 @@ dist/
 dist-ssr/
 .next/
 out/
-next-env.d.ts
 
 # Local environment (never commit real keys)
 .env

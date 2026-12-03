@@ -1,6 +1,8 @@
+"use client";
+
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import "../design-showcase.css";
 import { getDesigns, type JerseyDesign } from "../lib/designs";
 import DesignCard, { type DesignCardDesign } from "./DesignCard";
 import ThemeToggle from "./theme/ThemeToggle";
@@ -46,9 +48,15 @@ function GallerySkeleton() {
   );
 }
 
-export default function DesignShowcase() {
-  const [designs, setDesigns] = useState<JerseyDesign[]>([]);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+type Props = {
+  initialDesigns?: JerseyDesign[];
+};
+
+export default function DesignShowcase({ initialDesigns }: Props) {
+  const [designs, setDesigns] = useState<JerseyDesign[]>(initialDesigns ?? []);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    initialDesigns && initialDesigns.length > 0 ? "ready" : "loading",
+  );
   const [error, setError] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeItem, setActiveItem] = useState<JerseyDesign | null>(null);
@@ -81,12 +89,9 @@ export default function DesignShowcase() {
   }, []);
 
   useEffect(() => {
-    document.title = "Jersey Archive - OM SAI SPORTS";
-  }, []);
-
-  useEffect(() => {
+    if (initialDesigns && initialDesigns.length > 0) return;
     loadDesigns();
-  }, [loadDesigns]);
+  }, [initialDesigns, loadDesigns]);
 
   useEffect(() => {
     if (status !== "ready" || activeItem) return;
@@ -134,7 +139,7 @@ export default function DesignShowcase() {
     <div className="ds-site ds-archive-page">
       <header className="site-head" role="banner">
         <div className="glass-pill">
-          <a className="brand-lockup" href="/" aria-label="OM SAI SPORTS home">
+          <Link className="brand-lockup" href="/" aria-label="OM SAI SPORTS home">
             <img className="brand-mark" src="/brand/oss-shield-sm.png" width="96" height="120" alt="" draggable="false" />
             <span className="brand-words">
               <span className="brand-name">
@@ -142,17 +147,17 @@ export default function DesignShowcase() {
               </span>
               <span className="brand-sub">Custom teamwear / est. 2000</span>
             </span>
-          </a>
+          </Link>
           <nav className="pill-nav" aria-label="Primary navigation">
-            <a className="pill-link" data-text="Home" href="/"><span>Home</span></a>
-            <a className="pill-link" data-text="Archive" href="/designs"><span>Archive</span></a>
-            <a className="pill-link" data-text="Contact" href={ORDER_HREF}><span>Contact</span></a>
+            <Link className="pill-link" data-text="Home" href="/"><span>Home</span></Link>
+            <Link className="pill-link" data-text="Archive" href="/designs"><span>Archive</span></Link>
+            <Link className="pill-link" data-text="Contact" href={ORDER_HREF}><span>Contact</span></Link>
           </nav>
           <div className="pill-actions">
             <ThemeToggle />
-            <a className="pill-menu" href={ORDER_HREF}>
+            <Link className="pill-menu" href={ORDER_HREF}>
               <span>Order Jersey</span>
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -166,9 +171,9 @@ export default function DesignShowcase() {
             <p>Every design in one clean archive. Pick a favourite, then order your custom jersey.</p>
           </div>
           <div className="ds-archive-side">
-            <a className="button button-orange ds-order-button" href={ORDER_HREF}>
+            <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
               ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-            </a>
+            </Link>
             <span className="ds-archive-count">{formatCount(designs.length)} designs in the archive</span>
           </div>
         </section>
@@ -232,9 +237,9 @@ export default function DesignShowcase() {
                 <h2>Like a design? Make it yours.</h2>
                 <p>Send us the design number and your team details. We will take it from there.</p>
               </div>
-              <a className="button button-orange ds-order-button" href={ORDER_HREF}>
+              <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
                 ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-              </a>
+              </Link>
             </section>
           </>
         )}

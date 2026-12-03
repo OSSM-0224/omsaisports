@@ -39,7 +39,6 @@ import FloorRing from "./FloorRing";
 import HotspotOverlay, { type HotspotElementMap } from "./HotspotOverlay";
 import { useReducedMotion, useViewerMotion } from "./motion";
 import ThreeStage, { hasWebGL, type StageApi } from "./ThreeStage";
-import "./viewer.css";
 
 gsap.registerPlugin(useGSAP);
 
