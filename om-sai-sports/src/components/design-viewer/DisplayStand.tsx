@@ -1,10 +1,11 @@
 import { useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { STAGE_CONFIG } from "./config";
+import { STAGE_CONFIG, STAGE_THEME, type Theme } from "./config";
 
 type Props = {
   accent: string;
+  theme: Theme;
   introRef: RefObject<number>;
   reducedMotion: boolean;
 };
@@ -13,9 +14,10 @@ function easeOutCubic(value: number) {
   return 1 - Math.pow(1 - value, 3);
 }
 
-export default function DisplayStand({ accent, introRef, reducedMotion }: Props) {
+export default function DisplayStand({ accent, theme, introRef, reducedMotion }: Props) {
   const base = useRef<THREE.Mesh>(null);
   const stand = STAGE_CONFIG.stand;
+  const colors = STAGE_THEME[theme];
 
   useFrame(() => {
     const disc = base.current;
@@ -34,7 +36,7 @@ export default function DisplayStand({ accent, introRef, reducedMotion }: Props)
         position={[0, stand.baseY, 0]}
       >
         <cylinderGeometry args={[stand.baseRadius, stand.baseRadius, stand.baseHeight, 64]} />
-        <meshStandardMaterial color="#191918" metalness={0.88} roughness={0.36} />
+        <meshStandardMaterial color={colors.stand} metalness={0.88} roughness={0.36} />
       </mesh>
 
       <mesh
@@ -55,7 +57,7 @@ export default function DisplayStand({ accent, introRef, reducedMotion }: Props)
         position={[0, stand.baseY + stand.poleHeight / 2, stand.poleZ]}
       >
         <cylinderGeometry args={[stand.poleRadius, stand.poleRadius, stand.poleHeight, 20]} />
-        <meshStandardMaterial color="#90908b" metalness={1} roughness={0.29} />
+        <meshStandardMaterial color={colors.pole} metalness={1} roughness={0.29} />
       </mesh>
 
       <mesh
@@ -63,7 +65,7 @@ export default function DisplayStand({ accent, introRef, reducedMotion }: Props)
         rotation={[Math.PI / 2, 0, 0]}
       >
         <sphereGeometry args={[stand.poleRadius * 1.7, 16, 12]} />
-        <meshStandardMaterial color="#b5b3ac" metalness={1} roughness={0.24} />
+        <meshStandardMaterial color={colors.sphere} metalness={1} roughness={0.24} />
       </mesh>
     </group>
   );

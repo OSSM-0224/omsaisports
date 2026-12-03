@@ -6,10 +6,16 @@ body.dsv-open .cursor-thread {
 }
 
 .dsv {
+  --dsv-bg: #0c0c0d;
+  --dsv-bg-rgb: 12, 12, 13;
   --dsv-ink: var(--ink, #f7f1e9);
+  --dsv-ink-rgb: 247, 241, 233;
   --dsv-muted: var(--muted, #a9a29b);
-  --dsv-line: var(--line, rgba(247, 241, 233, 0.14));
+  --dsv-line: var(--line, rgba(var(--dsv-ink-rgb),0.14));
   --dsv-accent: var(--accent, #ff5a00);
+  --dsv-surface: #1a1716;
+  --dsv-chip-bg: #f7f1e9;
+  --dsv-chip-ink: #0c0c0d;
   --dsv-display: var(--display, "Geist", "Space Grotesk", sans-serif);
   --dsv-mono: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
   position: fixed;
@@ -20,7 +26,7 @@ body.dsv-open .cursor-thread {
   opacity: 0;
   isolation: isolate;
   color: var(--dsv-ink);
-  background: #0c0c0d;
+  background: var(--dsv-bg);
   font-variant-numeric: tabular-nums lining-nums;
   cursor: default;
 }
@@ -32,7 +38,7 @@ body.dsv-open .cursor-thread {
 
 .dsv ::selection {
   background: var(--dsv-accent);
-  color: #0c0c0d;
+  color: var(--dsv-chip-ink);
 }
 
 .dsv button,
@@ -50,7 +56,7 @@ body.dsv-open .cursor-thread {
 
 .dsv-background {
   z-index: 0;
-  background: #0c0c0d;
+  background: var(--dsv-bg);
 }
 
 .dsv-spotlight {
@@ -75,6 +81,32 @@ body.dsv-open .cursor-thread {
   opacity: 0.06;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The stage follows the site theme; the data attribute also keeps the
+   theme-switch iframe snapshot in the right world. */
+.dsv[data-theme="light"] {
+  --dsv-bg: #f2ece2;
+  --dsv-bg-rgb: 242, 236, 226;
+  --dsv-ink: #16120f;
+  --dsv-ink-rgb: 22, 18, 15;
+  --dsv-muted: #5c534b;
+  --dsv-line: rgba(22, 18, 15, 0.16);
+  --dsv-surface: #e9e1d4;
+  --dsv-chip-bg: #16120f;
+  --dsv-chip-ink: #f7f1e9;
+}
+
+.dsv[data-theme="light"] .dsv-vignette {
+  box-shadow: inset 0 0 180px 70px rgba(22, 18, 15, 0.16);
+}
+
+.dsv[data-theme="light"] .dsv-contact-shadow {
+  background: radial-gradient(closest-side, rgba(22, 18, 15, 0.28), transparent 72%);
+}
+
+.dsv[data-theme="light"] .dsv-grain {
+  opacity: 0.04;
 }
 
 .dsv-back-type {
@@ -118,14 +150,14 @@ body.dsv-open .cursor-thread {
   justify-content: space-between;
   gap: 16px;
   padding: 0 26px;
-  border-bottom: 1px solid rgba(247, 241, 233, 0.1);
+  border-bottom: 1px solid rgba(var(--dsv-ink-rgb),0.1);
 }
 
 .dsv-top-left {
   display: flex;
   align-items: center;
   gap: 28px;
-  color: rgba(247, 241, 233, 0.58);
+  color: rgba(var(--dsv-ink-rgb),0.58);
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.18em;
 }
@@ -145,9 +177,9 @@ body.dsv-open .cursor-thread {
   height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(247, 241, 233, 0.16);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.16);
   border-radius: 50%;
-  background: rgba(12, 12, 13, 0.48);
+  background: rgba(var(--dsv-bg-rgb),0.48);
   color: var(--dsv-ink);
   cursor: pointer;
 }
@@ -183,7 +215,7 @@ body.dsv-open .cursor-thread {
   overflow-y: auto;
   padding: clamp(24px, 3.1vw, 56px);
   scrollbar-width: thin;
-  scrollbar-color: rgba(247, 241, 233, 0.22) transparent;
+  scrollbar-color: rgba(var(--dsv-ink-rgb),0.22) transparent;
 }
 
 .dsv-eyebrow {
@@ -219,8 +251,8 @@ body.dsv-open .cursor-thread {
   margin-top: 20px;
   padding: 8px 13px;
   border-radius: 999px;
-  background: #f7f1e9;
-  color: #0c0c0d;
+  background: var(--dsv-chip-bg);
+  color: var(--dsv-chip-ink);
   font: 600 0.68rem / 1 var(--dsv-mono);
   letter-spacing: 0.02em;
 }
@@ -238,7 +270,7 @@ body.dsv-open .cursor-thread {
   max-width: 32ch;
   margin: 22px 0 0;
   overflow: hidden;
-  color: rgba(247, 241, 233, 0.62);
+  color: rgba(var(--dsv-ink-rgb),0.62);
   font-size: 0.86rem;
   font-style: italic;
   line-height: 1.5;
@@ -255,9 +287,9 @@ body.dsv-open .cursor-thread {
 
 .dsv-specs span {
   padding: 7px 10px;
-  border: 1px solid rgba(247, 241, 233, 0.18);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.18);
   border-radius: 999px;
-  color: rgba(247, 241, 233, 0.8);
+  color: rgba(var(--dsv-ink-rgb),0.8);
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.03em;
 }
@@ -276,7 +308,7 @@ body.dsv-open .cursor-thread {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(247, 241, 233, 0.56);
+  color: rgba(var(--dsv-ink-rgb),0.56);
   font: 500 0.52rem / 1 var(--dsv-mono);
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -291,14 +323,14 @@ body.dsv-open .cursor-thread {
   height: 36px;
   border-radius: 50%;
   box-shadow:
-    inset 0 0 0 1px rgba(247, 241, 233, 0.34),
+    inset 0 0 0 1px rgba(var(--dsv-ink-rgb),0.34),
     0 8px 18px rgba(0, 0, 0, 0.35);
 }
 
 .dsv-design-id {
   margin-top: auto;
   padding-top: 36px;
-  color: rgba(247, 241, 233, 0.09);
+  color: rgba(var(--dsv-ink-rgb),0.09);
   font: 700 clamp(2.2rem, 4vw, 4.6rem) / 0.9 var(--dsv-mono);
   letter-spacing: -0.055em;
 }
@@ -363,7 +395,7 @@ body.dsv-open .cursor-thread {
   z-index: 8;
   display: grid;
   place-items: center;
-  color: rgba(247, 241, 233, 0.62);
+  color: rgba(var(--dsv-ink-rgb),0.62);
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.18em;
   pointer-events: none;
@@ -396,7 +428,7 @@ body.dsv-open .cursor-thread {
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: rgba(247, 241, 233, 0.55);
+  color: rgba(var(--dsv-ink-rgb),0.55);
   font: 500 11px var(--dsv-mono);
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -422,9 +454,9 @@ body.dsv-open .cursor-thread {
   height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(247, 241, 233, 0.18);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.18);
   border-radius: 50%;
-  background: rgba(12, 12, 13, 0.58);
+  background: rgba(var(--dsv-bg-rgb),0.58);
   color: var(--dsv-ink);
   cursor: pointer;
 }
@@ -451,10 +483,10 @@ body.dsv-open .cursor-thread {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid rgba(247, 241, 233, 0.14);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.14);
   border-radius: 999px;
-  background: rgba(12, 12, 13, 0.52);
-  color: rgba(247, 241, 233, 0.68);
+  background: rgba(var(--dsv-bg-rgb),0.52);
+  color: rgba(var(--dsv-ink-rgb),0.68);
   font: 500 0.58rem / 1 var(--dsv-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -486,9 +518,9 @@ body.dsv-open .cursor-thread {
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(247, 241, 233, 0.5);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.5);
   border-radius: 50%;
-  background: rgba(12, 12, 13, 0.62);
+  background: rgba(var(--dsv-bg-rgb),0.62);
   pointer-events: auto;
   cursor: pointer;
 }
@@ -513,8 +545,8 @@ body.dsv-open .cursor-thread {
   width: 188px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #f7f1e9;
-  color: #0c0c0d;
+  background: var(--dsv-chip-bg);
+  color: var(--dsv-chip-ink);
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
   visibility: hidden;
   opacity: 0;
@@ -550,7 +582,7 @@ body.dsv-open .cursor-thread {
   overflow-y: auto;
   padding: clamp(24px, 3.1vw, 56px);
   scrollbar-width: thin;
-  scrollbar-color: rgba(247, 241, 233, 0.22) transparent;
+  scrollbar-color: rgba(var(--dsv-ink-rgb),0.22) transparent;
 }
 
 .dsv-control-list {
@@ -568,7 +600,7 @@ body.dsv-open .cursor-thread {
   border: 1px solid transparent;
   border-radius: 12px;
   background: transparent;
-  color: rgba(247, 241, 233, 0.76);
+  color: rgba(var(--dsv-ink-rgb),0.76);
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.12em;
   text-align: left;
@@ -576,7 +608,7 @@ body.dsv-open .cursor-thread {
 }
 
 .dsv-control:hover {
-  background: rgba(247, 241, 233, 0.06);
+  background: rgba(var(--dsv-ink-rgb),0.06);
   color: var(--dsv-ink);
 }
 
@@ -597,9 +629,9 @@ body.dsv-open .cursor-thread {
   min-width: 20px;
   height: 20px;
   place-items: center;
-  border: 1px solid rgba(247, 241, 233, 0.18);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.18);
   border-radius: 5px;
-  color: rgba(247, 241, 233, 0.5);
+  color: rgba(var(--dsv-ink-rgb),0.5);
   font: 500 0.55rem / 1 var(--dsv-mono);
 }
 
@@ -628,7 +660,7 @@ body.dsv-open .cursor-thread {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(247, 241, 233, 0.68);
+  color: rgba(var(--dsv-ink-rgb),0.68);
   font: 500 0.68rem / 1 var(--dsv-mono);
   cursor: pointer;
 }
@@ -646,7 +678,7 @@ body.dsv-open .cursor-thread {
 .dsv-look-line {
   height: 1px;
   flex: 1;
-  background: rgba(247, 241, 233, 0.12);
+  background: rgba(var(--dsv-ink-rgb),0.12);
 }
 
 .dsv-shortcuts {
@@ -655,7 +687,7 @@ body.dsv-open .cursor-thread {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: rgba(247, 241, 233, 0.42);
+  color: rgba(var(--dsv-ink-rgb),0.42);
   font: 500 0.55rem / 1 var(--dsv-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -674,8 +706,8 @@ body.dsv-open .cursor-thread {
   justify-content: space-between;
   gap: 24px;
   padding: 12px 24px;
-  border-top: 1px solid rgba(247, 241, 233, 0.1);
-  background: rgba(12, 12, 13, 0.78);
+  border-top: 1px solid rgba(var(--dsv-ink-rgb),0.1);
+  background: rgba(var(--dsv-bg-rgb),0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -688,7 +720,7 @@ body.dsv-open .cursor-thread {
   overflow-x: auto;
   padding: 6px 2px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(247, 241, 233, 0.24) transparent;
+  scrollbar-color: rgba(var(--dsv-ink-rgb),0.24) transparent;
 }
 
 .dsv-film-thumb {
@@ -698,7 +730,7 @@ body.dsv-open .cursor-thread {
   padding: 0;
   border: 2px solid transparent;
   border-radius: 12px;
-  background-color: #1a1716;
+  background-color: var(--dsv-surface);
   background-position: 0% 0%;
   background-repeat: no-repeat;
   background-size: 200% 100%;
@@ -706,7 +738,7 @@ body.dsv-open .cursor-thread {
 }
 
 .dsv-film-thumb:hover {
-  border-color: rgba(247, 241, 233, 0.42);
+  border-color: rgba(var(--dsv-ink-rgb),0.42);
 }
 
 .dsv-film-thumb.is-current {
@@ -731,7 +763,7 @@ body.dsv-open .cursor-thread {
   border: 0;
   border-radius: 999px;
   background: var(--dsv-accent);
-  color: #0c0c0d;
+  color: var(--dsv-chip-ink);
   box-shadow:
     0 5px 0 #8c3300,
     0 14px 26px rgba(0, 0, 0, 0.36);
@@ -741,7 +773,7 @@ body.dsv-open .cursor-thread {
 }
 
 .dsv-like-button:hover {
-  color: #0c0c0d;
+  color: var(--dsv-chip-ink);
 }
 
 .dsv-like-button:active {
@@ -757,10 +789,10 @@ body.dsv-open .cursor-thread {
   align-items: center;
   gap: 8px;
   padding: 0 16px;
-  border: 1px solid rgba(247, 241, 233, 0.2);
+  border: 1px solid rgba(var(--dsv-ink-rgb),0.2);
   border-radius: 999px;
-  background: rgba(247, 241, 233, 0.04);
-  color: rgba(247, 241, 233, 0.82);
+  background: rgba(var(--dsv-ink-rgb),0.04);
+  color: rgba(var(--dsv-ink-rgb),0.82);
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -779,8 +811,8 @@ body.dsv-open .cursor-thread {
   width: min(420px, calc(100% - 48px));
   padding: 18px;
   border-radius: 18px;
-  background: #f7f1e9;
-  color: #0c0c0d;
+  background: var(--dsv-chip-bg);
+  color: var(--dsv-chip-ink);
   box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56);
   visibility: hidden;
   opacity: 0;
@@ -806,8 +838,8 @@ body.dsv-open .cursor-thread {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(12, 12, 13, 0.07);
-  color: #0c0c0d;
+  background: rgba(var(--dsv-bg-rgb),0.07);
+  color: var(--dsv-chip-ink);
   cursor: pointer;
 }
 
@@ -825,7 +857,7 @@ body.dsv-open .cursor-thread {
   padding: 0 16px;
   border-radius: 999px;
   background: var(--dsv-accent);
-  color: #0c0c0d;
+  color: var(--dsv-chip-ink);
   font: 700 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -838,8 +870,8 @@ body.dsv-open .cursor-thread {
   z-index: 24;
   padding: 10px 14px;
   border-radius: 999px;
-  background: #f7f1e9;
-  color: #0c0c0d;
+  background: var(--dsv-chip-bg);
+  color: var(--dsv-chip-ink);
   font: 600 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.08em;
   transform: translateX(-50%);
@@ -854,8 +886,8 @@ body.dsv-open .cursor-thread {
   z-index: 200;
   display: grid;
   place-items: center;
-  background: #0c0c0d;
-  color: rgba(247, 241, 233, 0.7);
+  background: var(--dsv-bg);
+  color: rgba(var(--dsv-ink-rgb),0.7);
   font: 500 0.62rem / 1 var(--dsv-mono, monospace);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -904,9 +936,9 @@ body.dsv-open .cursor-thread {
     margin-top: -14px;
     padding: 0 16px 14px;
     overflow-y: auto;
-    border-top: 1px solid rgba(247, 241, 233, 0.16);
+    border-top: 1px solid rgba(var(--dsv-ink-rgb),0.16);
     border-radius: 24px 24px 0 0;
-    background: linear-gradient(180deg, rgba(20, 18, 17, 0.96), #0c0c0d 34%);
+    background: linear-gradient(180deg, rgba(var(--dsv-bg-rgb), 0.96), var(--dsv-bg) 34%);
     box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.5);
   }
 
@@ -925,7 +957,7 @@ body.dsv-open .cursor-thread {
     width: 44px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(247, 241, 233, 0.34);
+    background: rgba(var(--dsv-ink-rgb),0.34);
   }
 
   .dsv-info {
@@ -984,7 +1016,7 @@ body.dsv-open .cursor-thread {
     display: block;
     min-height: 0;
     padding: 10px 0;
-    background: #0c0c0d;
+    background: var(--dsv-bg);
   }
 
   .dsv-filmstrip {

@@ -15,13 +15,16 @@ import {
   ExternalLink,
   Heart,
   Image as ImageIcon,
+  Moon,
   MoveHorizontal,
   RotateCcw,
   RotateCw,
+  Sun,
   X,
   ZoomIn,
   type LucideIcon,
 } from "lucide-react";
+import { useTheme } from "../theme/ThemeProvider";
 import { buildDesignInquiryMessage, buildWhatsAppUrl } from "../../lib/config";
 import { preloadDesignTextures, pruneDesignTextures } from "../../lib/designTextures";
 import { createSpinState } from "../../lib/spin";
@@ -104,6 +107,7 @@ export default function DesignStageViewer({
   const idleTimer = useRef<number | null>(null);
   const hotspotRef = useRef<HotspotId | null>(null);
 
+  const { theme, toggleTheme } = useTheme();
   const reducedMotion = useReducedMotion();
   const canRender3D = useMemo(() => hasWebGL(), []);
   const [activeControl, setActiveControl] = useState<ControlId>("front");
@@ -119,7 +123,7 @@ export default function DesignStageViewer({
   );
   const [lowEnd] = useState(detectLowEnd);
 
-  const palette = useMemo(() => getViewerPalette(design), [design]);
+  const palette = useMemo(() => getViewerPalette(design, theme), [design, theme]);
   const message = useMemo(
     () => buildDesignInquiryMessage(design.id.toUpperCase(), design.title),
     [design.id, design.title],
@@ -441,6 +445,7 @@ export default function DesignStageViewer({
     <div
       ref={rootRef}
       className="dsv"
+      data-theme={theme}
       role="dialog"
       aria-modal="true"
       aria-labelledby="dsv-title"
@@ -470,6 +475,21 @@ export default function DesignStageViewer({
           </span>
         </div>
         <div className="dsv-top-actions">
+          <button
+            type="button"
+            className="dsv-icon-button"
+            onClick={(event) =>
+              toggleTheme({ x: event.clientX, y: event.clientY })
+            }
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Light theme" : "Dark theme"}
+          >
+            {theme === "dark" ? (
+              <Sun size={18} strokeWidth={1.8} aria-hidden="true" />
+            ) : (
+              <Moon size={18} strokeWidth={1.8} aria-hidden="true" />
+            )}
+          </button>
           <button type="button" className="dsv-icon-button" onClick={resetView} aria-label="Reset view">
             <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
           </button>
@@ -497,6 +517,7 @@ export default function DesignStageViewer({
               {canRender3D ? (
                 <ThreeStage
                   design={design}
+                  theme={theme}
                   reducedMotion={reducedMotion}
                   autoRotate={autoRotate}
                   dustCount={dustCount}

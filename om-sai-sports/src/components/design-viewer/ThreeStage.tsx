@@ -20,8 +20,10 @@ import type { SpinState } from "../../lib/spin";
 import {
   CAMERA_PRESETS,
   STAGE_CONFIG,
+  STAGE_THEME,
   jerseyHotspots,
   type CameraPreset,
+  type Theme,
   type ViewerDesign,
 } from "./config";
 import DisplayStand from "./DisplayStand";
@@ -37,6 +39,7 @@ export type StageApi = {
 
 type Props = {
   design: ViewerDesign;
+  theme: Theme;
   reducedMotion: boolean;
   autoRotate: boolean;
   dustCount: number;
@@ -93,6 +96,7 @@ type SceneProps = Omit<Props, "fallback">;
 
 function Scene({
   design,
+  theme,
   reducedMotion,
   autoRotate,
   dustCount,
@@ -106,6 +110,9 @@ function Scene({
   onLoaded,
 }: SceneProps) {
   const { camera, invalidate, size } = useThree();
+  // The canvas runs on demand, so a theme swap needs an explicit redraw.
+  useEffect(() => invalidate(), [theme, glow, accent, invalidate]);
+  const stageTheme = STAGE_THEME[theme];
   const controls = useRef<ComponentRef<typeof OrbitControls> | null>(null);
   const jerseyGroup = useRef<THREE.Group>(null);
   const cameraTween = useRef<gsap.core.Timeline | null>(null);
@@ -261,13 +268,15 @@ function Scene({
 
   return (
     <>
-      <ambientLight intensity={0.42} />
-      <hemisphereLight args={["#fff3e5", "#1a1110", 0.5]} />
+      <ambientLight intensity={stageTheme.ambient} />
+      <hemisphereLight
+        args={[stageTheme.sky, stageTheme.ground, stageTheme.hemi]}
+      />
       <directionalLight
         castShadow
         position={[3.5, 5, 4]}
-        intensity={2.35}
-        color="#fff4ea"
+        intensity={stageTheme.keyIntensity}
+        color={stageTheme.key}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-4}
         shadow-camera-right={4}
@@ -277,12 +286,17 @@ function Scene({
         shadow-camera-far={14}
         shadow-normalBias={0.02}
       />
-      <directionalLight position={[-3.5, 2.6, -4]} intensity={2.1} color={glow} />
-      <Environment resolution={64} frames={1}>
+      <directionalLight
+        position={[-3.5, 2.6, -4]}
+        intensity={stageTheme.backIntensity}
+        color={glow}
+      />
+      {/* Remount on theme change so the baked environment map picks up new lights. */}
+      <Environment key={theme} resolution={64} frames={1}>
         <Lightformer
           form="rect"
           intensity={2.5}
-          color="#fff4ea"
+          color={stageTheme.key}
           position={[0, 4.4, 3.2]}
           scale={[6, 4, 1]}
         />
@@ -314,7 +328,12 @@ function Scene({
         />
       ) : null}
 
-      <DisplayStand accent={accent} introRef={introRef} reducedMotion={reducedMotion} />
+      <DisplayStand
+        accent={accent}
+        theme={theme}
+        introRef={introRef}
+        reducedMotion={reducedMotion}
+      />
 
       <group ref={jerseyGroup} onClick={handleModelClick}>
         <TemplateJersey
@@ -361,7 +380,13 @@ export default function ThreeStage(props: Props) {
           position: STAGE_CONFIG.camera.position,
           fov: STAGE_CONFIG.camera.fov,
         }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+          // Needed for the theme-switch snapshot and for pixel-level checks.
+          preserveDrawingBuffer: true,
+        }}
         onCreated={({ gl }) => {
           gl.outputColorSpace = THREE.SRGBColorSpace;
           gl.toneMapping = THREE.ACESFilmicToneMapping;

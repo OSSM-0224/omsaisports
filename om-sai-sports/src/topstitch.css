@@ -729,7 +729,7 @@
     #ece4d8;
 }
 
-/* The archive preview modal and the 3D stage stay dark on purpose. */
+/* The archive preview modal stays dark on purpose; the full 3D stage follows the theme. */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-dialog {
   --ds-ink: #f7f1e9;

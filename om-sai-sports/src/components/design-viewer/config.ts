@@ -1,4 +1,7 @@
 import type { JerseyDesign } from "../../lib/designs";
+import type { Theme } from "../theme/theme";
+
+export type { Theme };
 
 export type ViewerDesign = JerseyDesign & {
   hotspots?: Record<string, string>;
@@ -60,6 +63,51 @@ export const STAGE_CONFIG = {
     speed: 0.16,
   },
 } as const;
+
+/** Lighting and stand colours for the two site themes. */
+export const STAGE_THEME: Record<
+  Theme,
+  {
+    bg: string;
+    sky: string;
+    ground: string;
+    key: string;
+    ambient: number;
+    hemi: number;
+    keyIntensity: number;
+    backIntensity: number;
+    stand: string;
+    pole: string;
+    sphere: string;
+  }
+> = {
+  dark: {
+    bg: "#0c0c0d",
+    sky: "#fff3e5",
+    ground: "#1a1110",
+    key: "#fff4ea",
+    ambient: 0.42,
+    hemi: 0.5,
+    keyIntensity: 2.35,
+    backIntensity: 2.1,
+    stand: "#191918",
+    pole: "#90908b",
+    sphere: "#b5b3ac",
+  },
+  light: {
+    bg: "#f2ece2",
+    sky: "#ffffff",
+    ground: "#d9cfc2",
+    key: "#fffaf2",
+    ambient: 0.55,
+    hemi: 0.62,
+    keyIntensity: 1.9,
+    backIntensity: 1.35,
+    stand: "#e5dccd",
+    pole: "#c8bfb3",
+    sphere: "#efe8dc",
+  },
+};
 
 export const CAMERA_PRESETS: Record<CameraPreset, CameraPresetConfig> = {
   home: {
@@ -178,7 +226,7 @@ function luminance(hex: string) {
   return red * 0.2126 + green * 0.7152 + blue * 0.0722;
 }
 
-export function getViewerPalette(design: ViewerDesign) {
+export function getViewerPalette(design: ViewerDesign, theme: Theme = "dark") {
   const dc = normalizeHex(design.colors?.[0], normalizeHex(design.accent, "#8d2438"));
   const dc2 = normalizeHex(design.colors?.[1], "#e8dcc0");
   const [dcR, dcG, dcB] = hexToRgb(dc);
@@ -186,7 +234,8 @@ export function getViewerPalette(design: ViewerDesign) {
   const glow = luminance(dc) >= luminance(dc2) ? dc : dc2;
   const counter = glow === dc ? dc2 : dc;
   const [glowR, glowG, glowB] = hexToRgb(glow);
-  const edge = mixHex("#0c0c0d", counter, 0.15);
+  // The edge tint should melt into the current world, not always into dark.
+  const edge = mixHex(STAGE_THEME[theme].bg, counter, 0.15);
   const [edgeR, edgeG, edgeB] = hexToRgb(edge);
 
   return {
@@ -195,10 +244,11 @@ export function getViewerPalette(design: ViewerDesign) {
     glow,
     edge,
     rgb: {
-      dc: `${dcR} ${dcG} ${dcB}`,
-      dc2: `${dc2R} ${dc2G} ${dc2B}`,
-      glow: `${glowR} ${glowG} ${glowB}`,
-      edge: `${edgeR} ${edgeG} ${edgeB}`,
+      // Comma separated so the existing `rgba(var(--dsv-*-rgb), a)` works.
+      dc: `${dcR}, ${dcG}, ${dcB}`,
+      dc2: `${dc2R}, ${dc2G}, ${dc2B}`,
+      glow: `${glowR}, ${glowG}, ${glowB}`,
+      edge: `${edgeR}, ${edgeG}, ${edgeB}`,
     },
   } as const;
 }
