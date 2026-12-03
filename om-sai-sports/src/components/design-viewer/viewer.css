@@ -101,10 +101,6 @@ body.dsv-open .cursor-thread {
   box-shadow: inset 0 0 180px 70px rgba(22, 18, 15, 0.16);
 }
 
-.dsv[data-theme="light"] .dsv-contact-shadow {
-  background: radial-gradient(closest-side, rgba(22, 18, 15, 0.28), transparent 72%);
-}
-
 .dsv[data-theme="light"] .dsv-grain {
   opacity: 0.04;
 }
@@ -399,51 +395,6 @@ body.dsv-open .cursor-thread {
   font: 500 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.18em;
   pointer-events: none;
-}
-
-.dsv-floor {
-  position: absolute;
-  left: 50%;
-  top: 66%;
-  z-index: 2;
-  width: min(72%, 640px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.dsv-floor-ring {
-  position: absolute;
-  inset: 0;
-  transform: rotateX(70deg);
-  transform-style: preserve-3d;
-}
-
-.dsv-floor-ring-spin {
-  width: 100%;
-  height: 100%;
-}
-
-.dsv-floor-ring svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  color: rgba(var(--dsv-ink-rgb),0.55);
-  font: 500 11px var(--dsv-mono);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
-.dsv-contact-shadow {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  width: 48%;
-  height: 14%;
-  transform: translate(-50%, -50%) rotateX(70deg);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.68), transparent 72%);
-  filter: blur(12px);
 }
 
 .dsv-edge-arrow {
@@ -914,10 +865,6 @@ body.dsv-open .cursor-thread {
     height: 62svh;
     min-height: 360px;
     padding: 0 10px;
-  }
-
-  .dsv-floor {
-    width: min(94%, 520px);
   }
 
   .dsv-back-row {

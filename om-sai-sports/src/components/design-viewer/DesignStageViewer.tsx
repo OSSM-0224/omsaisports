@@ -38,7 +38,6 @@ import {
   type HotspotId,
   type ViewerDesign,
 } from "./config";
-import FloorRing from "./FloorRing";
 import HotspotOverlay, { type HotspotElementMap } from "./HotspotOverlay";
 import { useReducedMotion, useViewerMotion } from "./motion";
 import ThreeStage, { hasWebGL, type StageApi } from "./ThreeStage";
@@ -512,7 +511,6 @@ export default function DesignStageViewer({
           onPointerDown={markInteraction}
         >
           <div ref={stageVisualRef} className="dsv-stage-visual">
-            <FloorRing madeFor={madeFor} />
             <div className="dsv-stage-layer dsv-canvas-layer">
               {canRender3D ? (
                 <ThreeStage

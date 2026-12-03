@@ -26,7 +26,7 @@ import {
   type Theme,
   type ViewerDesign,
 } from "./config";
-import DisplayStand from "./DisplayStand";
+import FloorRing from "./FloorRing";
 import type { HotspotElementMap } from "./HotspotOverlay";
 
 gsap.registerPlugin(useGSAP);
@@ -328,10 +328,9 @@ function Scene({
         />
       ) : null}
 
-      <DisplayStand
-        accent={accent}
+      <FloorRing
+        madeFor={design.madeFor || design.tag || "Custom"}
         theme={theme}
-        introRef={introRef}
         reducedMotion={reducedMotion}
       />
 

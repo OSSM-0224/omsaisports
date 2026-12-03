@@ -38,14 +38,9 @@ export const STAGE_CONFIG = {
     baseX: 0,
     baseY: 1.17,
   },
-  stand: {
-    baseY: -0.48,
-    baseRadius: 0.55,
-    baseHeight: 0.04,
-    poleRadius: 0.025,
-    poleHeight: 2.9,
-    poleZ: -0.2,
-    rimTube: 0.012,
+  ring: {
+    y: -0.36,
+    size: 4.6,
   },
   camera: {
     position: [0, 1.3, 8] as [number, number, number],
@@ -64,7 +59,7 @@ export const STAGE_CONFIG = {
   },
 } as const;
 
-/** Lighting and stand colours for the two site themes. */
+/** Lighting and ground-ring colours for the two site themes. */
 export const STAGE_THEME: Record<
   Theme,
   {
@@ -76,9 +71,8 @@ export const STAGE_THEME: Record<
     hemi: number;
     keyIntensity: number;
     backIntensity: number;
-    stand: string;
-    pole: string;
-    sphere: string;
+    ring: string;
+    shadow: string;
   }
 > = {
   dark: {
@@ -90,9 +84,8 @@ export const STAGE_THEME: Record<
     hemi: 0.5,
     keyIntensity: 2.35,
     backIntensity: 2.1,
-    stand: "#191918",
-    pole: "#90908b",
-    sphere: "#b5b3ac",
+    ring: "#f7f1e9",
+    shadow: "rgba(0, 0, 0, 0.62)",
   },
   light: {
     bg: "#f2ece2",
@@ -103,9 +96,8 @@ export const STAGE_THEME: Record<
     hemi: 0.62,
     keyIntensity: 1.9,
     backIntensity: 1.35,
-    stand: "#e5dccd",
-    pole: "#c8bfb3",
-    sphere: "#efe8dc",
+    ring: "#16120f",
+    shadow: "rgba(22, 18, 15, 0.26)",
   },
 };
 
