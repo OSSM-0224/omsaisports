@@ -10,6 +10,7 @@ import "../topstitch.css";
 import "../design-showcase.css";
 import "../components/design-card.css";
 import "../components/design-viewer/viewer.css";
+import "../design-detail.css";
 
 const ogImage = "/HeroSectionbackgrounImage.png";
 
