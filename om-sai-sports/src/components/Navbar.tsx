@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import ThemeToggle from "./theme/ThemeToggle";
 
-const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999";
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218";
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@omsaisports.com";
-const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 XXXXX XXXXX";
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "omsaisports1975@gmail.com";
+const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 99202 00218";
 
 type PillLink = { label: string; hash?: string; href?: string };
 

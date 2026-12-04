@@ -4,12 +4,12 @@ export const BRAND = {
   founder: "Yashwant Namdeo Mhatre",
   region: "Navi Mumbai, Maharashtra",
   address: "Plot 14, Sector 7, Panvel – Navi Mumbai, Maharashtra 410206",
-  phoneDisplay: "+91 98200 00000",
-  email: "hello@omsaisports.in",
-  instagramHandle: "@omsaisports.in",
-  instagramUrl: "https://instagram.com",
+  phoneDisplay: "+91 99202 00218",
+  email: "omsaisports1975@gmail.com",
+  instagramHandle: "@__om_sai_sports__",
+  instagramUrl: "https://www.instagram.com/__om_sai_sports__/",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919820000000",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218",
 };
 
 export function buildWhatsAppUrl(message: string): string {

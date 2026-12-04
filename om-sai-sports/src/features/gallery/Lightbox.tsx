@@ -7,7 +7,7 @@ import type {Design} from "../../types";
 export default function Lightbox({designs,index,onClose,onMove}:{designs:Design[];index:number|null;onClose:()=>void;onMove:(n:number)=>void}){
  const d=index===null?null:designs[index];
  useEffect(()=>{if(!d)return;const f=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();if(e.key==="ArrowRight")onMove((index!+1)%designs.length);if(e.key==="ArrowLeft")onMove((index!-1+designs.length)%designs.length)};window.addEventListener("keydown",f);document.body.style.overflow="hidden";return()=>{window.removeEventListener("keydown",f);document.body.style.overflow=""}},[d,index,designs.length,onClose,onMove]);
- const wa=`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER||"919999999999"}?text=${encodeURIComponent(`Hi, I liked design ${d?.id} - ${d?.title} on your website. I’d like to know more.`)}`;
+ const wa=`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER||"919920200218"}?text=${encodeURIComponent(`Hi, I liked design ${d?.id} - ${d?.title} on your website. I’d like to know more.`)}`;
  return <AnimatePresence>{d&&<motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={`${d.title} design preview`} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}>
   <button className="lightbox-close" onClick={onClose} aria-label="Close" data-cursor="CLOSE"><X/></button>
   <button className="lightbox-arrow prev" onClick={e=>{e.stopPropagation();onMove((index!-1+designs.length)%designs.length)}} aria-label="Previous" data-cursor="PREVIOUS"><ChevronLeft/></button>

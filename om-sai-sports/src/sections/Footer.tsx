@@ -11,7 +11,7 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 const whatsappNumber = BRAND.whatsappNumber.replace(/\D/g, "");
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || BRAND.email;
-const instagramUrl = `https://instagram.com/${BRAND.instagramHandle.replace(/^@/, "")}`;
+const instagramUrl = BRAND.instagramUrl;
 
 const WhatsAppIcon = (
   <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

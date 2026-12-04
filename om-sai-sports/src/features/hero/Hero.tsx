@@ -122,7 +122,7 @@ export default function Hero() {
             Explore designs <ArrowDownRight size={17} />
           </a>
           <a
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999"}`}
+            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218"}`}
             className="button button-outline"
             target="_blank"
             rel="noreferrer"
