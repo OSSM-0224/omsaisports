@@ -6,6 +6,7 @@ import BeamWordmarkFooter, {
   type FooterSocial,
 } from "@/components/ui/beam-wordmark-footer";
 import { BRAND } from "../lib/config";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const whatsappNumber = BRAND.whatsappNumber.replace(/\D/g, "");
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
@@ -26,7 +27,28 @@ const MailIcon = (
   </g>
 );
 
+const FOOTER_PALETTE = {
+  dark: {
+    background: "#0C0C0D",
+    ink: "#F7F1E9",
+    muted: "#8F8880",
+    accent: "#FF5A00",
+    wordTop: "#7A2A00",
+    wordFoot: "#0C0C0D",
+  },
+  light: {
+    background: "#F2ECE2",
+    ink: "#16120F",
+    muted: "#6B6258",
+    accent: "#E14B00",
+    wordTop: "#D9BFA2",
+    wordFoot: "#F2ECE2",
+  },
+} as const;
+
 export default function Footer() {
+  const { theme } = useTheme();
+  const palette = FOOTER_PALETTE[theme];
   const isHome = usePathname() === "/";
   const hash = (id: string) => (isHome ? id : `/${id}`);
 
