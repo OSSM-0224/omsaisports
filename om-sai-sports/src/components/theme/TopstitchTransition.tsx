@@ -44,6 +44,34 @@ function readToken(
   return styles.getPropertyValue(name).trim() || fallback;
 }
 
+/**
+ * The stitch engine draws its clip shape in viewport coordinates, but the
+ * clip is applied to `#root`, whose coordinate system starts at the top of
+ * the document. Offset every point by the current scroll so the reveal stays
+ * pinned to the viewport even while the user scrolls mid-transition.
+ */
+function translateClip(clip: string, dx: number, dy: number) {
+  if (clip.startsWith("polygon(")) {
+    return clip.replace(
+      /(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/g,
+      (_match, px: string, py: string) =>
+        `${(parseFloat(px) + dx).toFixed(1)}px ${(parseFloat(py) + dy).toFixed(1)}px`,
+    );
+  }
+
+  const path = clip.match(/^path\('(.+)'\)$/);
+  if (path) {
+    const moved = path[1].replace(
+      /([ML])\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g,
+      (_match, command: string, px: string, py: string) =>
+        `${command}${parseFloat(px) + dx} ${parseFloat(py) + dy}`,
+    );
+    return `path('${moved}')`;
+  }
+
+  return clip;
+}
+
 function syncFormValues(source: HTMLElement, clone: HTMLElement) {
   source.querySelectorAll("input").forEach((node, index) => {
     if (!(node instanceof HTMLInputElement)) return;
@@ -175,6 +203,12 @@ export default function TopstitchTransition() {
         return true;
       }
 
+      // `#root` normally starts at the document origin, but measure it once so
+      // the viewport-relative clip stays correct on any scrolled page.
+      const rootRect = root.getBoundingClientRect();
+      const rootDocX = rootRect.left + window.scrollX;
+      const rootDocY = rootRect.top + window.scrollY;
+
       busy = true;
 
       /*
@@ -189,8 +223,11 @@ export default function TopstitchTransition() {
       overlay.dataset.theme = request.from;
       overlay.setAttribute("aria-hidden", "true");
       overlay.setAttribute("inert", "");
-      overlay.style.width = `${vw}px`;
-      overlay.style.height = `${vh}px`;
+      // Fill the live viewport rather than a fixed pixel height: mobile browser
+      // chrome changes `innerHeight` while the user scrolls during the switch.
+      overlay.style.inset = "0";
+      overlay.style.width = "auto";
+      overlay.style.height = "auto";
       overlay.style.visibility = "hidden";
 
       const frame = document.createElement("iframe");
@@ -262,7 +299,11 @@ export default function TopstitchTransition() {
         sfx: () => {},
         setClip: (value: string) => {
           if (!started || finished) return;
-          root.style.clipPath = value;
+          root.style.clipPath = translateClip(
+            value,
+            window.scrollX - rootDocX,
+            window.scrollY - rootDocY,
+          );
         },
         needle: null as unknown as EngineEnv["needle"],
       };
@@ -273,8 +314,12 @@ export default function TopstitchTransition() {
       let finishCall: gsap.core.Tween | null = null;
       let finished = false;
       let started = false;
+      let revealing = false;
       let copyWatch = 0;
       let paintCount = 0;
+      let finishGuard = 0;
+      let revealPoll = 0;
+      let revealFallback = 0;
 
       const syncFrame = () => {
         const win = frame.contentWindow;
@@ -287,6 +332,9 @@ export default function TopstitchTransition() {
       const cleanup = () => {
         gsap.ticker.remove(frameStep);
         window.clearInterval(copyWatch);
+        window.clearInterval(revealPoll);
+        window.clearTimeout(revealFallback);
+        window.clearTimeout(finishGuard);
         finishCall?.kill();
         finishCall = null;
         timeline?.kill();
@@ -330,10 +378,15 @@ export default function TopstitchTransition() {
         // Hard stop at the reference duration; a few decorative tweens can
         // spill past the cloth fade, and the theme should flip on time.
         finishCall = gsap.delayedCall(TRANSITION_SECONDS, finish);
+        // Safety net: if the GSAP ticker is throttled (tab switch, low power),
+        // never leave the old clone or the clip path behind.
+        window.clearTimeout(finishGuard);
+        finishGuard = window.setTimeout(finish, (TRANSITION_SECONDS + 1) * 1000);
       };
 
       const beginReveal = () => {
-        if (started || finished) return;
+        if (started || finished || revealing) return;
+        revealing = true;
 
         // The old-theme clone now covers the viewport, so the live page can
         // switch theme without flashing. Lift the live page above the clone
@@ -364,13 +417,39 @@ export default function TopstitchTransition() {
       /**
        * The iframe starts as a blank document; its `load` event waits for every
        * image, which can be later than the switch itself. Poll until the parsed
-       * clone has canvases, then snapshot the live WebGL frames.
+       * clone has its DOM and canvases, then snapshot the live WebGL frames.
        */
+      let canvasesPainted = false;
       const paintCanvases = () => {
+        if (canvasesPainted) return true;
         const doc = frame.contentDocument;
         if (!doc || !doc.querySelector("canvas")) return false;
         copyCanvases(root, doc);
+        canvasesPainted = true;
         return true;
+      };
+
+      /** True once the outgoing-theme clone has parsed and can be painted. */
+      const cloneReady = () => {
+        const doc = frame.contentDocument;
+        if (!doc) return false;
+        if (doc.documentElement.dataset.theme !== request.from) return false;
+        if (!doc.body || !doc.body.firstElementChild) return false;
+        if (root.querySelector("canvas") && !paintCanvases()) return false;
+        return true;
+      };
+
+      const tryReveal = () => {
+        if (started || finished) {
+          window.clearInterval(revealPoll);
+          return;
+        }
+        if (!cloneReady()) return;
+        window.clearInterval(revealPoll);
+        window.clearTimeout(revealFallback);
+        // Two frames so the parsed clone has actually painted before the live
+        // page flips theme underneath it.
+        requestAnimationFrame(() => requestAnimationFrame(beginReveal));
       };
 
       copyWatch = window.setInterval(() => {
@@ -402,7 +481,14 @@ export default function TopstitchTransition() {
       };
 
       frame.addEventListener("load", onFrameLoad, { once: true });
-      requestAnimationFrame(() => requestAnimationFrame(beginReveal));
+      // Wait for the outgoing clone to exist before covering the live page.
+      // Revealing too early shows a blank overlay while React flips theme,
+      // which reads as a full-page re-render.
+      revealPoll = window.setInterval(tryReveal, 40);
+      revealFallback = window.setTimeout(() => {
+        window.clearInterval(revealPoll);
+        requestAnimationFrame(() => requestAnimationFrame(beginReveal));
+      }, 700);
 
       frameStep(gsap.ticker.time, 16.7);
       gsap.ticker.add(frameStep);
@@ -417,6 +503,9 @@ export default function TopstitchTransition() {
       );
 
       cleanupCurrent = cleanup;
+      // Independent of the GSAP clock: never leave the overlay or clip behind.
+      window.clearTimeout(finishGuard);
+      finishGuard = window.setTimeout(finish, (TRANSITION_SECONDS + 3) * 1000);
       return true;
     };
 
