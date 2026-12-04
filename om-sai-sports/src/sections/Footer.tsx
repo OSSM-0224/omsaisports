@@ -90,12 +90,12 @@ export default function Footer() {
         { lead: "Made for the moments that ", label: "matter", tail: "." },
       ]}
       cut={0.16}
-      background="#0C0C0D"
-      ink="#F7F1E9"
-      muted="#8F8880"
-      accent="#FF5A00"
-      wordTop="#7A2A00"
-      wordFoot="#0C0C0D"
+      background={palette.background}
+      ink={palette.ink}
+      muted={palette.muted}
+      accent={palette.accent}
+      wordTop={palette.wordTop}
+      wordFoot={palette.wordFoot}
       fontSans="'Space Grotesk', 'DM Sans', ui-sans-serif, system-ui, sans-serif"
       wordWeight={700}
     />
