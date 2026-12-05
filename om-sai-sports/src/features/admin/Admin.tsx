@@ -250,7 +250,10 @@ export default function Admin() {
       <div className="admin-dashboard">
         <header>
           <div><span className="eyebrow">OM SAI SPORTS / PRIVATE</span><h1>Design desk.</h1></div>
-          <button className="button button-outline" onClick={() => supabase?.auth.signOut()}><LogOut size={16} /> Sign out</button>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <button className="button button-outline" onClick={() => router.push("/admin/jersey-upload")}>Jersey upload</button>
+            <button className="button button-outline" onClick={() => supabase?.auth.signOut()}><LogOut size={16} /> Sign out</button>
+          </div>
         </header>
 
         <section className="admin-hero">
