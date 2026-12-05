@@ -1,3 +1,5 @@
+import { supabase } from "./supabase";
+
 export interface JerseyDesign {
   id: string;
   title: string;
@@ -22,10 +24,52 @@ interface DesignManifest {
   designs: JerseyDesign[];
 }
 
+type JerseyDesignRow = {
+  design_id: string;
+  title: string;
+  category: string | null;
+  tag: string | null;
+  thumb_url: string | null;
+  image_url: string | null;
+  accent: string | null;
+  sleeve_color: string | null;
+  collar_color: string | null;
+  placket_color: string | null;
+  silhouette: string | null;
+  made_for: string | null;
+  season_year: string | null;
+  jersey_number: string | null;
+  colors: string[] | null;
+  specs: string[] | null;
+  is_new: boolean | null;
+  created_at: string;
+};
+
 let manifestPromise: Promise<JerseyDesign[]> | null = null;
 
-/** Loads the design manifest once. Adding a design only needs a manifest entry. */
-export function getDesigns(): Promise<JerseyDesign[]> {
+function mapRow(row: JerseyDesignRow): JerseyDesign {
+  return {
+    id: row.design_id,
+    title: row.title,
+    category: row.category || "sports",
+    tag: row.tag || undefined,
+    thumb: row.thumb_url || row.image_url || "",
+    image: row.image_url || row.thumb_url || undefined,
+    accent: row.accent || undefined,
+    sleeveColor: row.sleeve_color || undefined,
+    collarColor: row.collar_color || undefined,
+    placketColor: row.placket_color || undefined,
+    silhouette: (row.silhouette as JerseyDesign["silhouette"]) || undefined,
+    madeFor: row.made_for || undefined,
+    seasonYear: row.season_year || undefined,
+    jerseyNumber: row.jersey_number || undefined,
+    colors: row.colors && row.colors.length ? row.colors : undefined,
+    specs: row.specs && row.specs.length ? row.specs : undefined,
+    isNew: row.is_new ?? undefined,
+  };
+}
+
+async function getManifestDesigns(): Promise<JerseyDesign[]> {
   if (!manifestPromise) {
     manifestPromise = fetch("/designs/manifest.json", { cache: "no-cache" })
       .then((response) => {
@@ -39,4 +83,25 @@ export function getDesigns(): Promise<JerseyDesign[]> {
       });
   }
   return manifestPromise;
+}
+
+/** Loads jersey designs. Prefers Supabase when configured; falls back to manifest.json. */
+export async function getDesigns(): Promise<JerseyDesign[]> {
+  const manifest = await getManifestDesigns().catch(() => [] as JerseyDesign[]);
+  if (!supabase) return manifest;
+
+  const { data, error } = await supabase
+    .from("jersey_designs")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error || !data?.length) {
+    // Table missing/empty/error: keep site working with manifest.
+    return manifest;
+  }
+
+  const fromDb = (data as JerseyDesignRow[]).map(mapRow);
+  const seen = new Set(fromDb.map((d) => d.id));
+  const merged = [...fromDb, ...manifest.filter((d) => !seen.has(d.id))];
+  return merged.length ? merged : manifest;
 }
