@@ -301,9 +301,12 @@ export default function DesignStageViewer({
       designs[currentIndex - 1]?.image,
       designs[currentIndex + 1]?.image,
     ].filter((url): url is string => Boolean(url));
-    preloadDesignTextures(neighbours);
+    const related = [design.image, ...neighbours].filter(
+      (url): url is string => Boolean(url),
+    );
+    preloadDesignTextures(related);
     const timer = window.setTimeout(() => {
-      pruneDesignTextures([design.image, ...neighbours].filter((url): url is string => Boolean(url)));
+      pruneDesignTextures(related);
     }, 900);
     return () => window.clearTimeout(timer);
   }, [design.id, design.image, designs]);

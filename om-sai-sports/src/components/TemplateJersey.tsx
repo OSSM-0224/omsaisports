@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -91,7 +98,6 @@ export default function TemplateJersey({
   const trimMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const collarMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
   const placketMaterial = useRef<THREE.MeshStandardMaterial | null>(null);
-  const placeholder = useRef<{ map: THREE.Texture | null; color: THREE.Color } | null>(null);
   const anisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
 
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
@@ -112,7 +118,7 @@ export default function TemplateJersey({
     return { center, scale: MODEL_HEIGHT / Math.max(size.y, 0.0001) };
   }, [scene]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const owned: THREE.Material[] = [];
     const fabrics: THREE.MeshStandardMaterial[] = [];
 
@@ -135,9 +141,14 @@ export default function TemplateJersey({
     });
 
     fabricMaterials.current = fabrics;
-    placeholder.current = fabrics[0]
-      ? { map: fabrics[0].map, color: fabrics[0].color.clone() }
-      : null;
+
+    // The GLB ships with a baked bvpt1 texture on the fabric. Drop it so that
+    // artwork never flashes before the active design texture is ready.
+    for (const fabric of fabrics) {
+      fabric.map = null;
+      fabric.needsUpdate = true;
+    }
+
     trimMaterial.current = findMaterial(
       scene,
       ["EndSleeves"],
@@ -156,7 +167,6 @@ export default function TemplateJersey({
       trimMaterial.current = null;
       collarMaterial.current = null;
       placketMaterial.current = null;
-      placeholder.current = null;
     };
   }, [scene]);
 
@@ -189,13 +199,14 @@ export default function TemplateJersey({
     };
   }, [design.image, anisotropy]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // While the active texture loads, tint the fabric with the design accent
+    // instead of leaving the GLB's baked artwork (or plain white) on screen.
+    const loadingColor = design.accent || design.colors?.[0] || "#9a9a9a";
+
     for (const fabric of fabricMaterials.current) {
-      // While a new texture loads, fall back to the template's own placeholder
-      // instead of holding a texture that the cache may have disposed.
-      fabric.map = texture ?? placeholder.current?.map ?? null;
-      if (texture) fabric.color.set("#ffffff");
-      else if (placeholder.current) fabric.color.copy(placeholder.current.color);
+      fabric.map = texture ?? null;
+      fabric.color.set(texture ? "#ffffff" : loadingColor);
       fabric.needsUpdate = true;
     }
 
@@ -229,6 +240,7 @@ export default function TemplateJersey({
   }, [
     texture,
     design.accent,
+    design.colors,
     design.sleeveColor,
     design.collarColor,
     design.placketColor,
