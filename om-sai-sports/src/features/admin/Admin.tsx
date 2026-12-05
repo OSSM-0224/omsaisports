@@ -81,11 +81,30 @@ export default function Admin() {
     e.preventDefault();
     if (!supabase) return;
     const fd = new FormData(e.currentTarget);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(fd.get("email")),
-      password: String(fd.get("password"))
+    const email = String(fd.get("email"));
+    const password = String(fd.get("password"));
+
+    const res = await fetch("/api/admin/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
     });
-    setMsg(error?.message ?? "");
+    const payload = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) {
+      setMsg(payload.error || "Login failed.");
+      return;
+    }
+
+    // Also create browser Supabase session so DB RLS (authenticated) works.
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setMsg(error.message);
+      return;
+    }
+
+    setMsg("");
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next && next.startsWith("/admin")) router.push(next);
   }
 
   async function upload(e: ChangeEvent<HTMLInputElement>) {
@@ -252,7 +271,7 @@ export default function Admin() {
           <div><span className="eyebrow">OM SAI SPORTS / PRIVATE</span><h1>Design desk.</h1></div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <button className="button button-outline" onClick={() => router.push("/admin/jersey-upload")}>Jersey upload</button>
-            <button className="button button-outline" onClick={() => supabase?.auth.signOut()}><LogOut size={16} /> Sign out</button>
+            <button className="button button-outline" onClick={async () => { await fetch("/api/admin/session", { method: "DELETE" }); await supabase?.auth.signOut(); router.push("/admin"); router.refresh(); }}><LogOut size={16} /> Sign out</button>
           </div>
         </header>
 

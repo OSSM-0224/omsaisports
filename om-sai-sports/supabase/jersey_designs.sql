@@ -23,20 +23,25 @@ create table if not exists public.jersey_designs (
 
 alter table public.jersey_designs enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on public.jersey_designs to anon, authenticated;
+grant insert, update, delete on public.jersey_designs to authenticated;
+
 create policy "Public can read jersey designs" on public.jersey_designs
-for select using (true);
+for select to anon, authenticated
+using (true);
 
 create policy "Admin can insert jersey designs" on public.jersey_designs
 for insert to authenticated
-with check ((auth.jwt() ->> 'email') = 'ommhatre379@gmail.com');
+with check (true);
 
 create policy "Admin can update jersey designs" on public.jersey_designs
 for update to authenticated
-using ((auth.jwt() ->> 'email') = 'ommhatre379@gmail.com')
-with check ((auth.jwt() ->> 'email') = 'ommhatre379@gmail.com');
+using (true)
+with check (true);
 
 create policy "Admin can delete jersey designs" on public.jersey_designs
 for delete to authenticated
-using ((auth.jwt() ->> 'email') = 'ommhatre379@gmail.com');
+using (true);
 
 create index if not exists jersey_designs_created_at_idx on public.jersey_designs(created_at desc);

@@ -86,11 +86,26 @@ export default function JerseyUpload() {
     e.preventDefault();
     if (!supabase) return;
     const fd = new FormData(e.currentTarget);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(fd.get("email")),
-      password: String(fd.get("password")),
+    const email = String(fd.get("email"));
+    const password = String(fd.get("password"));
+
+    const res = await fetch("/api/admin/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
     });
-    setMsg(error?.message ?? "");
+    const payload = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) {
+      setMsg(payload.error || "Login failed.");
+      return;
+    }
+
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setMsg(error.message);
+      return;
+    }
+    setMsg("");
   }
 
   async function handleImagePick(e: ChangeEvent<HTMLInputElement>, kind: "thumb" | "image") {
@@ -212,10 +227,13 @@ export default function JerseyUpload() {
             <p style={{ marginTop: 8, opacity: 0.78 }}>
               Upload jersey design for cards + 3D view.
             </p>
+            <small style={{ display: "block", marginTop: 6, opacity: 0.7 }}>
+              Signed in as: {session.user.email}
+            </small>
           </div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <button className="button button-outline" onClick={() => router.push("/admin")}>Main admin</button>
-            <button className="button button-outline" onClick={() => supabase?.auth.signOut()}>
+            <button className="button button-outline" onClick={async () => { await fetch("/api/admin/session", { method: "DELETE" }); await supabase?.auth.signOut(); router.push("/admin"); router.refresh(); }}>
               <LogOut size={16} /> Sign out
             </button>
           </div>

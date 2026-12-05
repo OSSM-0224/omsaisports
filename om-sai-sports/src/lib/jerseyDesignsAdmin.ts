@@ -67,12 +67,18 @@ export async function getJerseyDesignsFromDb(): Promise<JerseyDesign[]> {
     .from("jersey_designs")
     .select("*")
     .order("created_at", { ascending: false });
-  if (error) throw error;
+  if (error) throw new Error(error.message || "Supabase request failed.");
   return ((data as JerseyDesignRow[] | null) ?? []).map(mapRow);
 }
 
 export async function saveJerseyDesign(input: JerseyDesignInput): Promise<void> {
   if (!supabase) throw new Error("Connect Supabase before saving.");
+  const { data: sessionData } = await supabase.auth.getSession();
+  const email = sessionData.session?.user?.email;
+  if (!email) {
+    throw new Error("Admin session missing. Please sign out and sign in again.");
+  }
+
   const { error } = await supabase.from("jersey_designs").upsert(
     {
       design_id: input.id,
@@ -94,11 +100,11 @@ export async function saveJerseyDesign(input: JerseyDesignInput): Promise<void> 
     },
     { onConflict: "design_id" },
   );
-  if (error) throw error;
+  if (error) throw new Error(error.message || "Supabase request failed.");
 }
 
 export async function deleteJerseyDesign(id: string): Promise<void> {
   if (!supabase) throw new Error("Connect Supabase before deleting.");
   const { error } = await supabase.from("jersey_designs").delete().eq("design_id", id);
-  if (error) throw error;
+  if (error) throw new Error(error.message || "Supabase request failed.");
 }
