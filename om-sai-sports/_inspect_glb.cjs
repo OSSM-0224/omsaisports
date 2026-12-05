@@ -1,0 +1,15 @@
+﻿const fs = require("fs");
+const path = "public/models/3D Mockup normal sleeves animation.glb";
+const buf = fs.readFileSync(path);
+const magic = buf.readUInt32LE(0);
+const version = buf.readUInt32LE(4);
+const total = buf.readUInt32LE(8);
+const jsonLen = buf.readUInt32LE(12);
+const jsonType = buf.readUInt32LE(16);
+const json = JSON.parse(buf.slice(20, 20 + jsonLen).toString("utf8"));
+console.log("magic/version/bytes", magic.toString(16), version, total);
+console.log("meshes:", (json.meshes||[]).map(m => ({name:m.name, prims:m.primitives.length})));
+console.log("materials:", (json.materials||[]).map(m => m.name));
+console.log("nodes:", (json.nodes||[]).map(n => n.name).filter(Boolean));
+console.log("images:", (json.images||[]).map(i => i.name || i.mimeType));
+console.log("animations:", (json.animations||[]).map(a => a.name));
