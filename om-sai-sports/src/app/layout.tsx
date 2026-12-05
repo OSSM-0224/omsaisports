@@ -131,7 +131,7 @@ export default function RootLayout({
         />
         <link rel="stylesheet" href="/cursor/cursor.css" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Script
           id="theme-init"
           strategy="beforeInteractive"
