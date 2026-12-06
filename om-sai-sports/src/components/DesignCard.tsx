@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";

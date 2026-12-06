@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { Moon, Sun } from "lucide-react";
 import { STITCH_LABELS } from "./theme";

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, type MotionValue, useReducedMotion } from "motion/react";
 import { getHeroVideoSources } from "../../lib/storage";

@@ -1,3 +1,5 @@
+"use client";
+
 import {useMemo,useState} from "react";
 import {Search,ArrowUpRight} from "lucide-react";
 import type {Design} from "../../types";
