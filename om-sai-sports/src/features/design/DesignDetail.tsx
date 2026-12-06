@@ -180,7 +180,8 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
               </h1>
 
               <p className="dp-lead">
-                {design.description || "A custom teamwear concept made for movement, identity and the moments that bring a team together."}
+                {design.description ||
+                  `A custom ${design.category.toLowerCase()} jersey design by OM SAI SPORTS, made in Navi Mumbai. Personalised with your team name, player numbers, colours and logo using premium sublimation printing.`}
               </p>
 
               <div className="dp-chips" aria-label="Categories">
@@ -252,21 +253,21 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
             </div>
           </section>
 
-          <section className="dp-story" aria-label="What you get">
+          <section className="dp-story" aria-label="What you get with this custom jersey">
             <div className="dp-story-card">
               <p className="dp-story-index">01</p>
               <h2 className="dp-story-title">Your colours, your name</h2>
-              <p className="dp-story-text">Every design is customised for your team. Colours, names, numbers, and logos placed the way you want.</p>
+              <p className="dp-story-text">Every custom jersey is personalised for your team. Choose your colours, add player names, numbers, and your school or club logo, placed exactly the way you want.</p>
             </div>
             <div className="dp-story-card">
               <p className="dp-story-index">02</p>
               <h2 className="dp-story-title">Print that lasts</h2>
-              <p className="dp-story-text">Full sublimation print that stays sharp through the season. No peeling, no fading, no shortcuts.</p>
+              <p className="dp-story-text">We use full sublimation printing on quality sports fabric so the colours stay sharp, the design stays breathable, and the jersey holds up match after match.</p>
             </div>
             <div className="dp-story-card">
               <p className="dp-story-index">03</p>
               <h2 className="dp-story-title">Made in Navi Mumbai</h2>
-              <p className="dp-story-text">Designed and produced by OM SAI SPORTS since 2000. Local craft, trusted by schools and clubs across the region.</p>
+              <p className="dp-story-text">Designed and manufactured by OM SAI SPORTS in Navi Mumbai since 2000. Trusted by schools, colleges, academies and clubs across Maharashtra for custom sports teamwear.</p>
             </div>
           </section>
 
