@@ -617,11 +617,11 @@ export default function DesignStageViewer({
             ) : null}
 
             <div className="dsv-palette dsv-reveal-line">
-              {colors.map((color) => (
+              {colors.map((color, index) => (
                 <button
                   type="button"
                   className="dsv-swatch"
-                  key={color}
+                  key={`${color}-${index}`}
                   onClick={() => copyText(color, "Copied")}
                   aria-label={`Copy colour ${color}`}
                 >

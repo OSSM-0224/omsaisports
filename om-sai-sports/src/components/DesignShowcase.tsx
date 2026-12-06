@@ -73,24 +73,29 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     );
   }, []);
 
-  const loadDesigns = useCallback(() => {
-    setStatus("loading");
-    setError("");
+  const loadDesigns = useCallback((silent = false) => {
+    if (!silent) {
+      setStatus("loading");
+      setError("");
+    }
     getDesigns()
       .then((next) => {
         setDesigns(next);
-        setVisibleCount(PAGE_SIZE);
+        setVisibleCount((count) => (silent ? count : PAGE_SIZE));
         setStatus("ready");
       })
       .catch((reason: unknown) => {
-        setError(reason instanceof Error ? reason.message : "The jersey archive could not be loaded.");
-        setStatus("error");
+        if (!silent) {
+          setError(reason instanceof Error ? reason.message : "The jersey archive could not be loaded.");
+          setStatus("error");
+        }
       });
   }, []);
 
   useEffect(() => {
-    if (initialDesigns && initialDesigns.length > 0) return;
-    loadDesigns();
+    // Always refresh from DB + manifest so admin updates (colors/images) appear.
+    const hasInitial = Boolean(initialDesigns && initialDesigns.length > 0);
+    loadDesigns(hasInitial);
   }, [initialDesigns, loadDesigns]);
 
   useEffect(() => {
@@ -103,6 +108,13 @@ export default function DesignShowcase({ initialDesigns }: Props) {
       setActiveItem(found);
     }
   }, [activeItem, designs, status]);
+
+  // Keep the open modal in sync when designs refresh (e.g. DB update overrides manifest).
+  useEffect(() => {
+    if (!activeItem) return;
+    const fresh = designs.find((design) => design.id === activeItem.id);
+    if (fresh && fresh !== activeItem) setActiveItem(fresh);
+  }, [designs, activeItem]);
 
   const openDesign = useCallback(
     (design: JerseyDesign, opener: HTMLElement | null) => {
@@ -186,7 +198,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           <section className="ds-state" role="alert">
             <b>The archive could not load.</b>
             <span>{error || "Please try again in a moment."}</span>
-            <button type="button" className="button button-outline" onClick={loadDesigns}>
+            <button type="button" className="button button-outline" onClick={() => loadDesigns()}>
               TRY AGAIN
             </button>
           </section>

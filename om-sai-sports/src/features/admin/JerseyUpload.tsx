@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
-import { Image as ImageIcon, LogOut, Palette, Save, Shirt, Trash2, Upload } from "lucide-react";
+import { Image as ImageIcon, LogOut, Palette, Pencil, Save, Shirt, Trash2, Upload } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "../../lib/supabase";
+import { uploadImageToCloudinary } from "../../lib/cloudinary";
 import type { JerseyDesign } from "../../lib/designs";
 import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
 import ThemeToggle from "../../components/theme/ThemeToggle";
@@ -30,24 +31,7 @@ const emptyForm: FormState = {
   imageUrl: "",
 };
 
-async function uploadToCloudinary(file: File): Promise<string> {
-  const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-  const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
-  if (!cloud || !preset) {
-    throw new Error("Add Cloudinary cloud name and unsigned upload preset in .env.local.");
-  }
-  const body = new FormData();
-  body.append("file", file);
-  body.append("upload_preset", preset);
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/upload`, {
-    method: "POST",
-    body,
-  });
-  if (!res.ok) throw new Error("Cloudinary upload failed. Check the upload preset.");
-  const data = (await res.json()) as { secure_url?: string };
-  if (!data.secure_url) throw new Error("Upload did not return an image URL.");
-  return data.secure_url;
-}
+
 
 export default function JerseyUpload() {
   const router = useRouter();
@@ -58,6 +42,33 @@ export default function JerseyUpload() {
   const [busy, setBusy] = useState<"thumb" | "image" | "save" | null>(null);
   const [thumbName, setThumbName] = useState("");
   const [imageName, setImageName] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  function startEdit(design: JerseyDesign) {
+    setEditingId(design.id);
+    setForm({
+      title: design.title,
+      category: (categories.includes(design.category as FormState["category"])
+        ? design.category
+        : "sports") as FormState["category"],
+      collarColor: design.collarColor || design.accent || "#ffffff",
+      sleeveColor: design.sleeveColor || "#ffffff",
+      thumbUrl: design.thumb || "",
+      imageUrl: design.image || design.thumb || "",
+    });
+    setThumbName("");
+    setImageName("");
+    setMsg(`Editing "${design.title}". Change colors or details, then click Update.`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setForm(emptyForm);
+    setThumbName("");
+    setImageName("");
+    setMsg("");
+  }
 
   async function refresh() {
     try {
@@ -106,6 +117,8 @@ export default function JerseyUpload() {
       return;
     }
     setMsg("");
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next && next.startsWith("/admin")) router.push(next);
   }
 
   async function handleImagePick(e: ChangeEvent<HTMLInputElement>, kind: "thumb" | "image") {
@@ -124,7 +137,11 @@ export default function JerseyUpload() {
     setBusy(kind);
     setMsg("");
     try {
-      const url = await uploadToCloudinary(file);
+      const folder =
+        kind === "thumb"
+          ? "om-sai-sports/jerseys/thumbnails"
+          : "om-sai-sports/jerseys/designs";
+      const url = await uploadImageToCloudinary(file, { folder });
       setForm((current) =>
         kind === "thumb" ? { ...current, thumbUrl: url } : { ...current, imageUrl: url },
       );
@@ -152,30 +169,33 @@ export default function JerseyUpload() {
     setBusy("save");
     setMsg("");
     try {
-      const id = `jersey-${Date.now().toString().slice(-8)}`;
+      const existing = editingId ? items.find((item) => item.id === editingId) : null;
+      const id = editingId || `jersey-${Date.now().toString().slice(-8)}`;
       await saveJerseyDesign({
         id,
         title,
         category: form.category,
-        tag: "Jersey Design",
+        tag: existing?.tag || "Jersey Design",
         thumb,
         image: form.imageUrl,
         accent: form.collarColor,
         collarColor: form.collarColor,
         sleeveColor: form.sleeveColor,
-        silhouette: "athletic",
-        madeFor: "Custom",
-        seasonYear: String(new Date().getFullYear()),
-        jerseyNumber: String(items.length + 1).padStart(2, "0"),
+        silhouette: existing?.silhouette || "athletic",
+        madeFor: existing?.madeFor || "Custom",
+        seasonYear: existing?.seasonYear || String(new Date().getFullYear()),
+        jerseyNumber: existing?.jerseyNumber || String(items.length + 1).padStart(2, "0"),
         colors: [form.collarColor, form.sleeveColor],
-        specs: ["Sublimation print", "Custom design"],
-        isNew: true,
+        specs: existing?.specs?.length ? existing.specs : ["Sublimation print", "Custom design"],
+        isNew: existing?.isNew ?? true,
       });
+      const wasEditing = Boolean(editingId);
       setForm(emptyForm);
       setThumbName("");
       setImageName("");
+      setEditingId(null);
       await refresh();
-      setMsg("Jersey design published. It will show in cards and 3D view.");
+      setMsg(wasEditing ? "Jersey design updated." : "Jersey design published. It will show in cards and 3D view.");
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Could not save jersey design.");
     } finally {
@@ -232,15 +252,22 @@ export default function JerseyUpload() {
             </small>
           </div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-            <button className="button button-outline" onClick={() => router.push("/admin")}>Main admin</button>
-            <button className="button button-outline" onClick={async () => { await fetch("/api/admin/session", { method: "DELETE" }); await supabase?.auth.signOut(); router.push("/admin"); router.refresh(); }}>
+            <button
+              className="button button-outline"
+              onClick={async () => {
+                await fetch("/api/admin/session", { method: "DELETE" });
+                await supabase?.auth.signOut();
+                router.push("/admin/jersey-upload");
+                router.refresh();
+              }}
+            >
               <LogOut size={16} /> Sign out
             </button>
           </div>
         </header>
 
         <section className="admin-upload">
-          <h2><Shirt size={18} /> Add jersey design</h2>
+          <h2><Shirt size={18} /> {editingId ? "Edit jersey design" : "Add jersey design"}</h2>
           <form onSubmit={publish}>
             <div className="admin-fields">
               <label>
@@ -339,10 +366,15 @@ export default function JerseyUpload() {
               )}
             </div>
 
-            <div style={{ marginTop: 20 }}>
+            <div style={{ marginTop: 20, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <button className="button button-orange" type="submit" disabled={busy !== null}>
-                <Save size={16} /> {busy === "save" ? "Publishing..." : "Publish jersey design"}
+                <Save size={16} /> {busy === "save" ? (editingId ? "Updating..." : "Publishing...") : (editingId ? "Update jersey design" : "Publish jersey design")}
               </button>
+              {editingId && (
+                <button type="button" className="button button-outline" onClick={cancelEdit} disabled={busy !== null}>
+                  Cancel edit
+                </button>
+              )}
             </div>
           </form>
           <p role="status" style={{ marginTop: 12 }}>{msg}</p>
@@ -352,7 +384,7 @@ export default function JerseyUpload() {
         {items.length === 0 && <p>No jersey designs in database yet. Upload one above.</p>}
         <div className="admin-list">
           {items.map((d) => (
-            <div key={d.id}>
+            <div key={d.id} style={editingId === d.id ? { outline: "1px solid var(--accent)", outlineOffset: 2 } : undefined}>
               <img src={d.thumb || d.image || "/hero-poster.svg"} alt={d.title} />
               <span>
                 <b>{d.title}</b>
@@ -360,7 +392,14 @@ export default function JerseyUpload() {
                   {d.id} · collar {d.collarColor || "-"} · sleeves {d.sleeveColor || "-"}
                 </small>
               </span>
-              <button onClick={() => remove(d.id)} aria-label={`Delete ${d.id}`}><Trash2 /></button>
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <button onClick={() => startEdit(d)} aria-label={`Edit ${d.title}`} title="Edit">
+                  <Pencil />
+                </button>
+                <button onClick={() => remove(d.id)} aria-label={`Delete ${d.id}`} title="Delete">
+                  <Trash2 />
+                </button>
+              </div>
             </div>
           ))}
         </div>

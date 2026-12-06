@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import Admin from "@/features/admin/Admin";
-
-export const metadata: Metadata = {
-  title: "Admin",
-  robots: { index: false, follow: false },
-};
+import { redirect } from "next/navigation";
 
 export default function AdminPage() {
-  return <Admin />;
+  redirect("/admin/jersey-upload");
 }

@@ -95,13 +95,19 @@ export async function getDesigns(): Promise<JerseyDesign[]> {
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error || !data?.length) {
-    // Table missing/empty/error: keep site working with manifest.
+  if (error) {
+    console.warn("[jersey_designs] Public read failed, falling back to manifest:", error.message);
+    return manifest;
+  }
+
+  if (!data?.length) {
+    console.warn("[jersey_designs] Public read returned no rows, falling back to manifest.");
     return manifest;
   }
 
   const fromDb = (data as JerseyDesignRow[]).map(mapRow);
   const seen = new Set(fromDb.map((d) => d.id));
   const merged = [...fromDb, ...manifest.filter((d) => !seen.has(d.id))];
+  console.info(`[jersey_designs] Loaded ${fromDb.length} DB designs (merged total ${merged.length}).`);
   return merged.length ? merged : manifest;
 }
