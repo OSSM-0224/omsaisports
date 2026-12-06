@@ -30,6 +30,77 @@ function toCardDesign(design: JerseyDesign, index: number): DesignCardDesign {
   };
 }
 
+type CollectionKey = "all" | "sports" | "school" | "festival" | "corporate";
+type FestivalKey = "all" | "ganpati" | "devi";
+type SchoolKey = "all" | "sahs" | "slhs" | "nhps" | "bvpt" | "ryan";
+
+const COLLECTIONS: { key: CollectionKey; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "sports", label: "Sports" },
+  { key: "school", label: "Schools" },
+  { key: "festival", label: "Festival" },
+  { key: "corporate", label: "Corporate" },
+];
+
+const FESTIVAL_FILTERS: { key: FestivalKey; label: string }[] = [
+  { key: "all", label: "All Festival" },
+  { key: "ganpati", label: "Ganpati" },
+  { key: "devi", label: "Devi" },
+];
+
+const SCHOOL_FILTERS: { key: SchoolKey; label: string }[] = [
+  { key: "all", label: "All Schools" },
+  { key: "sahs", label: "SAHS" },
+  { key: "slhs", label: "SLHS" },
+  { key: "nhps", label: "NHPS" },
+  { key: "bvpt", label: "BVPT" },
+  { key: "ryan", label: "Ryan" },
+];
+
+const SCHOOL_NAMES = ["sahs", "slhs", "nhps", "bvpt", "ryan", "xavier", "st. xavier", "st xavier"];
+
+function hay(design: JerseyDesign) {
+  return `${design.id} ${design.title} ${design.madeFor || ""} ${design.tag || ""} ${design.category || ""}`.toLowerCase();
+}
+
+function getCollection(design: JerseyDesign): Exclude<CollectionKey, "all"> {
+  const cat = (design.category || "").toLowerCase();
+  const h = hay(design);
+
+  if (cat === "corporate" || h.includes("corporate")) return "corporate";
+
+  const isFestival =
+    cat === "festival" ||
+    h.includes("ganpati") ||
+    h.includes("devi") ||
+    h.includes("navratri") ||
+    h.includes("durga") ||
+    h.includes("hanuman") ||
+    h.includes("gadda") ||
+    h.includes("festive") ||
+    h.includes("govinda") ||
+    h.includes("dahi");
+  if (isFestival) return "festival";
+
+  const isSchool =
+    cat === "school" ||
+    SCHOOL_NAMES.some((name) => h.includes(name));
+  if (isSchool) return "school";
+
+  return "sports";
+}
+
+function getFestivalType(design: JerseyDesign): FestivalKey | "other" {
+  const h = hay(design);
+  if (h.includes("ganpati")) return "ganpati";
+  if (h.includes("devi") || h.includes("navratri") || h.includes("durga")) return "devi";
+  return "other";
+}
+
+function getDesignSortName(design: JerseyDesign) {
+  return (design.madeFor || design.title || design.id).toLowerCase();
+}
+
 function GallerySkeleton() {
   return (
     <div className="ds-gallery-grid" aria-hidden="true">
@@ -60,6 +131,9 @@ export default function DesignShowcase({ initialDesigns }: Props) {
   const [error, setError] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeItem, setActiveItem] = useState<JerseyDesign | null>(null);
+  const [activeCollection, setActiveCollection] = useState<CollectionKey>("all");
+  const [activeFestival, setActiveFestival] = useState<FestivalKey>("all");
+  const [activeSchool, setActiveSchool] = useState<SchoolKey>("all");
   const openerRef = useRef<HTMLElement | null>(null);
 
   const syncViewerUrl = useCallback((id: string | null) => {
@@ -140,8 +214,39 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     [designs, syncViewerUrl],
   );
 
-  const visibleDesigns = useMemo(() => designs.slice(0, visibleCount), [designs, visibleCount]);
-  const remaining = designs.length - visibleDesigns.length;
+  const collectionCounts = useMemo(() => {
+    const counts: Record<CollectionKey, number> = { all: designs.length, sports: 0, school: 0, festival: 0, corporate: 0 };
+    for (const design of designs) counts[getCollection(design)] += 1;
+    return counts;
+  }, [designs]);
+
+  const filteredDesigns = useMemo(() => {
+    let list = designs;
+    if (activeCollection !== "all") {
+      list = list.filter((design) => getCollection(design) === activeCollection);
+    }
+    if (activeCollection === "festival" && activeFestival !== "all") {
+      list = list.filter((design) => {
+        const t = getFestivalType(design);
+        return activeFestival === "ganpati" ? t === "ganpati" : t === "devi";
+      });
+    }
+    if (activeCollection === "school" && activeSchool !== "all") {
+      list = list.filter((design) => {
+        const h = hay(design);
+        if (activeSchool === "slhs") return h.includes("slhs") || h.includes("xavier");
+        return h.includes(activeSchool);
+      });
+    }
+    return list;
+  }, [designs, activeCollection, activeFestival, activeSchool]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeCollection, activeFestival, activeSchool]);
+
+  const visibleDesigns = useMemo(() => filteredDesigns.slice(0, visibleCount), [filteredDesigns, visibleCount]);
+  const remaining = filteredDesigns.length - visibleDesigns.length;
   const activeIndex = useMemo(
     () => (activeItem ? designs.findIndex((design) => design.id === activeItem.id) : -1),
     [activeItem, designs],
@@ -196,6 +301,85 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </div>
         </section>
 
+        <section className="ds-filters" aria-label="Design categories">
+          <div className="ds-filters-row">
+            <div className="ds-filter-pills" role="tablist" aria-label="Categories">
+              {COLLECTIONS.map((item) => {
+                const count = collectionCounts[item.key];
+                const isActive = activeCollection === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`ds-filter-pill ${isActive ? "is-active" : ""}`}
+                    onClick={() => {
+                      setActiveCollection(item.key);
+                      if (item.key !== "festival") setActiveFestival("all");
+                      if (item.key !== "school") setActiveSchool("all");
+                    }}
+                  >
+                    <span className="ds-filter-pill-label">{item.label}</span>
+                    <span className="ds-filter-pill-count">{formatCount(count)}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="ds-filters-note">
+              {activeCollection === "school"
+                ? "School jerseys for SAHS, SLHS, NHPS, BVPT, Ryan and more."
+                : activeCollection === "festival"
+                  ? "Festival collection including Ganpati, Devi and festive designs."
+                  : activeCollection === "corporate"
+                    ? "Custom corporate jerseys and event teamwear."
+                    : activeCollection === "sports"
+                      ? "Custom sports jerseys for teams, clubs and tournaments."
+                      : "Browse all jersey designs by category."}
+            </p>
+          </div>
+
+          {activeCollection === "festival" && (
+            <div className="ds-subfilters" aria-label="Festival types">
+              <span className="ds-subfilters-label">Festival:</span>
+              {FESTIVAL_FILTERS.map((item) => {
+                const isActive = activeFestival === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`ds-subfilter ${isActive ? "is-active" : ""}`}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveFestival(item.key)}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {activeCollection === "school" && (
+            <div className="ds-subfilters" aria-label="School names">
+              <span className="ds-subfilters-label">Schools:</span>
+              {SCHOOL_FILTERS.map((item) => {
+                const isActive = activeSchool === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`ds-subfilter ${isActive ? "is-active" : ""}`}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveSchool(item.key)}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
         {status === "loading" ? (
           <section className="ds-gallery" aria-busy="true" aria-label="Loading jersey designs">
             <GallerySkeleton />
@@ -213,9 +397,53 @@ export default function DesignShowcase({ initialDesigns }: Props) {
             <b>No jerseys added yet.</b>
             <span>Add front and back images to design-sources/incoming, then run the design prep script.</span>
           </section>
+        ) : filteredDesigns.length === 0 ? (
+          <section className="ds-state">
+            <b>No designs in this category yet.</b>
+            <span>
+              {activeCollection === "corporate"
+                ? "Corporate jersey designs are coming soon. Message us on WhatsApp for a custom corporate team kit."
+                : activeCollection === "festival" && activeFestival !== "all"
+                  ? `No ${activeFestival === "ganpati" ? "Ganpati" : "Devi"} designs found right now. Try another filter or check back soon.`
+                  : "Try another category or view all designs."}
+            </span>
+            <button
+              type="button"
+              className="button button-outline"
+              onClick={() => {
+                setActiveCollection("all");
+                setActiveFestival("all");
+                setActiveSchool("all");
+              }}
+            >
+              VIEW ALL DESIGNS
+            </button>
+          </section>
         ) : (
           <>
             <section className="ds-gallery" id="ds-archive" aria-label="Jersey designs">
+              <div className="ds-gallery-head">
+                <p className="ds-gallery-heading">
+                  {activeCollection === "all"
+                    ? "All designs"
+                    : activeCollection === "school"
+                      ? activeSchool === "all"
+                        ? "School jerseys"
+                        : `${activeSchool.toUpperCase()} jerseys`
+                      : activeCollection === "festival"
+                        ? activeFestival === "ganpati"
+                          ? "Ganpati festival jerseys"
+                          : activeFestival === "devi"
+                            ? "Devi festival jerseys"
+                            : "Festival jerseys"
+                        : activeCollection === "corporate"
+                          ? "Corporate jerseys"
+                          : "Sports jerseys"}
+                </p>
+                <p className="ds-gallery-meta">
+                  Showing {formatCount(visibleDesigns.length)} of {formatCount(filteredDesigns.length)}
+                </p>
+              </div>
               <div className="ds-gallery-grid">
                 {visibleDesigns.map((design, index) => (
                   <div

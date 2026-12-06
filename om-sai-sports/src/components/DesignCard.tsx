@@ -119,9 +119,7 @@ export default function DesignCard({ design, onOpen, className = "", eager = fal
       <div className="dc-body">
         <p className="dc-meta">
           <span style={{ fontVariantCaps: "all-small-caps" }}>{normalizeAcronyms(design.designId)}</span>
-          <span className="dc-meta-dot" aria-hidden="true">
-            ·
-          </span>
+          <span className="dc-meta-dot" aria-hidden="true">/</span>
           {design.seasonYear}
         </p>
 

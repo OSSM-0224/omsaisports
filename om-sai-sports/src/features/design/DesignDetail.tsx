@@ -30,9 +30,16 @@ function getTypeChips(design: Design, manifestDesign?: JerseyDesign | null): Typ
   if (cat === "festival") {
     const chips: TypeChip[] = [{ label: "Festival", tone: "accent" }];
     if (hay.includes("ganpati")) chips.push({ label: "Ganpati", tone: "muted" });
-    else if (hay.includes("devi") || hay.includes("navratri")) chips.push({ label: "Navratri", tone: "muted" });
+    else if (hay.includes("devi") || hay.includes("navratri") || hay.includes("durga")) chips.push({ label: "Devi / Navratri", tone: "muted" });
     else if (hay.includes("govinda") || hay.includes("dahi")) chips.push({ label: "Govinda / Dahi Handi", tone: "muted" });
+    else if (hay.includes("hanuman") || hay.includes("gadda")) chips.push({ label: "Hanuman Gadda", tone: "muted" });
     else chips.push({ label: "Festive Edition", tone: "muted" });
+    return chips;
+  }
+
+  if (cat === "corporate" || hay.includes("corporate")) {
+    const chips: TypeChip[] = [{ label: "Corporate", tone: "accent" }];
+    if (manifestDesign?.madeFor) chips.push({ label: manifestDesign.madeFor, tone: "muted" });
     return chips;
   }
 

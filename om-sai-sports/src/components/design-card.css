@@ -224,14 +224,18 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    translate 5000ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 260ms ease-out;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .dc-card:hover .dc-media::before {
     translate: -50% 12%;
     opacity: 0.94;
+  }
+
+  .dc-card:hover {
+    transform: translateY(-4px);
   }
 }
 
