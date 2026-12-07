@@ -26,11 +26,6 @@
   font-family: "DM Sans", sans-serif;
 }
 
-.tap-page a {
-  color: inherit;
-  text-decoration: none;
-}
-
 .tap-page img {
   display: block;
   max-width: 100%;
@@ -1247,6 +1242,15 @@
   .tap-action {
     gap: 10px;
     padding-right: 9px;
+  }
+
+  .tap-primary__copy b {
+    font-size: 0.93rem;
+    white-space: nowrap;
+  }
+
+  .tap-primary__copy small {
+    font-size: 0.6rem;
   }
 
   .tap-action__copy b {

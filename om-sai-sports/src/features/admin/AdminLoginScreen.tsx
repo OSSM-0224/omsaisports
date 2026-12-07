@@ -11,8 +11,6 @@ type Props = {
   disabled?: boolean;
 };
 
-const TICKER = "OM SAI SPORTS  *  CATALOG CONTROL ROOM  *  PRIVATE WORKSPACE  *  CUSTOM JERSEYS  *  ";
-
 export default function AdminLoginScreen({
   onSubmit,
   onBack,
@@ -34,13 +32,6 @@ export default function AdminLoginScreen({
     <main className="oss-login">
       <div className="oss-login-shell">
         <div className="oss-login-bento">
-          <section className="oss-tile oss-tile-ticker" aria-hidden="true">
-            <div className="oss-login-ticker-track">
-              <span>{TICKER.repeat(6)}</span>
-              <span>{TICKER.repeat(6)}</span>
-            </div>
-          </section>
-
           <section className="oss-tile oss-tile-preview" aria-label="Live jersey preview">
             <div className="oss-tile-head">
               <p className="oss-login-kicker">Live print preview</p>

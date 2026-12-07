@@ -88,33 +88,6 @@
   white-space: nowrap;
 }
 
-/* ---------- ticker tile ---------- */
-.oss-tile-ticker {
-  grid-column: span 12;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  background: var(--oss-accent);
-  color: #111;
-  border-color: rgba(255, 106, 19, 0.6);
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(255, 106, 19, 0.18);
-}
-.oss-login-ticker-track {
-  display: flex;
-  white-space: nowrap;
-  animation: oss-marquee 40s linear infinite;
-  padding: 10px 0;
-}
-.oss-login-ticker-track span {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  padding-right: 0;
-}
-@keyframes oss-marquee {
-  to { transform: translateX(-50%); }
-}
 
 /* ---------- preview tile ---------- */
 .oss-tile-preview {
@@ -560,7 +533,6 @@
   .oss-login-shell { padding: 12px; }
   .oss-login-bento { gap: 10px; }
   .oss-tile { border-radius: 16px; }
-  .oss-tile-ticker { border-radius: 12px; }
   .oss-tile-preview,
   .oss-tile-brand,
   .oss-tile-form { padding: 20px; }
@@ -574,7 +546,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oss-login-ticker-track,
   .oss-login-jersey { animation: none !important; }
   .oss-login-submit,
   .oss-login-submit::after,
