@@ -117,16 +117,6 @@ export default function AdminLoginScreen({
               </a>
               <span className="oss-login-badge">Staff only</span>
             </div>
-
-            <p className="oss-login-eyebrow">Match day / Admin</p>
-            <h1 className="oss-login-title">
-              Step onto
-              <br />
-              <span>the field.</span>
-            </h1>
-            <p className="oss-login-copy">
-              Sign in to manage jersey designs, uploads and the 3D catalog.
-            </p>
           </section>
 
           <section className="oss-tile oss-tile-form">
