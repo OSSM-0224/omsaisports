@@ -65,10 +65,7 @@ export function JerseyGlyph({ className }: IconProps) {
       aria-hidden="true"
     >
       <path d="M8.2 3.4 4.3 4.9 2.4 9.3l3 1.4v9h13.2v-9l3-1.4-1.9-4.4-3.9-1.5" />
-      <path
-        d="M8.2 3.4c0 1.8 1.7 3.2 3.8 3.2s3.8-1.4 3.8-3.2"
-        className="tap-jersey-stitch"
-      />
+      <path d="M8.2 3.4c0 1.8 1.7 3.2 3.8 3.2s3.8-1.4 3.8-3.2" />
       <path d="M7.2 10.4h9.6M7.2 16.7h9.6" opacity=".34" />
     </svg>
   );

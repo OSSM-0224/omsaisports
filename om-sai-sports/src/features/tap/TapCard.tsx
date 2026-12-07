@@ -118,22 +118,12 @@ export default function TapCard() {
       targetX = (event.clientX - rect.left) / rect.width - 0.5;
       targetY = (event.clientY - rect.top) / rect.height - 0.5;
       card.classList.add("is-tilting");
-      card.style.setProperty(
-        "--tap-mx",
-        `${((event.clientX - rect.left) / rect.width) * 100}%`,
-      );
-      card.style.setProperty(
-        "--tap-my",
-        `${((event.clientY - rect.top) / rect.height) * 100}%`,
-      );
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
     const onPointerLeave = () => {
       targetX = 0;
       targetY = 0;
-      card.style.setProperty("--tap-mx", "50%");
-      card.style.setProperty("--tap-my", "0%");
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
@@ -153,7 +143,6 @@ export default function TapCard() {
       <div className="tap-bg" aria-hidden="true">
         <span className="tap-bg__glow tap-bg__glow--a" />
         <span className="tap-bg__glow tap-bg__glow--b" />
-        <span className="tap-bg__grid" />
         <span className="tap-bg__noise" />
         <span className="tap-bg__word">TAP</span>
       </div>
@@ -192,8 +181,7 @@ export default function TapCard() {
 
             <section className="tap-hero">
               <div className="tap-emblem" aria-hidden="true">
-                <span className="tap-emblem__orbit tap-emblem__orbit--outer" />
-                <span className="tap-emblem__orbit tap-emblem__orbit--inner" />
+                <span className="tap-emblem__orbit" />
                 <span className="tap-emblem__disc">
                   <img
                     src="/brand/oss-shield-sm.png"
@@ -207,15 +195,10 @@ export default function TapCard() {
                 </span>
               </div>
 
-              <p className="tap-kicker">
-                <span>Navi Mumbai</span>
-                <i aria-hidden="true" />
-                <span>Since 2000</span>
-              </p>
               <h1 className="tap-title">
                 OM SAI
                 <br />
-                <em>SPORTS.</em>
+                <em>SPORTS</em>
               </h1>
               <p className="tap-tagline">
                 Custom jerseys for teams that <strong>mean it.</strong>
@@ -239,9 +222,6 @@ export default function TapCard() {
                 data-icon="whatsapp"
                 aria-hidden="true"
               >
-                <span className="tap-icon3d__halo" />
-                <span className="tap-icon3d__halo tap-icon3d__halo--delay" />
-                <span className="tap-icon3d__shine" />
                 <WhatsAppGlyph />
               </span>
               <span className="tap-primary__copy">
@@ -279,8 +259,6 @@ export default function TapCard() {
                     data-icon={action.id}
                     aria-hidden="true"
                   >
-                    <span className="tap-icon3d__halo" />
-                    <span className="tap-icon3d__shine" />
                     {action.icon}
                   </span>
                   <span className="tap-action__copy">
@@ -295,9 +273,7 @@ export default function TapCard() {
             </nav>
 
             <footer className="tap-footer">
-              <span>
-                <i aria-hidden="true" /> Tap. Connect. Create.
-              </span>
+              <span>Navi Mumbai · Since 2000</span>
               <span>{BRAND.phoneDisplay}</span>
             </footer>
           </article>
