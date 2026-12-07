@@ -1,0 +1,998 @@
+﻿.admin-shell {
+  --admin-radius: 20px;
+  --admin-radius-sm: 12px;
+  --admin-radius-xs: 10px;
+  --admin-border: color-mix(in srgb, var(--ink) 10%, transparent);
+  --admin-border-strong: color-mix(in srgb, var(--ink) 18%, transparent);
+  --admin-surface: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  --admin-surface-raised: color-mix(in srgb, var(--surface) 96%, white 4%);
+  --admin-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 28px rgba(0,0,0,0.06);
+  --admin-shadow-hover: 0 1px 2px rgba(0,0,0,0.05), 0 18px 40px rgba(0,0,0,0.1);
+  min-height: 100vh;
+  padding: clamp(20px, 3vw, 40px);
+  background:
+    radial-gradient(1200px 500px at 100% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, var(--surface)) 0%, var(--bg) 100%);
+  color: var(--ink);
+}
+
+.admin-shell-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.admin-brandmark img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12));
+}
+
+.admin-brandmark-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.admin-brandmark-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.admin-brandmark-sub {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.admin-tile {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+  padding: clamp(20px, 2.2vw, 28px);
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-tile:hover {
+    border-color: var(--admin-border-strong);
+  }
+}
+
+.admin-tile-hero {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--admin-surface-raised) 92%, transparent) 0%, color-mix(in srgb, var(--surface) 70%, var(--bg)) 100%);
+}
+
+.admin-tile-stats {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-tile-form {
+  grid-column: span 7;
+}
+
+.admin-tile-preview {
+  grid-column: span 5;
+}
+
+.admin-tile-upload {
+  grid-column: span 6;
+}
+
+.admin-tile-library {
+  grid-column: span 12;
+}
+
+.admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.admin-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+  flex: 0 0 auto;
+}
+
+.admin-hero-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-weight: 700;
+  max-width: 9ch;
+}
+
+.admin-hero-title span {
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+
+.admin-hero-copy {
+  margin: 16px 0 0;
+  max-width: 48ch;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.admin-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.admin-meta-pill strong {
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-stat-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.admin-stat-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  margin: 10px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-stat-value sup {
+  font-size: 0.38em;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 6px;
+  vertical-align: super;
+}
+
+.admin-stat-foot {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-stat-row span:last-child {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--ink);
+  font-size: 0.7rem;
+}
+
+.admin-tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.admin-tile-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.admin-tile-desc {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.admin-tile-index {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 6px 10px;
+  border: 1px solid var(--admin-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-field {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.admin-field-full {
+  grid-column: span 2;
+}
+
+.admin-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-label-hint {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.admin-input,
+.admin-select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-border-strong);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-family: "DM Sans", sans-serif;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.admin-input::placeholder {
+  color: color-mix(in srgb, var(--muted) 72%, transparent);
+}
+
+.admin-input:hover,
+.admin-select:hover {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.admin-input:focus,
+.admin-select:focus {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--ink));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.admin-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.admin-color-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-color-swatch {
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border-strong);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.admin-color-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.admin-color-swatch::-webkit-color-swatch { border: 0; border-radius: 8px; }
+.admin-color-swatch::-moz-color-swatch { border: 0; border-radius: 8px; }
+
+.admin-form-actions {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  user-select: none;
+}
+
+.admin-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.admin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+.admin-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--admin-border-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-btn-ghost:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+}
+
+.admin-btn-danger {
+  background: transparent;
+  color: #c44b3f;
+  border-color: color-mix(in srgb, #c44b3f 24%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, #c44b3f 8%, transparent);
+  }
+}
+
+.admin-status {
+  margin: 14px 0 0;
+  min-height: 1.2em;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.01em;
+}
+
+.admin-status[data-tone="success"] { color: #5a9a72; }
+.admin-status[data-tone="error"] { color: #d06a5f; }
+
+.admin-preview-stage {
+  border-radius: 16px;
+  border: 1px solid var(--admin-border);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 92%, transparent)),
+    radial-gradient(500px 220px at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+  padding: 18px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-preview-frame {
+  flex: 1;
+  min-height: 240px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.admin-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 10px;
+}
+
+.admin-preview-empty {
+  text-align: center;
+  padding: 28px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  color: var(--muted);
+}
+
+.admin-preview-empty svg {
+  opacity: 0.45;
+}
+
+.admin-preview-empty p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  max-width: 24ch;
+}
+
+.admin-preview-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-preview-chip {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  min-width: 0;
+}
+
+.admin-preview-chip-label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.admin-preview-chip-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.admin-preview-chip-value code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  flex: 0 0 auto;
+}
+
+.admin-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 220px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-dropzone:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--ink));
+    background: color-mix(in srgb, var(--accent) 4%, var(--bg));
+  }
+}
+
+.admin-dropzone:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--ink));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.admin-dropzone.is-busy {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.admin-dropzone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 1px, 1px, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.admin-drop-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-drop-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+}
+
+.admin-drop-copy {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 28ch;
+}
+
+.admin-drop-file {
+  margin-top: auto;
+  padding-top: 14px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--muted);
+  border-top: 1px solid var(--admin-border);
+  min-width: 0;
+}
+
+.admin-drop-file span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-drop-file strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.admin-drop-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  margin-top: 6px;
+}
+
+.admin-drop-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-library-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.admin-library-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.admin-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-list-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--admin-border);
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-list-item:hover {
+    border-color: var(--admin-border-strong);
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+  }
+}
+
+.admin-list-item.is-editing {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--admin-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.admin-list-thumb {
+  width: 72px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border: 1px solid var(--admin-border);
+  display: block;
+}
+
+.admin-list-body {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.admin-list-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.admin-list-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--admin-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.admin-icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--admin-border-strong);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.admin-icon-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.admin-icon-btn-danger:hover {
+  color: #d06a5f;
+  border-color: color-mix(in srgb, #d06a5f 28%, transparent);
+  background: color-mix(in srgb, #d06a5f 6%, transparent);
+}
+
+.admin-empty {
+  padding: 28px 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--admin-border-strong);
+  background: color-mix(in srgb, var(--bg) 30%, transparent);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.admin-empty strong {
+  display: block;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+/* Login */
+.admin-login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(900px 420px at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 86%, var(--surface)));
+}
+
+.admin-login-card {
+  width: min(100%, 480px);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 28px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 24px 60px rgba(0,0,0,0.1);
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.admin-login-brand {
+  display: inline-flex;
+  margin-bottom: 28px;
+}
+
+.admin-login-brand img {
+  width: min(220px, 70vw);
+  height: auto;
+  display: block;
+}
+
+.admin-login-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.admin-login-copy {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  max-width: 34ch;
+}
+
+.admin-login-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.admin-login-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.admin-text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-family: "DM Sans", sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+
+.admin-text-link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 1180px) {
+  .admin-tile-hero { grid-column: span 7; }
+  .admin-tile-stats { grid-column: span 5; }
+  .admin-tile-form { grid-column: span 12; }
+  .admin-tile-preview { grid-column: span 12; }
+}
+
+@media (max-width: 860px) {
+  .admin-tile-hero,
+  .admin-tile-stats,
+  .admin-tile-form,
+  .admin-tile-preview,
+  .admin-tile-upload,
+  .admin-tile-library {
+    grid-column: span 12;
+  }
+  .admin-hero-title { max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .admin-shell { padding: 16px; }
+  .admin-bento { gap: 12px; }
+  .admin-tile { padding: 18px; border-radius: 18px; }
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-field-full { grid-column: span 1; }
+  .admin-preview-meta { grid-template-columns: 1fr; }
+  .admin-list-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .admin-list-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .admin-list-thumb { width: 64px; height: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-tile,
+  .admin-btn,
+  .admin-input,
+  .admin-select,
+  .admin-dropzone,
+  .admin-list-item,
+  .admin-icon-btn {
+    transition: none !important;
+  }
+}
+
+.admin-bento-form { display: contents; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-tile {
+    animation: admin-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .admin-bento > .admin-tile:nth-child(1) { animation-delay: 0ms; }
+  .admin-bento > .admin-tile:nth-child(2) { animation-delay: 50ms; }
+  .admin-bento > .admin-bento-form > .admin-tile:nth-child(1) { animation-delay: 90ms; }
+  .admin-bento > .admin-bento-form > .admin-tile:nth-child(2) { animation-delay: 130ms; }
+  .admin-bento > .admin-bento-form > .admin-tile:nth-child(3) { animation-delay: 170ms; }
+  .admin-bento > .admin-bento-form > .admin-tile:nth-child(4) { animation-delay: 210ms; }
+  .admin-bento > .admin-tile-library { animation-delay: 260ms; }
+  .admin-login-card {
+    animation: admin-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes admin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
