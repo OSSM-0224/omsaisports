@@ -21,6 +21,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: absoluteUrl("/tap"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...designs.map((design) => ({
       url: absoluteUrl(`/design/${design.id}`),
       lastModified: new Date(design.createdAt),

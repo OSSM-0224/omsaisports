@@ -1,19 +1,22 @@
-/* OM SAI SPORTS - admin login. Fully scoped under .oss-login */
+/* OM SAI SPORTS - admin login bento. Scoped under .oss-login */
 .oss-login {
   --oss-accent: #ff6a13;
   --oss-accent-2: #ffb36b;
   --oss-bg: #0b0b0c;
   --oss-ink: #f5f1ea;
-  --oss-muted: rgba(245, 241, 234, 0.55);
-  --oss-line: rgba(245, 241, 234, 0.14);
+  --oss-muted: rgba(245, 241, 234, 0.58);
+  --oss-line: rgba(245, 241, 234, 0.12);
+  --oss-line-strong: rgba(245, 241, 234, 0.22);
+  --oss-tile: rgba(20, 20, 22, 0.78);
+  --oss-tile-alt: rgba(26, 26, 28, 0.84);
 
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   color: var(--oss-ink);
   background:
-    radial-gradient(900px 500px at 15% 20%, rgba(255, 106, 19, 0.22), transparent 60%),
-    radial-gradient(700px 500px at 90% 90%, rgba(255, 106, 19, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 12% 10%, rgba(255, 106, 19, 0.2), transparent 60%),
+    radial-gradient(700px 500px at 88% 90%, rgba(255, 106, 19, 0.1), transparent 60%),
     var(--oss-bg);
   font-family: inherit;
   isolation: isolate;
@@ -24,36 +27,87 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  pointer-events: none;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px),
-    radial-gradient(rgba(0, 0, 0, 0.5) 1px, transparent 1.4px);
+    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1.4px),
+    radial-gradient(rgba(0, 0, 0, 0.45) 1px, transparent 1.4px);
   background-size: 8px 8px;
   background-position: 0 0, 4px 4px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 90%);
 }
 
-/* ticker */
-.oss-login-ticker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 34px;
-  overflow: hidden;
-  background: var(--oss-accent);
-  color: #111;
+.oss-login-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  z-index: 3;
+}
+
+.oss-login-bento {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.oss-tile {
+  position: relative;
+  min-width: 0;
+  background: var(--oss-tile);
+  border: 1px solid var(--oss-line);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 18px 40px rgba(0,0,0,0.22);
+  overflow: hidden;
+}
+
+.oss-tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.oss-tile-index {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oss-muted);
+  padding: 6px 10px;
+  border: 1px solid var(--oss-line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- ticker tile ---------- */
+.oss-tile-ticker {
+  grid-column: span 12;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  background: var(--oss-accent);
+  color: #111;
+  border-color: rgba(255, 106, 19, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(255, 106, 19, 0.18);
 }
 .oss-login-ticker-track {
   display: flex;
   white-space: nowrap;
   animation: oss-marquee 40s linear infinite;
+  padding: 10px 0;
 }
 .oss-login-ticker-track span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.22em;
   padding-right: 0;
@@ -62,41 +116,33 @@
   to { transform: translateX(-50%); }
 }
 
-/* giant ghost lettering */
-.oss-login-ghost {
+/* ---------- preview tile ---------- */
+.oss-tile-preview {
+  grid-column: span 5;
+  grid-row: span 2;
+  padding: clamp(20px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background:
+    radial-gradient(500px 260px at 50% 0%, rgba(255, 106, 19, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(28, 28, 30, 0.92), rgba(14, 14, 15, 0.92));
+}
+.oss-tile-preview::after {
+  content: "OSS";
   position: absolute;
-  right: -2vw;
-  bottom: -6vw;
-  font-size: clamp(220px, 38vw, 560px);
+  right: -10px;
+  bottom: -28px;
+  font-size: clamp(120px, 16vw, 240px);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(255, 106, 19, 0.18);
+  -webkit-text-stroke: 1.5px rgba(255, 106, 19, 0.14);
   pointer-events: none;
   user-select: none;
-  z-index: -1;
 }
 
-.oss-login-grid {
-  position: relative;
-  max-width: 1180px;
-  margin: 0 auto;
-  min-height: 100vh;
-  padding: 84px 28px 40px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-/* ---------- jersey stage ---------- */
-.oss-login-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
 .oss-login-kicker,
 .oss-login-eyebrow {
   margin: 0;
@@ -106,15 +152,25 @@
   text-transform: uppercase;
   color: var(--oss-accent);
 }
+
+.oss-preview-center {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  padding: 10px 0 6px;
+}
+
 .oss-login-jersey {
   position: relative;
-  width: min(420px, 78vw);
+  width: min(340px, 100%);
   animation: oss-float 6s ease-in-out infinite;
   filter: drop-shadow(0 30px 40px rgba(255, 106, 19, 0.25));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
 }
 .oss-login-jersey.is-ready {
-  transform: scale(1.04) rotate(-1.5deg);
+  transform: scale(1.03) rotate(-1.5deg);
 }
 .oss-login-jersey svg {
   width: 100%;
@@ -162,32 +218,64 @@
   letter-spacing: 0.35em;
   fill: rgba(255, 255, 255, 0.75);
 }
+
+.oss-preview-foot {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
 .oss-login-caption {
-  margin: 14px 0 0;
-  text-align: center;
+  margin: 0;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
+  color: var(--oss-muted);
+  max-width: 30ch;
+}
+.oss-preview-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.oss-meta-chip {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--oss-line);
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+}
+.oss-meta-chip small {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--oss-muted);
 }
-
-/* ---------- card ---------- */
-.oss-login-card {
-  position: relative;
-  padding: 36px 36px 28px;
-  background: rgba(18, 18, 20, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--oss-line);
-  border-radius: 6px;
-  /* ticket notches */
-  -webkit-mask:
-    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+.oss-meta-chip strong {
+  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--oss-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.oss-login-card::before {
+
+/* ---------- brand tile ---------- */
+.oss-tile-brand {
+  grid-column: span 7;
+  padding: clamp(24px, 2.8vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(135deg, rgba(28, 28, 30, 0.9) 0%, rgba(16, 16, 17, 0.92) 100%);
+}
+.oss-tile-brand::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -203,7 +291,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
 }
 .oss-login-logo img {
   display: block;
@@ -215,35 +304,46 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border: 1px solid var(--oss-accent);
   color: var(--oss-accent);
   border-radius: 999px;
+  background: rgba(255, 106, 19, 0.06);
 }
 .oss-login-title {
-  margin: 10px 0 12px;
-  font-size: clamp(40px, 5.2vw, 64px);
+  margin: 12px 0 14px;
+  font-size: clamp(40px, 4.8vw, 72px);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
+  max-width: 8ch;
 }
 .oss-login-title span {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--oss-accent);
 }
 .oss-login-copy {
-  margin: 0 0 26px;
+  margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.75;
   color: var(--oss-muted);
   max-width: 38ch;
 }
 
-/* ---------- form ---------- */
+/* ---------- form tile ---------- */
+.oss-tile-form {
+  grid-column: span 7;
+  padding: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--oss-tile-alt);
+}
 .oss-login-form {
   display: grid;
   gap: 18px;
+  margin-top: 4px;
 }
 .oss-login-field {
   display: grid;
@@ -266,6 +366,9 @@
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 10px;
+  font-weight: 800;
+  min-width: 24px;
+  text-align: center;
 }
 .oss-login-field input {
   width: 100%;
@@ -276,22 +379,26 @@
   color: var(--oss-ink);
   background: transparent;
   border: 0;
-  border-bottom: 2px solid var(--oss-line);
+  border-bottom: 2px solid var(--oss-line-strong);
   border-radius: 0;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none;
 }
 .oss-login-field input::placeholder {
   color: rgba(245, 241, 234, 0.25);
 }
 .oss-login-field input:focus {
   border-bottom-color: var(--oss-accent);
-  box-shadow: 0 8px 18px -12px var(--oss-accent);
+  box-shadow: 0 8px 18px -12px rgba(255, 106, 19, 0.8);
 }
 .oss-login-passrow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+.oss-login-passrow input {
+  flex: 1;
 }
 .oss-login-eye {
   flex: none;
@@ -302,12 +409,22 @@
   text-transform: uppercase;
   color: var(--oss-accent);
   background: transparent;
-  border: 1px solid var(--oss-line);
-  padding: 8px 10px;
-  border-radius: 4px;
+  border: 1px solid var(--oss-line-strong);
+  padding: 10px 12px;
+  border-radius: 8px;
   cursor: pointer;
+  min-height: 42px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
 }
-.oss-login-eye:hover { border-color: var(--oss-accent); }
+.oss-login-eye:hover { border-color: var(--oss-accent); background: rgba(255,106,19,0.06); }
+.oss-login-eye:active { transform: translateY(1px); }
+.oss-login-eye:focus-visible,
+.oss-login-submit:focus-visible,
+.oss-login-back:focus-visible,
+.oss-login-field input:focus-visible {
+  outline: 2px solid var(--oss-accent);
+  outline-offset: 2px;
+}
 
 .oss-login-submit {
   position: relative;
@@ -315,8 +432,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 18px 22px;
   font: inherit;
   font-size: 18px;
@@ -326,10 +444,12 @@
   color: #111;
   background: var(--oss-accent);
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
+  min-height: 56px;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 24px rgba(255, 106, 19, 0.22);
 }
 .oss-login-submit::after {
   content: "";
@@ -345,46 +465,120 @@
 }
 .oss-login-submit:hover:not(:disabled)::after { transform: translateX(120%); }
 .oss-login-submit:hover:not(:disabled) svg { transform: translateX(4px); }
-.oss-login-submit svg { transition: transform 0.2s ease; }
-.oss-login-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+.oss-login-submit:active:not(:disabled) { transform: translateY(0); }
+.oss-login-submit svg { transition: transform 0.2s ease; flex: 0 0 auto; }
+.oss-login-submit:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
+.oss-login-status {
+  min-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--oss-muted);
+  font-family: "IBM Plex Mono", monospace;
+}
+.oss-login-status[data-tone="error"] { color: #ff6b6b; }
+.oss-login-status[data-tone="success"] { color: #5fe3a1; }
+
+/* ---------- meta tile ---------- */
+.oss-tile-meta {
+  grid-column: span 12;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(16, 16, 17, 0.72);
+}
+.oss-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.oss-meta-mark {
+  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--oss-accent);
+  padding-right: 14px;
+  border-right: 1px solid var(--oss-line-strong);
+  flex: 0 0 auto;
+}
+.oss-meta-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--oss-muted);
+  letter-spacing: 0.01em;
+}
 .oss-login-back {
   justify-self: start;
   font: inherit;
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--oss-muted);
   background: none;
   border: 0;
-  padding: 4px 0;
+  padding: 8px 0;
   cursor: pointer;
+  min-height: 44px;
+  transition: color 0.2s ease;
 }
 .oss-login-back:hover { color: var(--oss-ink); }
 
-.oss-login-status {
-  min-height: 20px;
-  margin: 16px 0 0;
-  font-size: 13px;
-  color: var(--oss-muted);
-}
-.oss-login-status[data-tone="error"] { color: #ff6b6b; }
-.oss-login-status[data-tone="success"] { color: #5fe3a1; }
-
 /* ---------- responsive ---------- */
-@media (max-width: 900px) {
-  .oss-login-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 70px;
+@media (max-width: 1120px) {
+  .oss-tile-preview { grid-column: span 6; }
+  .oss-tile-brand,
+  .oss-tile-form { grid-column: span 6; }
+  .oss-login-title { max-width: 100%; font-size: clamp(38px, 5vw, 60px); }
+}
+
+@media (max-width: 860px) {
+  .oss-login-shell { align-items: flex-start; }
+  .oss-tile-preview,
+  .oss-tile-brand,
+  .oss-tile-form,
+  .oss-tile-meta {
+    grid-column: span 12;
+    grid-row: auto;
   }
-  .oss-login-jersey { width: min(250px, 60vw); }
-  .oss-login-caption { display: none; }
-  .oss-login-card { padding: 28px 22px 22px; }
+  .oss-tile-preview { order: 2; }
+  .oss-tile-brand { order: 1; }
+  .oss-tile-form { order: 3; }
+  .oss-tile-meta { order: 4; }
+  .oss-preview-center { min-height: 260px; }
+  .oss-login-jersey { width: min(280px, 72vw); }
+}
+
+@media (max-width: 560px) {
+  .oss-login-shell { padding: 12px; }
+  .oss-login-bento { gap: 10px; }
+  .oss-tile { border-radius: 16px; }
+  .oss-tile-ticker { border-radius: 12px; }
+  .oss-tile-preview,
+  .oss-tile-brand,
+  .oss-tile-form { padding: 20px; }
+  .oss-tile-meta { padding: 16px 18px; }
+  .oss-login-title { font-size: clamp(38px, 11vw, 56px); }
+  .oss-login-card-top { margin-bottom: 22px; }
+  .oss-preview-meta { grid-template-columns: 1fr; }
+  .oss-login-caption { max-width: none; }
+  .oss-meta-left { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .oss-meta-mark { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--oss-line-strong); padding-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .oss-login-ticker-track,
-  .oss-login-jersey { animation: none; }
-  .oss-login-submit::after { display: none; }
+  .oss-login-jersey { animation: none !important; }
+  .oss-login-submit,
+  .oss-login-submit::after,
+  .oss-login-eye,
+  .oss-login-field input,
+  .oss-login-jersey { transition: none !important; }
 }
