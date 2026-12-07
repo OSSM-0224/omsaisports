@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://omsaisports.in"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://omsaisports.vercel.app"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "OM SAI SPORTS";

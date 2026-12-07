@@ -210,7 +210,7 @@ export async function GET(request: Request) {
               marginTop: "18px",
             }}
           >
-            omsaisports.in/designs?d={design?.id || "design"}
+            omsaisports.vercel.app/designs?d={design?.id || "design"}
           </div>
         </div>
 
