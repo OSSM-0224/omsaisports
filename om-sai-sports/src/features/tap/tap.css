@@ -201,7 +201,7 @@
 .tap-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   padding: 1px 0 15px;
 }
@@ -266,31 +266,6 @@
   letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.tap-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-  padding: 7px 9px;
-  border: 1px solid rgba(247, 241, 233, 0.11);
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.025);
-  color: #bdb4ab;
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.tap-live i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--tap-orange);
-  box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.14);
 }
 
 /* ---------- Hero ---------- */
@@ -855,11 +830,6 @@
 
   .tap-brand__text b {
     font-size: 0.76rem;
-  }
-
-  .tap-live {
-    padding: 6px 7px;
-    font-size: 0.54rem;
   }
 
   .tap-icon3d,

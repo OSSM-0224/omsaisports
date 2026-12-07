@@ -174,9 +174,6 @@ export default function TapCard() {
                   <small>Custom jersey studio</small>
                 </span>
               </div>
-              <span className="tap-live">
-                <i aria-hidden="true" /> NFC card
-              </span>
             </header>
 
             <section className="tap-hero">
