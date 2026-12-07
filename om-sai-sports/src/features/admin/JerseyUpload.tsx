@@ -21,6 +21,7 @@ import { uploadImageToCloudinary } from "../../lib/cloudinary";
 import type { JerseyDesign } from "../../lib/designs";
 import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
 import ThemeToggle from "../../components/theme/ThemeToggle";
+import AdminLoginScreen from "./AdminLoginScreen";
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
 
@@ -252,36 +253,13 @@ export default function JerseyUpload() {
 
   if (!session) {
     return (
-      <main className="admin-login-shell">
-        <ThemeToggle floating />
-        <div className="admin-login-card">
-          <a className="admin-login-brand" href="/" aria-label="OM SAI SPORTS home">
-            <img src="/brand/oss-logo-full.png" alt="OM SAI SPORTS" width="760" height="453" />
-          </a>
-          <p className="admin-eyebrow">Private workspace</p>
-          <h1 className="admin-login-title">Admin access.</h1>
-          <p className="admin-login-copy">Sign in to manage jersey designs, uploads, and catalog details.</p>
-          <form className="admin-login-form" onSubmit={login}>
-            <label className="admin-field">
-              <span className="admin-label">Email</span>
-              <input className="admin-input" name="email" type="email" autoComplete="email" required />
-            </label>
-            <label className="admin-field">
-              <span className="admin-label">Password</span>
-              <input className="admin-input" name="password" type="password" autoComplete="current-password" required />
-            </label>
-            <div className="admin-login-actions">
-              <button className="admin-btn admin-btn-primary" disabled={!isSupabaseConfigured}>
-                Sign in
-              </button>
-              <button type="button" className="admin-text-link" onClick={() => router.push("/")}>
-                Back to website
-              </button>
-            </div>
-          </form>
-          <p className="admin-status" data-tone={tone} role="status" aria-live="polite">{msg}</p>
-        </div>
-      </main>
+      <AdminLoginScreen
+        onSubmit={login}
+        onBack={() => router.push("/")}
+        message={msg}
+        tone={tone}
+        disabled={!isSupabaseConfigured}
+      />
     );
   }
 

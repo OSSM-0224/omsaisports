@@ -1,0 +1,390 @@
+/* OM SAI SPORTS - admin login. Fully scoped under .oss-login */
+.oss-login {
+  --oss-accent: #ff6a13;
+  --oss-accent-2: #ffb36b;
+  --oss-bg: #0b0b0c;
+  --oss-ink: #f5f1ea;
+  --oss-muted: rgba(245, 241, 234, 0.55);
+  --oss-line: rgba(245, 241, 234, 0.14);
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--oss-ink);
+  background:
+    radial-gradient(900px 500px at 15% 20%, rgba(255, 106, 19, 0.22), transparent 60%),
+    radial-gradient(700px 500px at 90% 90%, rgba(255, 106, 19, 0.10), transparent 60%),
+    var(--oss-bg);
+  font-family: inherit;
+  isolation: isolate;
+}
+
+/* sublimation mesh texture */
+.oss-login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px),
+    radial-gradient(rgba(0, 0, 0, 0.5) 1px, transparent 1.4px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+/* ticker */
+.oss-login-ticker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  overflow: hidden;
+  background: var(--oss-accent);
+  color: #111;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+.oss-login-ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: oss-marquee 40s linear infinite;
+}
+.oss-login-ticker-track span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  padding-right: 0;
+}
+@keyframes oss-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* giant ghost lettering */
+.oss-login-ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: -6vw;
+  font-size: clamp(220px, 38vw, 560px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 106, 19, 0.18);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+.oss-login-grid {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 84px 28px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* ---------- jersey stage ---------- */
+.oss-login-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.oss-login-kicker,
+.oss-login-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--oss-accent);
+}
+.oss-login-jersey {
+  position: relative;
+  width: min(420px, 78vw);
+  animation: oss-float 6s ease-in-out infinite;
+  filter: drop-shadow(0 30px 40px rgba(255, 106, 19, 0.25));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.oss-login-jersey.is-ready {
+  transform: scale(1.04) rotate(-1.5deg);
+}
+.oss-login-jersey svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.oss-login-jersey-shadow {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -22px;
+  height: 16px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), transparent 70%);
+  filter: blur(4px);
+}
+@keyframes oss-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+.oss-login-jname {
+  font-family: "Impact", "Arial Black", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #111;
+  stroke-width: 3px;
+  transition: font-size 0.2s ease;
+}
+.oss-login-jnum {
+  font-family: "Impact", "Arial Black", system-ui, sans-serif;
+  font-size: 130px;
+  font-weight: 900;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #111;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.oss-login-jfoot {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  fill: rgba(255, 255, 255, 0.75);
+}
+.oss-login-caption {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--oss-muted);
+}
+
+/* ---------- card ---------- */
+.oss-login-card {
+  position: relative;
+  padding: 36px 36px 28px;
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--oss-line);
+  border-radius: 6px;
+  /* ticket notches */
+  -webkit-mask:
+    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.oss-login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--oss-accent) 0 10px,
+    #111 10px 20px
+  );
+}
+.oss-login-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.oss-login-logo img {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+.oss-login-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px solid var(--oss-accent);
+  color: var(--oss-accent);
+  border-radius: 999px;
+}
+.oss-login-title {
+  margin: 10px 0 12px;
+  font-size: clamp(40px, 5.2vw, 64px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.oss-login-title span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--oss-accent);
+}
+.oss-login-copy {
+  margin: 0 0 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--oss-muted);
+  max-width: 38ch;
+}
+
+/* ---------- form ---------- */
+.oss-login-form {
+  display: grid;
+  gap: 18px;
+}
+.oss-login-field {
+  display: grid;
+  gap: 8px;
+}
+.oss-login-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oss-muted);
+}
+.oss-login-label i {
+  font-style: normal;
+  color: #111;
+  background: var(--oss-accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+.oss-login-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 4px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--oss-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--oss-line);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.oss-login-field input::placeholder {
+  color: rgba(245, 241, 234, 0.25);
+}
+.oss-login-field input:focus {
+  border-bottom-color: var(--oss-accent);
+  box-shadow: 0 8px 18px -12px var(--oss-accent);
+}
+.oss-login-passrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.oss-login-eye {
+  flex: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oss-accent);
+  background: transparent;
+  border: 1px solid var(--oss-line);
+  padding: 8px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.oss-login-eye:hover { border-color: var(--oss-accent); }
+
+.oss-login-submit {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  padding: 18px 22px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111;
+  background: var(--oss-accent);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.oss-login-submit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.oss-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--oss-accent-2);
+}
+.oss-login-submit:hover:not(:disabled)::after { transform: translateX(120%); }
+.oss-login-submit:hover:not(:disabled) svg { transform: translateX(4px); }
+.oss-login-submit svg { transition: transform 0.2s ease; }
+.oss-login-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.oss-login-back {
+  justify-self: start;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oss-muted);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.oss-login-back:hover { color: var(--oss-ink); }
+
+.oss-login-status {
+  min-height: 20px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--oss-muted);
+}
+.oss-login-status[data-tone="error"] { color: #ff6b6b; }
+.oss-login-status[data-tone="success"] { color: #5fe3a1; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .oss-login-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 70px;
+  }
+  .oss-login-jersey { width: min(250px, 60vw); }
+  .oss-login-caption { display: none; }
+  .oss-login-card { padding: 28px 22px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oss-login-ticker-track,
+  .oss-login-jersey { animation: none; }
+  .oss-login-submit::after { display: none; }
+}
