@@ -102,8 +102,12 @@ export default function TapCard() {
         currentY = targetY;
       }
 
-      card.style.setProperty("--tap-rx", `${(-currentY * 3.4).toFixed(2)}deg`);
-      card.style.setProperty("--tap-ry", `${(currentX * 4.2).toFixed(2)}deg`);
+      card.style.setProperty("--tap-rx", `${(-currentY * 2.8).toFixed(2)}deg`);
+      card.style.setProperty("--tap-ry", `${(currentX * 3.4).toFixed(2)}deg`);
+
+      if (settled && targetX === 0 && targetY === 0) {
+        card.classList.remove("is-tilting");
+      }
 
       raf = settled ? 0 : requestAnimationFrame(tick);
     };
@@ -113,6 +117,7 @@ export default function TapCard() {
       const rect = card.getBoundingClientRect();
       targetX = (event.clientX - rect.left) / rect.width - 0.5;
       targetY = (event.clientY - rect.top) / rect.height - 0.5;
+      card.classList.add("is-tilting");
       card.style.setProperty(
         "--tap-mx",
         `${((event.clientX - rect.left) / rect.width) * 100}%`,
@@ -136,6 +141,7 @@ export default function TapCard() {
     card.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
+      card.classList.remove("is-tilting");
       card.removeEventListener("pointermove", onPointerMove);
       card.removeEventListener("pointerleave", onPointerLeave);
       if (raf) cancelAnimationFrame(raf);
