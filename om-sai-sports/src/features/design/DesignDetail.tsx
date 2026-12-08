@@ -58,13 +58,6 @@ function getTypeChips(design: Design, manifestDesign?: JerseyDesign | null): Typ
   return chips;
 }
 
-function getCraftNotes(manifestDesign?: JerseyDesign | null): string[] {
-  if (manifestDesign?.category === "festival") {
-    return ["Sublimation print", "Custom artwork placement", "Made to order in Navi Mumbai"];
-  }
-  return ["Sublimation print", "Custom name and number", "Made to order in Navi Mumbai"];
-}
-
 export default function DesignDetail({ design, related, manifestDesign, manifest }: Props) {
   const [copied, setCopied] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
@@ -78,7 +71,6 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
 
   const waLink = buildWhatsAppUrl(buildDesignInquiryMessage(design.id, design.title));
   const typeChips = useMemo(() => getTypeChips(design, manifestDesign), [design, manifestDesign]);
-  const craftNotes = useMemo(() => getCraftNotes(manifestDesign), [manifestDesign]);
   const colors = manifestDesign?.colors?.length ? manifestDesign.colors : (manifestDesign?.accent ? [manifestDesign.accent] : []);
   const season = manifestDesign?.seasonYear || new Date(design.createdAt).getFullYear().toString();
   const jerseyNumber = manifestDesign?.jerseyNumber;
@@ -111,10 +103,7 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
               <span className="dp-back-icon" aria-hidden="true"><ArrowLeft size={16} /></span>
               <span>Back to archive</span>
             </Link>
-            <div className="dp-topbar-right">
-              <span className="dp-kicker">OM SAI SPORTS / CUSTOM JERSEY</span>
-              <span className="dp-id-pill">{design.id}</span>
-            </div>
+            <span className="dp-id-pill">{design.id}</span>
           </div>
 
           <section className="dp-hero" aria-label={`${design.title} details`}>
@@ -176,19 +165,13 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
             </div>
 
             <div className="dp-copy">
-              <p className="dp-eyebrow">
-                <span className="dp-eyebrow-line" aria-hidden="true" />
-                <span>Custom teamwear</span>
-              </p>
-
               <h1 className="dp-title">
                 <span className="dp-title-main">{design.title}</span>
                 {jerseyNumber && <span className="dp-title-number" aria-label={`Jersey number ${jerseyNumber}`}>{jerseyNumber}</span>}
               </h1>
 
               <p className="dp-lead">
-                {design.description ||
-                  `A custom ${design.category.toLowerCase()} jersey design by OM SAI SPORTS, made in Navi Mumbai. Personalised with your team name, player numbers, colours and logo using premium sublimation printing.`}
+                {design.description || `Custom ${design.category.toLowerCase()} jersey, made to order in Navi Mumbai.`}
               </p>
 
               <div className="dp-chips" aria-label="Categories">
@@ -199,16 +182,8 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
 
               <div className="dp-spec-grid">
                 <div className="dp-spec">
-                  <span className="dp-spec-label">Design ID</span>
-                  <span className="dp-spec-value dp-spec-value--mono">{design.id}</span>
-                </div>
-                <div className="dp-spec">
                   <span className="dp-spec-label">Season</span>
                   <span className="dp-spec-value">{season}</span>
-                </div>
-                <div className="dp-spec">
-                  <span className="dp-spec-label">Made by</span>
-                  <span className="dp-spec-value">OM SAI SPORTS</span>
                 </div>
                 <div className="dp-spec">
                   <span className="dp-spec-label">Colours</span>
@@ -229,18 +204,6 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
                 </div>
               </div>
 
-              <div className="dp-craft">
-                <span className="dp-craft-label">The making</span>
-                <ul className="dp-craft-list">
-                  {craftNotes.map((note) => (
-                    <li key={note} className="dp-craft-item">
-                      <span className="dp-craft-mark" aria-hidden="true" />
-                      <span>{note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
               <div className="dp-actions">
                 <a className="dp-btn dp-btn--primary" href={waLink} target="_blank" rel="noreferrer" data-cursor="ENQUIRE">
                   <MessageCircle size={17} aria-hidden="true" />
@@ -252,41 +215,17 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
                   <span>{copied ? "Link copied" : "Copy link"}</span>
                 </button>
               </div>
-
-              <p className="dp-note">
-                <span className="dp-note-dot" aria-hidden="true" />
-                <span>Share your team name, colours, and size count on WhatsApp. We will handle the rest.</span>
-              </p>
             </div>
           </section>
 
-          <section className="dp-story" aria-label="What you get with this custom jersey">
-            <div className="dp-story-card">
-              <p className="dp-story-index">01</p>
-              <h2 className="dp-story-title">Your colours, your name</h2>
-              <p className="dp-story-text">Every custom jersey is personalised for your team. Choose your colours, add player names, numbers, and your school or club logo, placed exactly the way you want.</p>
-            </div>
-            <div className="dp-story-card">
-              <p className="dp-story-index">02</p>
-              <h2 className="dp-story-title">Print that lasts</h2>
-              <p className="dp-story-text">We use full sublimation printing on quality sports fabric so the colours stay sharp, the design stays breathable, and the jersey holds up match after match.</p>
-            </div>
-            <div className="dp-story-card">
-              <p className="dp-story-index">03</p>
-              <h2 className="dp-story-title">Made in Navi Mumbai</h2>
-              <p className="dp-story-text">Designed and manufactured by OM SAI SPORTS in Navi Mumbai since 2000. Trusted by schools, colleges, academies and clubs across Maharashtra for custom sports teamwear.</p>
-            </div>
-          </section>
+
 
           {related.length > 0 && (
             <section className="dp-related" aria-label="More designs">
               <div className="dp-related-head">
-                <div>
-                  <p className="dp-related-kicker">More from the archive</p>
-                  <h2 className="dp-related-title">More designs, <em>same craft.</em></h2>
-                </div>
+                <h2 className="dp-related-title">More designs</h2>
                 <Link className="dp-related-all" href="/designs">
-                  <span>See all designs</span>
+                  <span>See all</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </div>
