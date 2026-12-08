@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import Providers from "./providers";
+import Preloader from "@/components/Preloader";
 import { BRAND } from "@/lib/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
@@ -187,7 +188,10 @@ export default function RootLayout({
         </div>
 
         <div id="root">
-          <Providers>{children}</Providers>
+          <Providers>
+            <Preloader />
+            {children}
+          </Providers>
         </div>
 
         <script

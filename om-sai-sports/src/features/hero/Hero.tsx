@@ -26,13 +26,13 @@ const SCULPTURE_TWEAKS = {
 };
 
 const PRELOADER_MS = 1400;
+const STORAGE_KEY = "oss-preloader-seen";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const { theme } = useTheme();
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
-  const [preloaderDone, setPreloaderDone] = useState(false);
-  const [preloaderLeaving, setPreloaderLeaving] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -49,17 +49,20 @@ export default function Hero() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) {
-      setPreloaderLeaving(true);
-      setPreloaderDone(true);
+      setReady(true);
       return;
     }
 
-    const leave = window.setTimeout(() => setPreloaderLeaving(true), PRELOADER_MS);
-    const done = window.setTimeout(() => setPreloaderDone(true), PRELOADER_MS + 700);
-    return () => {
-      window.clearTimeout(leave);
-      window.clearTimeout(done);
-    };
+    let firstVisit = false;
+    try {
+      firstVisit = window.sessionStorage.getItem(STORAGE_KEY) !== "1";
+    } catch {
+      firstVisit = false;
+    }
+
+    const delay = firstVisit ? PRELOADER_MS : 120;
+    const timer = window.setTimeout(() => setReady(true), delay);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -103,43 +106,36 @@ export default function Hero() {
     };
   }, []);
 
-  const reveal = preloaderLeaving ? " is-revealed" : "";
+  const reveal = ready ? " is-revealed" : "";
 
   return (
     <section id="top" className="hero" ref={heroRef}>
       <HeroBackground settings={settings} appearance={theme} />
 
-      <div
-        className={`hero-preloader${preloaderLeaving ? " is-leaving" : ""}${preloaderDone ? " is-done" : ""}`}
-        aria-hidden="true"
-      >
-        <div className="hero-preloader-inner">
-          <p className="hero-preloader-brand">
-            <span className="hero-preloader-word">
-              <span className="hero-preloader-word-inner">OM SAI</span>
-            </span>
-            <span className="hero-preloader-word hero-preloader-word--accent">
-              <span className="hero-preloader-word-inner">SPORTS</span>
-            </span>
-          </p>
-          <div className="hero-preloader-line">
-            <span className="hero-preloader-line-fill" />
-          </div>
-        </div>
-      </div>
-
       <div className={`hero-copy${reveal}`}>
         <h1 className="hero-title">
-          <span className="hero-line" style={{ ["--reveal-delay" as string]: "80ms" }}>
+          <span
+            className="hero-line"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
+          >
             <span className="hero-line-inner">WE DRESS</span>
           </span>
-          <span className="hero-line" style={{ ["--reveal-delay" as string]: "160ms" }}>
+          <span
+            className="hero-line"
+            style={{ ["--reveal-delay" as string]: "160ms" }}
+          >
             <span className="hero-line-inner">THE TEAM</span>
           </span>
-          <span className="hero-line hero-line--muted" style={{ ["--reveal-delay" as string]: "240ms" }}>
+          <span
+            className="hero-line hero-line--muted"
+            style={{ ["--reveal-delay" as string]: "240ms" }}
+          >
             <span className="hero-line-inner">BEHIND THE</span>
           </span>
-          <span className="hero-line hero-line--accent" style={{ ["--reveal-delay" as string]: "320ms" }}>
+          <span
+            className="hero-line hero-line--accent"
+            style={{ ["--reveal-delay" as string]: "320ms" }}
+          >
             <span className="hero-line-inner">
               VICTORY<span className="period">.</span>
             </span>
@@ -147,15 +143,29 @@ export default function Hero() {
         </h1>
 
         <div className="hero-bottom">
-          <p className="hero-lede hero-reveal" style={{ ["--reveal-delay" as string]: "460ms" }}>
-            Custom jerseys for schools, colleges &amp; clubs — crafted in Navi Mumbai since 2000.
+          <p
+            className="hero-lede hero-reveal"
+            style={{ ["--reveal-delay" as string]: "460ms" }}
+          >
+            Custom jerseys for schools, colleges &amp; clubs — crafted in Navi
+            Mumbai since 2000.
           </p>
 
-          <div className="hero-actions hero-reveal" style={{ ["--reveal-delay" as string]: "560ms" }}>
+          <div
+            className="hero-actions hero-reveal"
+            style={{ ["--reveal-delay" as string]: "560ms" }}
+          >
             <a href="#designs" className="hero-cta hero-cta--primary">
               <span>Explore designs</span>
               <span className="hero-cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
                   <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </span>
@@ -172,7 +182,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-stats hero-reveal" style={{ ["--reveal-delay" as string]: "680ms" }}>
+        <div
+          className="hero-stats hero-reveal"
+          style={{ ["--reveal-delay" as string]: "680ms" }}
+        >
           <div className="hero-stat">
             <span className="hero-stat-value">
               25<span className="hero-stat-accent">+</span>
@@ -187,7 +200,7 @@ export default function Hero() {
           </div>
           <div className="hero-stat">
             <span className="hero-stat-value">
-              1000<span className="hero-stat-accent">s</span>
+              100<span className="hero-stat-accent">K+</span>
             </span>
             <span className="hero-stat-label">Jerseys made</span>
           </div>
