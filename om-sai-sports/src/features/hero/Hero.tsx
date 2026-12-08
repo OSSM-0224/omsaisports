@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 import { HeroBackground } from "./HeroBackground";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
 import type { SiteSettings } from "../../lib/siteSettings";
 import { useTheme } from "../../components/theme/ThemeProvider";
-
-const counterValues = ["01", "02", "03", "04", "05"];
 
 /* ── Liquid sculpture tweaks ─────────────────────────────────────────
  * Edit this block only. The `.sh-root` stays 100% of the wall. Desktop and
@@ -27,12 +25,14 @@ const SCULPTURE_TWEAKS = {
   mobileY: 0,
 };
 
+const PRELOADER_MS = 1400;
+
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const { theme } = useTheme();
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
-  const [activeCard, setActiveCard] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
+  const [preloaderDone, setPreloaderDone] = useState(false);
+  const [preloaderLeaving, setPreloaderLeaving] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -47,11 +47,19 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    const id = window.setInterval(
-      () => setActiveCard((card) => (card + 1) % counterValues.length),
-      4600,
-    );
-    return () => window.clearInterval(id);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches) {
+      setPreloaderLeaving(true);
+      setPreloaderDone(true);
+      return;
+    }
+
+    const leave = window.setTimeout(() => setPreloaderLeaving(true), PRELOADER_MS);
+    const done = window.setTimeout(() => setPreloaderDone(true), PRELOADER_MS + 700);
+    return () => {
+      window.clearTimeout(leave);
+      window.clearTimeout(done);
+    };
   }, []);
 
   useEffect(() => {
@@ -68,10 +76,6 @@ export default function Hero() {
         Math.max(0, (window.scrollY - heroTop) / heroHeight),
       );
       hero.style.setProperty("--hero-progress", progress.toFixed(4));
-      const nextScrolled = window.scrollY > 80;
-      setScrolled((current) =>
-        current === nextScrolled ? current : nextScrolled,
-      );
     };
 
     const measure = () => {
@@ -99,62 +103,98 @@ export default function Hero() {
     };
   }, []);
 
+  const reveal = preloaderLeaving ? " is-revealed" : "";
+
   return (
-    <section
-      id="top"
-      className={`hero${scrolled ? " is-scrolled" : ""}`}
-      ref={heroRef}
-    >
+    <section id="top" className="hero" ref={heroRef}>
       <HeroBackground settings={settings} appearance={theme} />
-      <div className="hero-copy">
-        <h1>
-          <span>WE DRESS</span>
-          <span>THE TEAM</span>
-          <span>BEHIND THE</span>
-          <span className="orange-word">
-            VICTORY<span className="period">.</span>
-          </span>
-        </h1>
-        <p className="hero-lede">
-          <span>Custom jerseys for schools, colleges &amp; clubs.</span>
-          <span>Crafted at OM SAI SPORTS, Navi Mumbai region, since 2000.</span>
-        </p>
-        <div className="hero-actions">
-          <a href="#designs" className="button button-orange">
-            Explore designs <ArrowDownRight size={17} />
-          </a>
-          <a
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218"}`}
-            className="button button-outline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Chat on WhatsApp <ArrowUpRight size={16} />
-          </a>
-        </div>
-        <div className="hero-stats">
-          <div>
-            <b>
-              25<span>+</span>
-            </b>
-            <small>YEARS MAKING</small>
-          </div>
-          <div>
-            <b>
-              20<span>+</span>
-            </b>
-            <small>SCHOOLS &amp; CLUBS</small>
-          </div>
-          <div>
-            <b>
-              1000<span>s</span>
-            </b>
-            <small>JERSEYS MADE</small>
+
+      <div
+        className={`hero-preloader${preloaderLeaving ? " is-leaving" : ""}${preloaderDone ? " is-done" : ""}`}
+        aria-hidden="true"
+      >
+        <div className="hero-preloader-inner">
+          <p className="hero-preloader-brand">
+            <span className="hero-preloader-word">
+              <span className="hero-preloader-word-inner">OM SAI</span>
+            </span>
+            <span className="hero-preloader-word hero-preloader-word--accent">
+              <span className="hero-preloader-word-inner">SPORTS</span>
+            </span>
+          </p>
+          <div className="hero-preloader-line">
+            <span className="hero-preloader-line-fill" />
           </div>
         </div>
       </div>
-      <div className="hero-wall-wrap">
-        <div className="jersey-number">10</div>
+
+      <div className={`hero-copy${reveal}`}>
+        <h1 className="hero-title">
+          <span className="hero-line" style={{ ["--reveal-delay" as string]: "80ms" }}>
+            <span className="hero-line-inner">WE DRESS</span>
+          </span>
+          <span className="hero-line" style={{ ["--reveal-delay" as string]: "160ms" }}>
+            <span className="hero-line-inner">THE TEAM</span>
+          </span>
+          <span className="hero-line hero-line--muted" style={{ ["--reveal-delay" as string]: "240ms" }}>
+            <span className="hero-line-inner">BEHIND THE</span>
+          </span>
+          <span className="hero-line hero-line--accent" style={{ ["--reveal-delay" as string]: "320ms" }}>
+            <span className="hero-line-inner">
+              VICTORY<span className="period">.</span>
+            </span>
+          </span>
+        </h1>
+
+        <div className="hero-bottom">
+          <p className="hero-lede hero-reveal" style={{ ["--reveal-delay" as string]: "460ms" }}>
+            Custom jerseys for schools, colleges &amp; clubs — crafted in Navi Mumbai since 2000.
+          </p>
+
+          <div className="hero-actions hero-reveal" style={{ ["--reveal-delay" as string]: "560ms" }}>
+            <a href="#designs" className="hero-cta hero-cta--primary">
+              <span>Explore designs</span>
+              <span className="hero-cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </span>
+            </a>
+            <a
+              href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218"}`}
+              className="hero-cta hero-cta--ghost"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-stats hero-reveal" style={{ ["--reveal-delay" as string]: "680ms" }}>
+          <div className="hero-stat">
+            <span className="hero-stat-value">
+              25<span className="hero-stat-accent">+</span>
+            </span>
+            <span className="hero-stat-label">Years making</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-value">
+              20<span className="hero-stat-accent">+</span>
+            </span>
+            <span className="hero-stat-label">Schools &amp; clubs</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-value">
+              1000<span className="hero-stat-accent">s</span>
+            </span>
+            <span className="hero-stat-label">Jerseys made</span>
+          </div>
+        </div>
+      </div>
+
+      <div className={`hero-wall-wrap${reveal}`}>
         <SculptureHero
           src="/HeroSectionbackgrounImage.png"
           darkSrc="/HeroSectionbackgrounImage.png"
@@ -166,8 +206,8 @@ export default function Hero() {
           darkBackground="#0C0C0D"
           textColor={theme === "dark" ? "#F7F1E9" : "#16120F"}
           accentColor={theme === "dark" ? "#FF5A00" : "#E14B00"}
-          headingFont="'Space Grotesk', 'DM Sans', sans-serif"
-          accentFont="'Space Grotesk', 'DM Sans', sans-serif"
+          headingFont="'Anton', 'Space Grotesk', sans-serif"
+          accentFont="'Anton', 'Space Grotesk', sans-serif"
           bodyFont="'DM Sans', sans-serif"
           loadFonts={false}
           showNav={false}
@@ -198,29 +238,8 @@ export default function Hero() {
           mobileSculptureX={SCULPTURE_TWEAKS.mobileX}
           mobileSculptureY={SCULPTURE_TWEAKS.mobileY}
         />
-        <div className="latest-sticker">LATEST DROP ↓</div>
       </div>
-      <div className="hero-counter" aria-hidden="true">
-        <span className="hero-counter-window">
-          <span
-            className="hero-counter-reel"
-            style={{ transform: `translateY(-${activeCard}em)` }}
-          >
-            {counterValues.map((value) => (
-              <span key={value}>{value}</span>
-            ))}
-          </span>
-        </span>
-        <span className="hero-counter-slash">/</span>
-        <span className="hero-counter-total">05</span>
-      </div>
-      <div className="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll to explore</span>
-        <i>↓</i>
-      </div>
-      <div className="hero-progress" aria-hidden="true">
-        <i />
-      </div>
+
       <div className="marquee hero-marquee" aria-hidden="true">
         <div>
           {Array(4)
