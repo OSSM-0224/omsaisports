@@ -307,7 +307,10 @@
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-copy,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1 .period,
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats b {
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats b,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-title,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-title .period,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stat-value {
   color: var(--ink);
 }
 
@@ -315,16 +318,26 @@
   color: #5c534b;
 }
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-copy > p {
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-line--muted {
+  color: #5c534b;
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-copy > p,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-lede {
   color: #4a423b;
 }
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats small {
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats small,
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stat-label {
   color: var(--muted);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats > div {
   border-color: var(--line);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-stats {
+  border-top-color: rgba(22, 18, 15, 0.14);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline {
@@ -336,6 +349,16 @@
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline:hover {
   border-color: rgba(22, 18, 15, 0.4);
   background: rgba(22, 18, 15, 0.08);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost {
+  color: #4a423b;
+  border-bottom-color: rgba(22, 18, 15, 0.28);
+}
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost:hover {
+  color: var(--ink);
+  border-bottom-color: rgba(22, 18, 15, 0.7);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-counter-total {
