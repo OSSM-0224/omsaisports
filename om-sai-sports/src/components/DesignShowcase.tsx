@@ -377,19 +377,13 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </section>
         ) : designs.length === 0 ? (
           <section className="ds-state">
-            <b>No jerseys added yet.</b>
-            <span>Add front and back images to design-sources/incoming, then run the design prep script.</span>
+            <b>No designs yet.</b>
+            <span>New jerseys will appear here soon.</span>
           </section>
         ) : filteredDesigns.length === 0 ? (
           <section className="ds-state">
-            <b>No designs in this category yet.</b>
-            <span>
-              {activeCollection === "corporate"
-                ? "Corporate jersey designs are coming soon. Message us on WhatsApp for a custom corporate team kit."
-                : activeCollection === "festival" && activeFestival !== "all"
-                  ? `No ${activeFestival === "ganpati" ? "Ganpati" : "Devi"} designs found right now. Try another filter or check back soon.`
-                  : "Try another category or view all designs."}
-            </span>
+            <b>Nothing here yet.</b>
+            <span>Try another filter, or view all designs.</span>
             <button
               type="button"
               className="button button-outline"
@@ -399,7 +393,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                 setActiveSchool("all");
               }}
             >
-              VIEW ALL DESIGNS
+              View all designs
             </button>
           </section>
         ) : (
@@ -415,16 +409,16 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                         : `${activeSchool.toUpperCase()} jerseys`
                       : activeCollection === "festival"
                         ? activeFestival === "ganpati"
-                          ? "Ganpati festival jerseys"
+                          ? "Ganpati jerseys"
                           : activeFestival === "devi"
-                            ? "Devi festival jerseys"
+                            ? "Devi jerseys"
                             : "Festival jerseys"
                         : activeCollection === "corporate"
                           ? "Corporate jerseys"
                           : "Sports jerseys"}
                 </p>
                 <p className="ds-gallery-meta">
-                  Showing {formatCount(visibleDesigns.length)} of {formatCount(filteredDesigns.length)}
+                  {formatCount(visibleDesigns.length)} of {formatCount(filteredDesigns.length)}
                 </p>
               </div>
               <div className="ds-gallery-grid">
@@ -452,10 +446,10 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                   <button
                     type="button"
                     className="button button-outline"
-                    onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, designs.length))}
+                    onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, filteredDesigns.length))}
                   >
-                    SHOW MORE DESIGNS
-                    <span>{formatCount(remaining)} left</span>
+                    Show more
+                    <span>{formatCount(remaining)} more</span>
                   </button>
                 </div>
               ) : null}

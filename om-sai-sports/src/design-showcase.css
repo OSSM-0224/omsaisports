@@ -613,7 +613,7 @@
 .ds-filter-pill {
   appearance: none;
   border: 1px solid var(--ds-line);
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
   color: var(--ds-muted);
   padding: 11px 14px;
   border-radius: 999px;
@@ -639,13 +639,13 @@
 }
 
 .ds-filter-pill.is-active {
-  color: #0d0c0b;
+  color: #fff;
   background: var(--orange);
   border-color: var(--orange);
 }
 
 .ds-filter-pill.is-active .ds-filter-pill-count {
-  color: rgba(13, 12, 11, 0.72);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .ds-filter-pill-count {
