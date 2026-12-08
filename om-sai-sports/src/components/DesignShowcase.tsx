@@ -282,22 +282,16 @@ export default function DesignShowcase({ initialDesigns }: Props) {
       <main className="ds-archive-main">
         <section className="ds-archive-masthead" aria-labelledby="archive-title">
           <div className="ds-archive-copy">
-            <p className="ds-archive-kicker">Custom Jerseys in Navi Mumbai</p>
             <h1 id="archive-title">
               Jerseys worth <em>showing off.</em>
             </h1>
-            <p>
-              Explore custom sports jersey designs by OM SAI SPORTS. From cricket and football kits to
-              school, college, club and tournament teamwear, every design here is made to order in Navi Mumbai
-              with premium sublimation printing. Pick a design, share your team name and colours, and we will
-              craft it for your squad.
-            </p>
+            <p>Pick a design. We’ll make it yours.</p>
           </div>
           <div className="ds-archive-side">
             <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
               ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
             </Link>
-            <span className="ds-archive-count">{formatCount(designs.length)} designs in the archive</span>
+            <span className="ds-archive-count">{formatCount(designs.length)} designs</span>
           </div>
         </section>
 
@@ -326,17 +320,6 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                 );
               })}
             </div>
-            <p className="ds-filters-note">
-              {activeCollection === "school"
-                ? "School jerseys for SAHS, SLHS, NHPS, BVPT, Ryan and more."
-                : activeCollection === "festival"
-                  ? "Festival collection including Ganpati, Devi and festive designs."
-                  : activeCollection === "corporate"
-                    ? "Custom corporate jerseys and event teamwear."
-                    : activeCollection === "sports"
-                      ? "Custom sports jerseys for teams, clubs and tournaments."
-                      : "Browse all jersey designs by category."}
-            </p>
           </div>
 
           {activeCollection === "festival" && (
@@ -480,8 +463,8 @@ export default function DesignShowcase({ initialDesigns }: Props) {
 
             <section className="ds-order-band">
               <div>
-                <h2>Like a design? Make it yours.</h2>
-                <p>Send us the design number and your team details. We will take it from there.</p>
+                <h2>Like a design?</h2>
+                <p>Send us the design number on WhatsApp. We’ll handle the rest.</p>
               </div>
               <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
                 ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -490,42 +473,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </>
         )}
 
-        <section className="ds-seo" aria-label="About OM SAI SPORTS custom jerseys">
-          <div className="ds-seo-inner">
-            <p className="ds-seo-kicker">Custom Teamwear by OM SAI SPORTS</p>
-            <h2 className="ds-seo-title">Custom jersey maker for teams across Navi Mumbai</h2>
-            <div className="ds-seo-grid">
-              <div className="ds-seo-block">
-                <h3>Made for every game</h3>
-                <p>
-                  OM SAI SPORTS designs and manufactures custom sports jerseys for cricket, football, volleyball,
-                  kabaddi and multi-sport tournaments. Whether you need a school house jersey, a college team kit,
-                  a club uniform or a one-off tournament set, we build it around your team identity.
-                </p>
-              </div>
-              <div className="ds-seo-block">
-                <h3>Premium sublimation printing</h3>
-                <p>
-                  Our jerseys are made with full sublimation printing so colours stay sharp, names and numbers
-                  stay clear, and the fabric stays comfortable through every match. Every piece is customised
-                  with your colours, logo, player names and numbers.
-                </p>
-              </div>
-              <div className="ds-seo-block">
-                <h3>Local, trusted, since 2000</h3>
-                <p>
-                  Based in Navi Mumbai, Maharashtra, OM SAI SPORTS has been crafting custom teamwear since 2000.
-                  We work closely with schools, colleges, academies and local clubs to deliver jerseys that teams
-                  are proud to wear on and off the field.
-                </p>
-              </div>
-            </div>
-            <p className="ds-seo-note">
-              Looking for custom cricket jerseys, football jerseys, or school sports uniforms in Navi Mumbai?
-              Browse the archive above and message us on WhatsApp with your design number to get started.
-            </p>
-          </div>
-        </section>
+
       </main>
 
       {activeItem && activeIndex >= 0 ? (
