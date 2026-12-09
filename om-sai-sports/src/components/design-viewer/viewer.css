@@ -256,8 +256,28 @@ body.dsv-open .cursor-thread {
   flex-direction: column;
   overflow-y: auto;
   padding: clamp(24px, 3.1vw, 56px);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--dsv-ink-rgb),0.22) transparent;
+  scrollbar-width: none;
+}
+
+/* The viewer scrolls, but never shows a scrollbar: on a stage this size the
+   native bar reads as a broken browser default, not part of the design. */
+.dsv-layout,
+.dsv-info,
+.dsv-controls,
+.dsv-filmstrip,
+.dsv-control-list {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dsv-layout::-webkit-scrollbar,
+.dsv-info::-webkit-scrollbar,
+.dsv-controls::-webkit-scrollbar,
+.dsv-filmstrip::-webkit-scrollbar,
+.dsv-control-list::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .dsv-meta-row {
