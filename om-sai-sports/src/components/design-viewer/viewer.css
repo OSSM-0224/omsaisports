@@ -918,24 +918,35 @@ body.dsv-open .cursor-thread {
 
 @media (max-width: 1023px) {
   .dsv-top-bar {
-    height: 56px;
-    padding: 0 14px;
+    height: calc(56px + env(safe-area-inset-top, 0px));
+    padding: calc(env(safe-area-inset-top, 0px)) 12px 0 16px;
   }
 
   .dsv-top-left {
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .dsv-top-actions {
+    padding: 3px;
+  }
+
+  .dsv-icon-button {
+    width: 38px;
+    height: 38px;
   }
 
   .dsv-layout {
     display: block;
     height: 100svh;
-    padding-top: 56px;
+    padding-top: calc(56px + env(safe-area-inset-top, 0px));
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .dsv-stage-wrap {
-    height: 62svh;
-    min-height: 360px;
+    height: 56svh;
+    min-height: 330px;
     padding: 0 10px;
   }
 
@@ -951,43 +962,113 @@ body.dsv-open .cursor-thread {
     position: relative;
     z-index: 10;
     display: block;
-    min-height: calc(100svh - 56px - 62svh);
-    margin-top: -14px;
-    padding: 0 16px 14px;
-    overflow-y: auto;
-    border-top: 1px solid rgba(var(--dsv-ink-rgb),0.16);
+    min-height: calc(100svh - 56px - 56svh);
+    margin-top: -18px;
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(var(--dsv-ink-rgb), 0.16);
     border-radius: 24px 24px 0 0;
-    background: linear-gradient(180deg, rgba(var(--dsv-bg-rgb), 0.96), var(--dsv-bg) 34%);
+    background: linear-gradient(
+      180deg,
+      rgba(var(--dsv-bg-rgb), 0.97),
+      var(--dsv-bg) 30%
+    );
     box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.5);
+    transition: background 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .dsv[data-theme="light"] .dsv-sheet {
+    box-shadow: 0 -16px 42px rgba(22, 18, 15, 0.14);
   }
 
   .dsv-sheet-handle {
     width: 100%;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    padding: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 2px 0 8px;
     border: 0;
     background: transparent;
+    color: rgba(var(--dsv-ink-rgb), 0.62);
     cursor: pointer;
   }
 
-  .dsv-sheet-handle span {
-    width: 44px;
+  .dsv-sheet-grip {
+    width: 38px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(var(--dsv-ink-rgb),0.34);
+    background: rgba(var(--dsv-ink-rgb), 0.34);
+  }
+
+  .dsv-sheet-caption {
+    font: 500 0.58rem / 1 var(--dsv-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dsv-sheet-chevron {
+    transition: transform 0.28s ease;
+  }
+
+  .dsv-sheet[data-expanded="true"] .dsv-sheet-chevron {
+    transform: rotate(180deg);
+  }
+
+  .dsv-sheet[data-expanded="true"] .dsv-sheet-caption {
+    color: var(--dsv-accent);
   }
 
   .dsv-info {
     display: block;
     overflow: visible;
-    padding: 6px 0 18px;
+    padding: 0 0 12px;
   }
 
   .dsv-title {
     max-width: 26ch;
     font-size: clamp(2rem, 9vw, 3.1rem);
+  }
+
+  .dsv-meta-row {
+    margin-top: 14px;
+    gap: 8px 12px;
+  }
+
+  .dsv-collection {
+    font-size: 0.56rem;
+  }
+
+  /* Progressive disclosure: the sheet stays short by default; the handle
+     reveals the spec sheet without pushing the stage away. */
+  .dsv-extra {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease;
+  }
+
+  .dsv-extra-inner {
+    overflow: hidden;
+    min-height: 0;
+    visibility: hidden;
+    transition: visibility 0s linear 0.32s;
+  }
+
+  .dsv-sheet[data-expanded="true"] .dsv-extra {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .dsv-sheet[data-expanded="true"] .dsv-extra-inner {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .dsv-tagline {
+    margin-top: 16px;
   }
 
   .dsv-design-id {
@@ -998,15 +1079,16 @@ body.dsv-open .cursor-thread {
   .dsv-controls {
     display: block;
     overflow: visible;
-    padding: 0 0 16px;
+    padding: 2px 0 16px;
   }
 
   .dsv-control-list {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding: 4px 2px 8px;
     scrollbar-width: none;
+    scroll-snap-type: x proximity;
   }
 
   .dsv-control-list::-webkit-scrollbar {
@@ -1017,7 +1099,17 @@ body.dsv-open .cursor-thread {
     width: auto;
     flex: 0 0 auto;
     min-height: 44px;
-    padding: 0 13px;
+    padding: 0 14px;
+    border: 1px solid rgba(var(--dsv-ink-rgb), 0.18);
+    border-radius: 999px;
+    background: rgba(var(--dsv-ink-rgb), 0.04);
+    scroll-snap-align: start;
+  }
+
+  .dsv-control.is-active {
+    border-color: var(--dsv-accent);
+    background: var(--dsv-accent);
+    color: var(--dsv-chip-ink);
   }
 
   .dsv-control kbd,
@@ -1032,20 +1124,34 @@ body.dsv-open .cursor-thread {
   .dsv-bottom-bar {
     position: sticky;
     bottom: 0;
+    z-index: 12;
     display: block;
     min-height: 0;
-    padding: 10px 0;
-    background: var(--dsv-bg);
+    padding: 14px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--dsv-bg-rgb), 0) 0%,
+      var(--dsv-bg) 34%
+    );
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .dsv-filmstrip {
     max-width: none;
     margin-bottom: 10px;
+    scroll-snap-type: x proximity;
+  }
+
+  .dsv-film-thumb {
+    scroll-snap-align: start;
   }
 
   .dsv-actions {
     display: grid;
     grid-template-columns: 1fr auto;
+    gap: 8px;
   }
 
   .dsv-like-button {
@@ -1054,35 +1160,48 @@ body.dsv-open .cursor-thread {
 
   .dsv-edge-arrow {
     top: 42%;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+    border-color: rgba(var(--dsv-ink-rgb), 0.24);
+    background: rgba(var(--dsv-bg-rgb), 0.82);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dsv-edge-arrow-prev {
+    left: 6px;
+  }
+
+  .dsv-edge-arrow-next {
+    right: 6px;
   }
 
   .dsv-slip {
     left: 12px;
     right: 12px;
-    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     width: auto;
   }
 
   .dsv-toast {
-    bottom: 148px;
+    bottom: calc(158px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @media (max-width: 640px) {
+  /* The drag hint sits on the stage; the top bar only needs the counter. */
   .dsv-top-left > span:first-child {
-    font-size: 0.52rem;
-    letter-spacing: 0.12em;
-  }
-
-  .dsv-icon-button {
-    width: 44px;
-    height: 44px;
+    display: none;
   }
 
   .dsv-stage-wrap {
-    min-height: 320px;
+    min-height: 300px;
+    height: 54svh;
+  }
+
+  .dsv-title {
+    font-size: clamp(1.9rem, 8.6vw, 2.6rem);
   }
 
   .dsv-drag-hint {
@@ -1097,5 +1216,16 @@ body.dsv-open .cursor-thread {
 
   .dsv-copy-button {
     padding: 0 12px;
+  }
+}
+
+/* A local, quiet colour swap inside the viewer: the shared theme toggle uses
+   the topstitch wipe, but the stage settles its own background in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .dsv,
+  .dsv-background,
+  .dsv-spotlight,
+  .dsv-vignette {
+    transition: background-color 0.28s ease;
   }
 }

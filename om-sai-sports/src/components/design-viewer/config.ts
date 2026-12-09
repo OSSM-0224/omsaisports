@@ -238,14 +238,14 @@ const THEME_INK: Record<Theme, string> = {
  */
 function separate(color: string, bg: string, ink: string, minRatio = 1.7) {
   if (contrastRatio(color, bg) >= minRatio) return color;
-  let low = 0;
-  let high = 1;
-  for (let step = 0; step < 16; step += 1) {
-    const mid = (low + high) / 2;
-    if (contrastRatio(mixHex(color, ink, mid), bg) >= minRatio) high = mid;
-    else low = mid;
+  // Walk toward the theme ink and take the first blend that clears the bar.
+  // A scan (not a binary search) is correct even when the raw colour sits on
+  // the far side of the background from the ink, e.g. white on cream.
+  for (let amount = 0.05; amount <= 1; amount += 0.05) {
+    const mixed = mixHex(color, ink, amount);
+    if (contrastRatio(mixed, bg) >= minRatio) return mixed;
   }
-  return mixHex(color, ink, high);
+  return ink;
 }
 
 function rgbOf(hex: string) {
