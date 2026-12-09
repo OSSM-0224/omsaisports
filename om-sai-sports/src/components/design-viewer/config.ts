@@ -236,14 +236,22 @@ const THEME_INK: Record<Theme, string> = {
  * is pulled toward the theme ink, so display type and meta text stay legible
  * while the palette still reads as the design's own.
  */
-function separate(color: string, bg: string, ink: string, minRatio = 1.7) {
-  if (contrastRatio(color, bg) >= minRatio) return color;
+function separate(
+  color: string,
+  bg: string,
+  ink: string,
+  minRatio = 1.7,
+  alpha = 1,
+) {
+  // Judge the colour as it will actually be painted, not as a solid swatch.
+  const shown = (value: string) => (alpha >= 1 ? value : mixHex(bg, value, alpha));
+  if (contrastRatio(shown(color), bg) >= minRatio) return color;
   // Walk toward the theme ink and take the first blend that clears the bar.
   // A scan (not a binary search) is correct even when the raw colour sits on
   // the far side of the background from the ink, e.g. white on cream.
   for (let amount = 0.05; amount <= 1; amount += 0.05) {
     const mixed = mixHex(color, ink, amount);
-    if (contrastRatio(mixed, bg) >= minRatio) return mixed;
+    if (contrastRatio(shown(mixed), bg) >= minRatio) return mixed;
   }
   return ink;
 }
@@ -265,10 +273,10 @@ export function getViewerPalette(design: ViewerDesign, theme: Theme = "dark") {
   // pushed away from the stage background so a black-on-black (or cream-on-
   // cream) pair never merges. The two rows pick opposite jersey colours so
   // they still read as a pair.
-  const backA = separate(dc2, stageBg, ink, 1.8);
-  const backB = separate(dc, stageBg, ink, 1.8);
+  const backA = separate(dc2, stageBg, ink, 1.9, 0.5);
+  const backB = separate(dc, stageBg, ink, 1.9, 0.45);
   const meta = separate(theme === "dark" ? glow : counter, stageBg, ink, 5);
-  const spot = separate(glow, stageBg, ink, 1.6);
+  const spot = separate(glow, stageBg, ink, 2, 0.32);
 
   return {
     dc,
