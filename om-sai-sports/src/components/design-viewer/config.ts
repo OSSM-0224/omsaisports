@@ -218,29 +218,77 @@ function luminance(hex: string) {
   return red * 0.2126 + green * 0.7152 + blue * 0.0722;
 }
 
+function contrastRatio(a: string, b: string) {
+  const first = luminance(a);
+  const second = luminance(b);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+/** Theme ink to lift a jersey colour toward when it would sink into the stage. */
+const THEME_INK: Record<Theme, string> = {
+  dark: "#f7f1e9",
+  light: "#16120f",
+};
+
+/**
+ * Keeps a jersey colour recognisable but never lets it disappear into the
+ * current stage. The closer the colour is to the background, the further it
+ * is pulled toward the theme ink, so display type and meta text stay legible
+ * while the palette still reads as the design's own.
+ */
+function separate(color: string, bg: string, ink: string, minRatio = 1.7) {
+  if (contrastRatio(color, bg) >= minRatio) return color;
+  let low = 0;
+  let high = 1;
+  for (let step = 0; step < 16; step += 1) {
+    const mid = (low + high) / 2;
+    if (contrastRatio(mixHex(color, ink, mid), bg) >= minRatio) high = mid;
+    else low = mid;
+  }
+  return mixHex(color, ink, high);
+}
+
+function rgbOf(hex: string) {
+  return hexToRgb(hex).join(", ");
+}
+
 export function getViewerPalette(design: ViewerDesign, theme: Theme = "dark") {
   const dc = normalizeHex(design.colors?.[0], normalizeHex(design.accent, "#8d2438"));
   const dc2 = normalizeHex(design.colors?.[1], "#e8dcc0");
-  const [dcR, dcG, dcB] = hexToRgb(dc);
-  const [dc2R, dc2G, dc2B] = hexToRgb(dc2);
   const glow = luminance(dc) >= luminance(dc2) ? dc : dc2;
   const counter = glow === dc ? dc2 : dc;
-  const [glowR, glowG, glowB] = hexToRgb(glow);
+  const stageBg = STAGE_THEME[theme].bg;
+  const ink = THEME_INK[theme];
   // The edge tint should melt into the current world, not always into dark.
-  const edge = mixHex(STAGE_THEME[theme].bg, counter, 0.15);
-  const [edgeR, edgeG, edgeB] = hexToRgb(edge);
+  const edge = mixHex(stageBg, counter, 0.15);
+  // Background display type and meta text follow the jersey palette, but are
+  // pushed away from the stage background so a black-on-black (or cream-on-
+  // cream) pair never merges. The two rows pick opposite jersey colours so
+  // they still read as a pair.
+  const backA = separate(dc2, stageBg, ink, 1.8);
+  const backB = separate(dc, stageBg, ink, 1.8);
+  const meta = separate(theme === "dark" ? glow : counter, stageBg, ink, 5);
+  const spot = separate(glow, stageBg, ink, 1.6);
 
   return {
     dc,
     dc2,
     glow,
     edge,
+    backA,
+    backB,
+    meta,
+    spot,
     rgb: {
       // Comma separated so the existing `rgba(var(--dsv-*-rgb), a)` works.
-      dc: `${dcR}, ${dcG}, ${dcB}`,
-      dc2: `${dc2R}, ${dc2G}, ${dc2B}`,
-      glow: `${glowR}, ${glowG}, ${glowB}`,
-      edge: `${edgeR}, ${edgeG}, ${edgeB}`,
+      dc: rgbOf(dc),
+      dc2: rgbOf(dc2),
+      glow: rgbOf(glow),
+      edge: rgbOf(edge),
+      backA: rgbOf(backA),
+      backB: rgbOf(backB),
+      meta: rgbOf(meta),
+      spot: rgbOf(spot),
     },
   } as const;
 }

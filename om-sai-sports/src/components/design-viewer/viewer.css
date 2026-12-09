@@ -62,7 +62,7 @@ body.dsv-open .cursor-thread {
 .dsv-spotlight {
   background: radial-gradient(
     60vh 60vh at 50% 40%,
-    rgba(var(--dsv-glow-rgb), 0.35),
+    rgba(var(--dsv-spot-rgb), 0.32),
     transparent 68%
   );
 }
@@ -120,7 +120,10 @@ body.dsv-open .cursor-thread {
   letter-spacing: -0.075em;
   text-transform: uppercase;
   white-space: nowrap;
-  -webkit-text-stroke: 1.5px rgba(var(--dsv-dc2-rgb), 0.22);
+  /* The stroke is the jersey palette lifted away from the stage background
+     (see getViewerPalette), so it inverts with the theme instead of merging. */
+  -webkit-text-stroke: 1.5px rgba(var(--dsv-back-a-rgb), 0.3);
+  transition: -webkit-text-stroke-color 0.28s ease;
 }
 
 .dsv-back-row-a {
@@ -133,20 +136,28 @@ body.dsv-open .cursor-thread {
 
 .dsv-back-number {
   font-size: clamp(11rem, 34vw, 34rem);
-  -webkit-text-stroke-color: rgba(var(--dsv-dc-rgb), 0.2);
+  -webkit-text-stroke-color: rgba(var(--dsv-back-b-rgb), 0.28);
 }
 
 .dsv-top-bar {
   position: absolute;
   inset: 0 0 auto;
   z-index: 12;
-  height: 64px;
+  height: calc(64px + env(safe-area-inset-top, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 26px;
-  border-bottom: 1px solid rgba(var(--dsv-ink-rgb),0.1);
+  padding: calc(env(safe-area-inset-top, 0px)) 22px 0 26px;
+  /* A quiet scrim keeps the top controls readable while the giant display
+     type scrolls behind them. */
+  background: linear-gradient(
+    180deg,
+    rgba(var(--dsv-bg-rgb), 0.94) 0%,
+    rgba(var(--dsv-bg-rgb), 0.72) 58%,
+    rgba(var(--dsv-bg-rgb), 0) 100%
+  );
+  transition: background 0.28s ease;
 }
 
 .dsv-top-left {
@@ -165,24 +176,59 @@ body.dsv-open .cursor-thread {
 .dsv-top-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(var(--dsv-ink-rgb), 0.16);
+  border-radius: 999px;
+  background: rgba(var(--dsv-bg-rgb), 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.dsv[data-theme="light"] .dsv-top-actions {
+  box-shadow: 0 10px 26px rgba(22, 18, 15, 0.14);
 }
 
 .dsv-icon-button {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(var(--dsv-ink-rgb),0.16);
+  border: 0;
   border-radius: 50%;
-  background: rgba(var(--dsv-bg-rgb),0.48);
+  background: transparent;
   color: var(--dsv-ink);
   cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .dsv-icon-button:hover {
-  border-color: var(--dsv-accent);
+  background: rgba(var(--dsv-ink-rgb), 0.1);
   color: var(--dsv-accent);
+}
+
+.dsv-icon-button:active {
+  transform: scale(0.94);
+}
+
+/* The close is the one filled control, so it never disappears over a bright
+   jersey or the display type. */
+.dsv-icon-button.dsv-close {
+  background: var(--dsv-ink);
+  color: var(--dsv-bg);
+}
+
+.dsv-icon-button.dsv-close:hover {
+  background: var(--dsv-accent);
+  color: var(--dsv-chip-ink);
 }
 
 .dsv-layout {
@@ -195,7 +241,7 @@ body.dsv-open .cursor-thread {
   grid-template-areas:
     "info stage controls"
     "bottom bottom bottom";
-  padding-top: 64px;
+  padding-top: calc(64px + env(safe-area-inset-top, 0px));
 }
 
 .dsv-sheet {
@@ -214,12 +260,20 @@ body.dsv-open .cursor-thread {
   scrollbar-color: rgba(var(--dsv-ink-rgb),0.22) transparent;
 }
 
-.dsv-eyebrow {
-  margin: 0 0 18px;
-  color: rgba(var(--dsv-dc2-rgb), 0.72);
+.dsv-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 22px;
+}
+
+.dsv-collection {
+  color: rgba(var(--dsv-meta-rgb), 0.82);
   font: 500 0.62rem / 1.4 var(--dsv-mono);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: color 0.28s ease;
 }
 
 .dsv-title {
@@ -244,7 +298,6 @@ body.dsv-open .cursor-thread {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 20px;
   padding: 8px 13px;
   border-radius: 999px;
   background: var(--dsv-chip-bg);
@@ -259,6 +312,25 @@ body.dsv-open .cursor-thread {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
+}
+
+/* Secondary facts. On mobile this is the collapsible half of the sheet. */
+.dsv-extra {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.dsv-extra-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.dsv-sheet-handle {
+  display: none;
 }
 
 .dsv-tagline {
@@ -597,7 +669,7 @@ body.dsv-open .cursor-thread {
 
 .dsv-look-closer h3 {
   margin: 0 0 8px;
-  color: rgba(var(--dsv-dc2-rgb), 0.68);
+  color: rgba(var(--dsv-meta-rgb), 0.8);
   font: 600 0.62rem / 1 var(--dsv-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;

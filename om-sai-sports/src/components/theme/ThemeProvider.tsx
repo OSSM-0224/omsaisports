@@ -20,10 +20,15 @@ import {
   type ThemeOrigin,
 } from "./theme";
 
+type ToggleOptions = {
+  /** Skip the full-page stitch when the surface needs a quiet local swap. */
+  instant?: boolean;
+};
+
 type ThemeContextValue = {
   theme: Theme;
   technique: StitchTechnique;
-  toggleTheme: (origin?: ThemeOrigin) => void;
+  toggleTheme: (origin?: ThemeOrigin, options?: ToggleOptions) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -85,9 +90,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [applyTheme]);
 
   const toggleTheme = useCallback(
-    (origin?: ThemeOrigin) => {
+    (origin?: ThemeOrigin, options?: ToggleOptions) => {
       const from = themeRef.current;
       const to: Theme = from === "dark" ? "light" : "dark";
+
+      if (options?.instant) {
+        applyTheme(to);
+        return;
+      }
+
       const nextTechnique =
         STITCH_TECHNIQUES[techniqueIndex.current % STITCH_TECHNIQUES.length];
 

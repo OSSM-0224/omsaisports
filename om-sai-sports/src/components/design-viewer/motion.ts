@@ -26,7 +26,6 @@ type MotionApi = {
   swap: (change: () => void) => void;
   toast: (element: HTMLElement | null) => void;
   slip: (element: HTMLElement | null, open: boolean) => void;
-  sheet: (element: HTMLElement | null, expanded: boolean) => void;
 };
 
 const VISIBLE_SELECTOR =
@@ -83,9 +82,6 @@ export function useViewerMotion({
         },
         slip: (element, open) => {
           if (element) gsap.set(element, { autoAlpha: open ? 1 : 0, y: open ? 0 : 12 });
-        },
-        sheet: (element, expanded) => {
-          if (element) gsap.set(element, { y: expanded ? -window.innerHeight * 0.22 : 0 });
         },
       };
 
@@ -154,20 +150,10 @@ export function useViewerMotion({
           });
         });
 
-        const safeSheet = contextSafe((element: HTMLElement | null, expanded: boolean) => {
-          if (!element) return;
-          gsap.to(element, {
-            y: expanded ? -window.innerHeight * 0.22 : 0,
-            duration: 0.42,
-            ease: "power3.out",
-          });
-        });
-
         apiRef.current = {
           swap: safeSwap,
           toast: safeToast,
           slip: safeSlip,
-          sheet: safeSheet,
         };
 
         gsap.set(root, {
@@ -308,9 +294,5 @@ export function useViewerMotion({
     apiRef.current?.slip(element, open);
   }, []);
 
-  const sheet = useCallback((element: HTMLElement | null, expanded: boolean) => {
-    apiRef.current?.sheet(element, expanded);
-  }, []);
-
-  return { timelineRef, playClose, swap, toast, slip, sheet };
+  return { timelineRef, playClose, swap, toast, slip };
 }

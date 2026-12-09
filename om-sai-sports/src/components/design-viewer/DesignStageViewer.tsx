@@ -11,6 +11,7 @@ import {
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -97,7 +98,6 @@ export default function DesignStageViewer({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const stageVisualRef = useRef<HTMLDivElement | null>(null);
-  const sheetRef = useRef<HTMLDivElement | null>(null);
   const slipRef = useRef<HTMLDivElement | null>(null);
   const toastRef = useRef<HTMLDivElement | null>(null);
   const dragHintRef = useRef<HTMLDivElement | null>(null);
@@ -150,7 +150,7 @@ export default function DesignStageViewer({
   }, [opener]);
 
   const invalidate = useCallback(() => stageApi.current?.invalidate(), []);
-  const { playClose, swap, toast: animateToast, slip: animateSlip, sheet: animateSheet } =
+  const { playClose, swap, toast: animateToast, slip: animateSlip } =
     useViewerMotion({
       rootRef,
       reducedMotion,
@@ -324,10 +324,6 @@ export default function DesignStageViewer({
   }, [animateSlip, slipOpen]);
 
   useEffect(() => {
-    animateSheet(sheetRef.current, sheetExpanded);
-  }, [animateSheet, sheetExpanded]);
-
-  useEffect(() => {
     if (toast) animateToast(toastRef.current);
   }, [animateToast, toast]);
 
@@ -423,6 +419,10 @@ export default function DesignStageViewer({
     "--dsv-dc2-rgb": palette.rgb.dc2,
     "--dsv-glow-rgb": palette.rgb.glow,
     "--dsv-edge-rgb": palette.rgb.edge,
+    "--dsv-back-a-rgb": palette.rgb.backA,
+    "--dsv-back-b-rgb": palette.rgb.backB,
+    "--dsv-meta-rgb": palette.rgb.meta,
+    "--dsv-spot-rgb": palette.rgb.spot,
     "--dsv-origin-x": origin.x,
     "--dsv-origin-y": origin.y,
   } as CSSProperties;
@@ -483,7 +483,10 @@ export default function DesignStageViewer({
             type="button"
             className="dsv-icon-button"
             onClick={(event) =>
-              toggleTheme({ x: event.clientX, y: event.clientY })
+              toggleTheme(
+                { x: event.clientX, y: event.clientY },
+                { instant: true },
+              )
             }
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Light theme" : "Dark theme"}
@@ -573,21 +576,26 @@ export default function DesignStageViewer({
           </div>
         </section>
 
-        <div ref={sheetRef} className="dsv-sheet">
+        <div
+          className="dsv-sheet"
+          data-expanded={sheetExpanded ? "true" : "false"}
+        >
           <button
             type="button"
             className="dsv-sheet-handle"
             onClick={onHandleClick}
-            aria-label={sheetExpanded ? "Collapse details" : "Expand details"}
+            aria-label={sheetExpanded ? "Hide design details" : "Show design details"}
             aria-expanded={sheetExpanded}
+            aria-controls="dsv-extra"
           >
-            <span />
+            <span className="dsv-sheet-grip" aria-hidden="true" />
+            <span className="dsv-sheet-caption">
+              {sheetExpanded ? "Hide details" : "More details"}
+            </span>
+            <ChevronDown size={14} strokeWidth={1.8} className="dsv-sheet-chevron" aria-hidden="true" />
           </button>
 
           <aside className="dsv-info" aria-label="Design information">
-            <p className="dsv-eyebrow dsv-reveal-line">
-              {categoryLabel(design.category)} collection · {design.seasonYear || "2026"}
-            </p>
             <h2 id="dsv-title" className="dsv-title">
               {titleLines(design.title).map((line) => (
                 <span className="dsv-title-line" key={line}>
@@ -596,44 +604,53 @@ export default function DesignStageViewer({
               ))}
             </h2>
 
-            <div className="dsv-made-chip dsv-reveal-line">
-              <svg viewBox="0 0 24 28" aria-hidden="true" focusable="false">
-                <path d="M12 1 22 5v10c0 6-4.6 10-10 12C6.6 25 2 21 2 15V5L12 1Z" />
-                <path d="M12 6v15M7 11h10" />
-              </svg>
-              <span>Made for {madeFor}</span>
-            </div>
-
-            {(design as ViewerDesign & { tagline?: string }).tagline ? (
-              <p className="dsv-tagline dsv-reveal-line">
-                “{(design as ViewerDesign & { tagline?: string }).tagline}”
-              </p>
-            ) : null}
-
-            {specs.length ? (
-              <div className="dsv-specs dsv-reveal-line">
-                {specs.map((spec) => (
-                  <span key={spec}>{spec}</span>
-                ))}
+            <div className="dsv-meta-row dsv-reveal-line">
+              <div className="dsv-made-chip">
+                <svg viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+                  <path d="M12 1 22 5v10c0 6-4.6 10-10 12C6.6 25 2 21 2 15V5L12 1Z" />
+                  <path d="M12 6v15M7 11h10" />
+                </svg>
+                <span>Made for {madeFor}</span>
               </div>
-            ) : null}
-
-            <div className="dsv-palette dsv-reveal-line">
-              {colors.map((color, index) => (
-                <button
-                  type="button"
-                  className="dsv-swatch"
-                  key={`${color}-${index}`}
-                  onClick={() => copyText(color, "Copied")}
-                  aria-label={`Copy colour ${color}`}
-                >
-                  <span className="dsv-swatch-dot" style={{ backgroundColor: color }} />
-                  <span>{color}</span>
-                </button>
-              ))}
+              <span className="dsv-collection">
+                {categoryLabel(design.category)} collection · {design.seasonYear || "2026"}
+              </span>
             </div>
 
-            <div className="dsv-design-id dsv-reveal-line">{design.id.toUpperCase()}</div>
+            <div className="dsv-extra" id="dsv-extra">
+              <div className="dsv-extra-inner">
+                {(design as ViewerDesign & { tagline?: string }).tagline ? (
+                  <p className="dsv-tagline dsv-reveal-line">
+                    “{(design as ViewerDesign & { tagline?: string }).tagline}”
+                  </p>
+                ) : null}
+
+                {specs.length ? (
+                  <div className="dsv-specs dsv-reveal-line">
+                    {specs.map((spec) => (
+                      <span key={spec}>{spec}</span>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="dsv-palette dsv-reveal-line">
+                  {colors.map((color, index) => (
+                    <button
+                      type="button"
+                      className="dsv-swatch"
+                      key={`${color}-${index}`}
+                      onClick={() => copyText(color, "Copied")}
+                      aria-label={`Copy colour ${color}`}
+                    >
+                      <span className="dsv-swatch-dot" style={{ backgroundColor: color }} />
+                      <span>{color}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="dsv-design-id dsv-reveal-line">{design.id.toUpperCase()}</div>
+              </div>
+            </div>
           </aside>
 
           <aside className="dsv-controls" aria-label="Stage controls">
