@@ -494,14 +494,20 @@
 
 .admin-preview-frame {
   flex: 1;
-  min-height: 240px;
+  min-height: 320px;
   border-radius: 12px;
   border: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent);
   background: color-mix(in srgb, var(--surface) 40%, transparent);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
   overflow: hidden;
   position: relative;
+}
+
+.admin-preview-frame > * {
+  flex: 1;
+  min-width: 0;
 }
 
 .admin-preview-frame img {
@@ -518,6 +524,9 @@
   display: grid;
   gap: 10px;
   justify-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 100%;
   color: var(--muted);
 }
 

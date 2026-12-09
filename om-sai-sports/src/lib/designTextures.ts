@@ -23,8 +23,11 @@ export function loadDesignTexture(url: string, anisotropy = 8): Promise<THREE.Te
       // TextureLoader defaults to flipY=true, which would mirror the artwork.
       texture.flipY = false;
       texture.anisotropy = anisotropy;
-      texture.wrapS = THREE.ClampToEdgeWrapping;
-      texture.wrapT = THREE.ClampToEdgeWrapping;
+      // glTF samplers default to REPEAT, and the round-neck template's UVs sit
+      // outside 0..1 (roughly -0.97..-0.02). Clamping would sample the empty
+      // corner and paint the whole jersey black, so keep repeat wrapping.
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
       texture.needsUpdate = true;
       cache.set(url, texture);
       pending.delete(url);

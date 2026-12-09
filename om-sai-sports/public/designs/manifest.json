@@ -1,4 +1,4 @@
-﻿{
+{
   "designs": [
     {
       "id": "slhs-crest",
@@ -14,6 +14,25 @@
       "jerseyNumber": "24",
       "colors": ["#8d2438", "#e8dcc0"],
       "specs": ["Polo collar", "Raglan sleeves", "Sublimation print"]
+    },
+    {
+      "id": "slhs1",
+      "title": "SLHS Round Neck Edition",
+      "category": "school",
+      "tag": "School Jersey",
+      "image": "/designs/slhs1.webp",
+      "thumb": "/thumbnails/slhs1.webp",
+      "accent": "#5a0216",
+      "collarColor": "#f2e8d5",
+      "sleeveColor": "#f2e8d5",
+      "model": "round",
+      "silhouette": "athletic",
+      "madeFor": "SLHS",
+      "seasonYear": "2026",
+      "jerseyNumber": "01",
+      "colors": ["#5a0216", "#f2e8d5"],
+      "specs": ["Round neck", "Sublimation print", "Team identity"],
+      "isNew": true
     },
     {
       "id": "ganpati1",

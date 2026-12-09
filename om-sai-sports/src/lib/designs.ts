@@ -11,6 +11,7 @@ export interface JerseyDesign {
   sleeveColor?: string;
   collarColor?: string;
   placketColor?: string;
+  model?: "collar" | "round";
   silhouette?: "athletic" | "oversized" | "polo";
   madeFor?: string;
   seasonYear?: string;
@@ -35,6 +36,7 @@ type JerseyDesignRow = {
   sleeve_color: string | null;
   collar_color: string | null;
   placket_color: string | null;
+  model_key: string | null;
   silhouette: string | null;
   made_for: string | null;
   season_year: string | null;
@@ -46,6 +48,19 @@ type JerseyDesignRow = {
 };
 
 let manifestPromise: Promise<JerseyDesign[]> | null = null;
+
+function readModel(row: JerseyDesignRow): JerseyDesign["model"] {
+  if (row.model_key === "round" || row.model_key === "collar") return row.model_key;
+  const token = (row.specs || []).find((s) => s.startsWith("__model:"));
+  if (token === "__model:round") return "round";
+  if (token === "__model:collar") return "collar";
+  return undefined;
+}
+
+function cleanSpecs(specs: string[] | null): string[] | undefined {
+  const list = (specs || []).filter((s) => !s.startsWith("__model:"));
+  return list.length ? list : undefined;
+}
 
 function mapRow(row: JerseyDesignRow): JerseyDesign {
   return {
@@ -59,12 +74,13 @@ function mapRow(row: JerseyDesignRow): JerseyDesign {
     sleeveColor: row.sleeve_color || undefined,
     collarColor: row.collar_color || undefined,
     placketColor: row.placket_color || undefined,
+    model: readModel(row),
     silhouette: (row.silhouette as JerseyDesign["silhouette"]) || undefined,
     madeFor: row.made_for || undefined,
     seasonYear: row.season_year || undefined,
     jerseyNumber: row.jersey_number || undefined,
     colors: row.colors && row.colors.length ? row.colors : undefined,
-    specs: row.specs && row.specs.length ? row.specs : undefined,
+    specs: cleanSpecs(row.specs),
     isNew: row.is_new ?? undefined,
   };
 }

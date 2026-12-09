@@ -22,12 +22,14 @@ import type { JerseyDesign } from "../../lib/designs";
 import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
 import ThemeToggle from "../../components/theme/ThemeToggle";
 import AdminLoginScreen from "./AdminLoginScreen";
+import AdminJerseyPreview from "./AdminJerseyPreview";
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
 
 type FormState = {
   title: string;
   category: (typeof categories)[number];
+  model: "collar" | "round";
   collarColor: string;
   sleeveColor: string;
   thumbUrl: string;
@@ -37,6 +39,7 @@ type FormState = {
 const emptyForm: FormState = {
   title: "",
   category: "sports",
+  model: "collar",
   collarColor: "#ffffff",
   sleeveColor: "#ffffff",
   thumbUrl: "",
@@ -84,6 +87,7 @@ export default function JerseyUpload() {
       category: (categories.includes(design.category as FormState["category"])
         ? design.category
         : "sports") as FormState["category"],
+      model: design.model === "round" ? "round" : "collar",
       collarColor: design.collarColor || design.accent || "#ffffff",
       sleeveColor: design.sleeveColor || "#ffffff",
       thumbUrl: design.thumb || "",
@@ -214,6 +218,7 @@ export default function JerseyUpload() {
         accent: form.collarColor,
         collarColor: form.collarColor,
         sleeveColor: form.sleeveColor,
+        model: form.model,
         silhouette: existing?.silhouette || "athletic",
         madeFor: existing?.madeFor || "Custom",
         seasonYear: existing?.seasonYear || String(new Date().getFullYear()),
@@ -384,6 +389,18 @@ export default function JerseyUpload() {
                   </select>
                 </label>
 
+                <label className="admin-field">
+                  <span className="admin-label">Jersey model</span>
+                  <select
+                    className="admin-select"
+                    value={form.model}
+                    onChange={(e) => setForm({ ...form, model: e.target.value as FormState["model"] })}
+                  >
+                    <option value="collar">Collar neck</option>
+                    <option value="round">Round neck</option>
+                  </select>
+                </label>
+
                 <div className="admin-field">
                   <span className="admin-label">Status <span className="admin-label-hint">{editingId ? editingId : "New draft"}</span></span>
                   <div className="admin-input" style={{ display: "flex", alignItems: "center", color: "var(--muted)" }}>
@@ -392,14 +409,14 @@ export default function JerseyUpload() {
                 </div>
 
                 <label className="admin-field">
-                  <span className="admin-label"><Palette size={14} /> Collar color</span>
+                  <span className="admin-label"><Palette size={14} /> {form.model === "round" ? "Neck color" : "Collar color"}</span>
                   <div className="admin-color-row">
                     <input
                       className="admin-color-swatch"
                       type="color"
                       value={form.collarColor}
                       onChange={(e) => setForm({ ...form, collarColor: e.target.value })}
-                      aria-label="Collar color picker"
+                      aria-label={form.model === "round" ? "Neck color picker" : "Collar color picker"}
                     />
                     <input
                       className="admin-input"
@@ -457,17 +474,29 @@ export default function JerseyUpload() {
               <div className="admin-preview-stage">
                 <div className="admin-preview-frame">
                   {previewImage ? (
-                    <img src={previewImage} alt="Jersey design preview" />
+                    <AdminJerseyPreview
+                      imageUrl={form.imageUrl || form.thumbUrl}
+                      model={form.model}
+                      collarColor={form.collarColor}
+                      sleeveColor={form.sleeveColor}
+                      title={form.title || "Jersey preview"}
+                    />
                   ) : (
                     <div className="admin-preview-empty">
                       <Shirt size={28} />
-                      <p>Upload a design image to see the preview here.</p>
+                      <p>Upload a design image to see the 3D preview here.</p>
                     </div>
                   )}
                 </div>
                 <div className="admin-preview-meta">
                   <div className="admin-preview-chip">
-                    <span className="admin-preview-chip-label">Collar</span>
+                    <span className="admin-preview-chip-label">Model</span>
+                    <div className="admin-preview-chip-value">
+                      <code>{form.model === "round" ? "Round neck" : "Collar neck"}</code>
+                    </div>
+                  </div>
+                  <div className="admin-preview-chip">
+                    <span className="admin-preview-chip-label">{form.model === "round" ? "Neck" : "Collar"}</span>
                     <div className="admin-preview-chip-value">
                       <span className="admin-color-dot" style={{ background: form.collarColor }} aria-hidden="true" />
                       <code>{form.collarColor}</code>
@@ -577,9 +606,10 @@ export default function JerseyUpload() {
                       <div className="admin-list-meta">
                         <span>{d.id}</span>
                         <span>{d.category}</span>
+                        <span>{d.model === "round" ? "round neck" : "collar neck"}</span>
                         <span>
                           <span className="admin-color-dot" style={{ background: d.collarColor || d.accent || "#888" }} aria-hidden="true" />
-                          collar {d.collarColor || "-"}
+                          {d.model === "round" ? "neck" : "collar"} {d.collarColor || "-"}
                         </span>
                         <span>
                           <span className="admin-color-dot" style={{ background: d.sleeveColor || "#888" }} aria-hidden="true" />

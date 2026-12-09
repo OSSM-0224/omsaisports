@@ -11,6 +11,7 @@ export type JerseyDesignInput = {
   accent?: string;
   sleeveColor?: string;
   collarColor?: string;
+  model?: "collar" | "round";
   silhouette?: "athletic" | "oversized" | "polo";
   madeFor?: string;
   seasonYear?: string;
@@ -30,6 +31,7 @@ type JerseyDesignRow = {
   accent: string | null;
   sleeve_color: string | null;
   collar_color: string | null;
+  model_key: string | null;
   silhouette: string | null;
   made_for: string | null;
   season_year: string | null;
@@ -39,6 +41,19 @@ type JerseyDesignRow = {
   is_new: boolean | null;
   created_at: string;
 };
+
+function readModel(row: JerseyDesignRow): JerseyDesign["model"] {
+  if (row.model_key === "round" || row.model_key === "collar") return row.model_key;
+  const token = (row.specs || []).find((s) => s.startsWith("__model:"));
+  if (token === "__model:round") return "round";
+  if (token === "__model:collar") return "collar";
+  return undefined;
+}
+
+function cleanSpecs(specs: string[] | null): string[] | undefined {
+  const list = (specs || []).filter((s) => !s.startsWith("__model:"));
+  return list.length ? list : undefined;
+}
 
 function mapRow(row: JerseyDesignRow): JerseyDesign {
   return {
@@ -51,12 +66,13 @@ function mapRow(row: JerseyDesignRow): JerseyDesign {
     accent: row.accent || undefined,
     sleeveColor: row.sleeve_color || undefined,
     collarColor: row.collar_color || undefined,
+    model: readModel(row),
     silhouette: (row.silhouette as JerseyDesign["silhouette"]) || undefined,
     madeFor: row.made_for || undefined,
     seasonYear: row.season_year || undefined,
     jerseyNumber: row.jersey_number || undefined,
     colors: row.colors && row.colors.length ? row.colors : undefined,
-    specs: row.specs && row.specs.length ? row.specs : undefined,
+    specs: cleanSpecs(row.specs),
     isNew: row.is_new ?? undefined,
   };
 }
@@ -79,28 +95,43 @@ export async function saveJerseyDesign(input: JerseyDesignInput): Promise<void> 
     throw new Error("Admin session missing. Please sign out and sign in again.");
   }
 
-  const { error } = await supabase.from("jersey_designs").upsert(
-    {
-      design_id: input.id,
-      title: input.title,
-      category: input.category,
-      tag: input.tag ?? "Jersey Design",
-      thumb_url: input.thumb,
-      image_url: input.image,
-      accent: input.accent ?? null,
-      sleeve_color: input.sleeveColor ?? null,
-      collar_color: input.collarColor ?? null,
-      silhouette: input.silhouette ?? "athletic",
-      made_for: input.madeFor ?? "",
-      season_year: input.seasonYear ?? "2026",
-      jersey_number: input.jerseyNumber ?? "",
-      colors: input.colors ?? [],
-      specs: input.specs ?? [],
-      is_new: input.isNew ?? false,
-    },
-    { onConflict: "design_id" },
-  );
-  if (error) throw new Error(error.message || "Supabase request failed.");
+  const specs = (input.specs ?? []).filter((s) => !s.startsWith("__model:"));
+  if (input.model) specs.push(`__model:${input.model}`);
+
+  const payload: Record<string, unknown> = {
+    design_id: input.id,
+    title: input.title,
+    category: input.category,
+    tag: input.tag ?? "Jersey Design",
+    thumb_url: input.thumb,
+    image_url: input.image,
+    accent: input.accent ?? null,
+    sleeve_color: input.sleeveColor ?? null,
+    collar_color: input.collarColor ?? null,
+    silhouette: input.silhouette ?? "athletic",
+    made_for: input.madeFor ?? "",
+    season_year: input.seasonYear ?? "2026",
+    jersey_number: input.jerseyNumber ?? "",
+    colors: input.colors ?? [],
+    specs,
+    is_new: input.isNew ?? false,
+  };
+
+  if (input.model) {
+    payload.model_key = input.model;
+  }
+
+  const { error } = await supabase.from("jersey_designs").upsert(payload, { onConflict: "design_id" });
+  if (error) {
+    // If the DB doesn't have model_key yet, retry without it (model is still persisted via specs token).
+    if (payload.model_key && /model_key|column/i.test(error.message || "")) {
+      delete payload.model_key;
+      const retry = await supabase.from("jersey_designs").upsert(payload, { onConflict: "design_id" });
+      if (retry.error) throw new Error(retry.error.message || "Supabase request failed.");
+      return;
+    }
+    throw new Error(error.message || "Supabase request failed.");
+  }
 }
 
 export async function deleteJerseyDesign(id: string): Promise<void> {

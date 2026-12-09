@@ -20,15 +20,27 @@ import {
   type ShowcaseColors,
 } from "../lib/showcaseSettings";
 
-// The Blender-authored template with the sleeves, collar and placket each on
-// their own material. Keep the original filename so it is easy to swap from assets/model.
-const TEMPLATE_URL = "/models/3D%20Mockup%20normal%20sleeves%20animation.glb";
+// The Blender-authored templates. "collar" is the default (current production model).
+// "round" uses the round-neck jersey template.
+export const JERSEY_MODEL_OPTIONS = [
+  { key: "collar", label: "Collar neck", url: "/models/3D%20Mockup%20normal%20sleeves%20animation.glb" },
+  { key: "round", label: "Round neck", url: "/models/roundNeckJersey.glb" },
+] as const;
+
+export type JerseyModelKey = (typeof JERSEY_MODEL_OPTIONS)[number]["key"];
+
+export function resolveJerseyModelUrl(model?: string) {
+  return JERSEY_MODEL_OPTIONS.find((option) => option.key === model)?.url ?? JERSEY_MODEL_OPTIONS[0].url;
+}
+
 const MODEL_HEIGHT = 3.3;
 // The fabric can be split across more than one mesh (body, placket, ...).
 // Every material with one of these names receives the active design texture.
 const FABRIC_MATERIALS = ["Main Design", "JerseyFabric", "Front"];
 
-useGLTF.preload(TEMPLATE_URL);
+// Only preload the default template. The round-neck GLB is loaded on demand by
+// `useGLTF(modelUrl)` below, so collar-neck designs don't pay for both models.
+useGLTF.preload(JERSEY_MODEL_OPTIONS[0].url);
 
 type TemplateJerseyProps = {
   design: JerseyDesign;
@@ -110,7 +122,8 @@ export default function TemplateJersey({
     getShowcaseColors().then(setShowcaseColors);
   }, []);
 
-  const { scene: sourceScene } = useGLTF(TEMPLATE_URL);
+  const modelUrl = resolveJerseyModelUrl(design.model);
+  const { scene: sourceScene } = useGLTF(modelUrl);
   const scene = useMemo(() => sourceScene.clone(true), [sourceScene]);
 
   const model = useMemo(() => {
@@ -123,6 +136,7 @@ export default function TemplateJersey({
   useLayoutEffect(() => {
     const owned: THREE.Material[] = [];
     const fabrics: THREE.MeshStandardMaterial[] = [];
+    const allStandard: THREE.MeshStandardMaterial[] = [];
 
     scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
@@ -131,22 +145,25 @@ export default function TemplateJersey({
       const clones = list.map((material) => {
         const clone = material.clone();
         owned.push(clone);
-        if (
-          clone instanceof THREE.MeshStandardMaterial &&
-          (object.name === "MainJersey" || FABRIC_MATERIALS.includes(clone.name))
-        ) {
-          fabrics.push(clone);
+        if (clone instanceof THREE.MeshStandardMaterial) {
+          allStandard.push(clone);
+          if (object.name === "MainJersey" || FABRIC_MATERIALS.includes(clone.name)) {
+            fabrics.push(clone);
+          }
         }
         return clone;
       });
       object.material = Array.isArray(original) ? clones : clones[0];
     });
 
-    fabricMaterials.current = fabrics;
+    // Fallback for models with different material names (e.g. round-neck template):
+    // apply to all standard materials so the design texture still shows.
+    const targets = fabrics.length > 0 ? fabrics : allStandard;
+    fabricMaterials.current = targets;
 
-    // The GLB ships with a baked bvpt1 texture on the fabric. Drop it so that
+    // The GLB ships with a baked texture on the fabric. Drop it so that
     // artwork never flashes before the active design texture is ready.
-    for (const fabric of fabrics) {
+    for (const fabric of targets) {
       fabric.map = null;
       fabric.needsUpdate = true;
     }
@@ -154,7 +171,8 @@ export default function TemplateJersey({
     trimMaterial.current = findMaterial(
       scene,
       ["EndSleeves"],
-      ["Sleeve End Colour", "SleeveTrim"],
+      // "Sleeve Colour" is the sleeve material name in the round-neck template.
+      ["Sleeve End Colour", "SleeveTrim", "Sleeve Colour"],
     );
     collarMaterial.current = findMaterial(
       scene,
@@ -250,10 +268,14 @@ export default function TemplateJersey({
   ]);
 
   useEffect(() => {
+    announced.current = false;
+  }, [modelUrl, design.id]);
+
+  useEffect(() => {
     if (!ready || announced.current) return;
     announced.current = true;
     onLoaded();
-  }, [ready, onLoaded]);
+  }, [ready, onLoaded, modelUrl, design.id]);
 
   useFrame((state, delta) => {
     const modelGroup = group.current;
