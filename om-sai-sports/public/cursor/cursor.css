@@ -42,7 +42,7 @@
   top: 0;
   left: 0;
   z-index: 2;
-  width: clamp(32px, 3.7vw, 76px);
+  width: clamp(32px, 3.5vw, 75px);
   opacity: 0;
   pointer-events: none;
   perspective: 900px;
