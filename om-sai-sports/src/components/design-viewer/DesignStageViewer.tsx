@@ -107,6 +107,7 @@ export default function DesignStageViewer({
   const introRef = useRef(0);
   const idleTimer = useRef<number | null>(null);
   const hotspotRef = useRef<HotspotId | null>(null);
+  const firstDesignRef = useRef(true);
 
   const { theme, toggleTheme } = useTheme();
   const reducedMotion = useReducedMotion();
@@ -190,12 +191,15 @@ export default function DesignStageViewer({
   const changeDesign = useCallback(
     (id: string) => {
       if (id === design.id) return;
+      const next = designs.find((item) => item.id === id);
+      // Warm the next texture so the swap animation has something to reveal.
+      if (next?.image) preloadDesignTextures([next.image]);
       setActiveHotspot(null);
       hotspotRef.current = null;
       setSlipOpen(false);
       swap(() => onSelect(id));
     },
-    [design.id, onSelect, swap],
+    [design.id, designs, onSelect, swap],
   );
 
   const setCamera = useCallback(
@@ -326,6 +330,50 @@ export default function DesignStageViewer({
   useEffect(() => {
     if (toast) animateToast(toastRef.current);
   }, [animateToast, toast]);
+
+  // When the stage swaps to another design, the title and facts are new DOM
+  // nodes. Reveal them after the commit so they slide in with the jersey
+  // instead of snapping while the stage is still shrinking.
+  useEffect(() => {
+    if (firstDesignRef.current) {
+      firstDesignRef.current = false;
+      return;
+    }
+    if (reducedMotion) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const lines = root.querySelectorAll<HTMLElement>(".dsv-title-line");
+    const meta = root.querySelectorAll<HTMLElement>(
+      ".dsv-meta-row, .dsv-tagline, .dsv-specs, .dsv-palette, .dsv-design-id",
+    );
+    const tweens = [
+      gsap.fromTo(
+        lines,
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.44,
+          ease: "power3.out",
+          stagger: 0.05,
+          overwrite: true,
+        },
+      ),
+      gsap.fromTo(
+        meta,
+        { autoAlpha: 0, y: 8 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.36,
+          ease: "power2.out",
+          delay: 0.04,
+          overwrite: true,
+        },
+      ),
+    ];
+    return () => tweens.forEach((tween) => tween.kill());
+  }, [design.id, reducedMotion]);
 
   useEffect(() => {
     const root = rootRef.current;
