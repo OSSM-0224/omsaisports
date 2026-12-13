@@ -374,7 +374,7 @@ export default function ThreeStage(props: Props) {
   return (
     <StageErrorBoundary fallback={fallback} onError={onLoaded}>
       <Canvas
-        shadows="percentage"
+        shadows="soft"
         dpr={[1, 1.5]}
         frameloop="demand"
         camera={{

@@ -589,7 +589,13 @@ export default function DesignStageViewer({
                 flatStage
               )}
             </div>
-            {!loaded ? <div className="dsv-loader">PREPARING STAGE</div> : null}
+            {!loaded ? (
+              <div className="dsv-loader" role="status" aria-live="polite">
+                <span className="dsv-loader-ring" aria-hidden="true" />
+                <span className="dsv-loader-text">Preparing stage</span>
+                <span className="dsv-loader-sub">Loading the 3D jersey</span>
+              </div>
+            ) : null}
 
             <HotspotOverlay
               design={design}

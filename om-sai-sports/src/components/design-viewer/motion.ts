@@ -55,6 +55,7 @@ export function useViewerMotion({
   onClosed,
 }: ViewerMotionParams) {
   const timelineRef: MutableRefObject<gsap.core.Timeline | null> = useRef(null);
+  const swapRef: MutableRefObject<gsap.core.Timeline | null> = useRef(null);
   const apiRef: MutableRefObject<MotionApi | null> = useRef(null);
   const closingRef = useRef(false);
   const onClosedRef = useRef(onClosed);
@@ -105,24 +106,34 @@ export function useViewerMotion({
             change();
             return;
           }
-          gsap
-            .timeline({ defaults: { overwrite: "auto" } })
+          // A fresh swap always wins: a fast second tap must not queue another
+          // design behind the one already animating in.
+          swapRef.current?.kill();
+          const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
+          swapRef.current = timeline;
+          timeline
             .to(stage, {
-              scale: 0.94,
-              rotationY: -14,
-              rotationZ: 5,
-              duration: 0.24,
-              ease: "power2.inOut",
+              scale: 0.97,
+              autoAlpha: 0.4,
+              duration: 0.18,
+              ease: "power2.in",
               onUpdate: () => invalidateRef.current(),
             })
             .add(change)
-            .to(stage, {
-              scale: 1,
-              rotationY: 0,
-              rotationZ: 0,
-              duration: 0.46,
-              ease: "back.out(1.5)",
-              onUpdate: () => invalidateRef.current(),
+            .fromTo(
+              stage,
+              { scale: 0.955, autoAlpha: 0.4 },
+              {
+                scale: 1,
+                autoAlpha: 1,
+                duration: 0.5,
+                ease: "power3.out",
+                clearProps: "transform,opacity,visibility",
+                onUpdate: () => invalidateRef.current(),
+              },
+            )
+            .eventCallback("onComplete", () => {
+              if (swapRef.current === timeline) swapRef.current = null;
             });
         });
 
@@ -259,6 +270,8 @@ export function useViewerMotion({
           rowTweens.forEach((tween) => tween?.kill());
           ringTween?.kill();
           dragTween?.kill();
+          swapRef.current?.kill();
+          swapRef.current = null;
           timeline.kill();
           timelineRef.current = null;
           apiRef.current = null;

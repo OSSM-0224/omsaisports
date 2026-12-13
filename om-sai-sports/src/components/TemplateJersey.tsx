@@ -140,6 +140,10 @@ export default function TemplateJersey({
 
     scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
+      // Let the jersey cast and receive shadows so sleeves, collar and panels
+      // separate with real light instead of reading as one flat silhouette.
+      object.castShadow = true;
+      object.receiveShadow = true;
       const original = object.material;
       const list = Array.isArray(original) ? original : [original];
       const clones = list.map((material) => {

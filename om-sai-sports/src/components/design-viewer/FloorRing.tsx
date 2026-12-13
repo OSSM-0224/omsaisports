@@ -91,20 +91,40 @@ export default function FloorRing({ madeFor, theme, reducedMotion }: Props) {
   });
 
   return (
-    <mesh
-      ref={mesh}
-      position={[0, STAGE_CONFIG.ring.y, 0]}
-      rotation={[-Math.PI / 2, 0, 0]}
-      renderOrder={-1}
-    >
-      <planeGeometry args={[STAGE_CONFIG.ring.size, STAGE_CONFIG.ring.size]} />
-      <meshBasicMaterial
-        map={texture}
-        transparent
-        depthWrite={false}
-        toneMapped={false}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
+    <>
+      <mesh
+        ref={mesh}
+        position={[0, STAGE_CONFIG.ring.y, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        renderOrder={-1}
+      >
+        <planeGeometry args={[STAGE_CONFIG.ring.size, STAGE_CONFIG.ring.size]} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          depthWrite={false}
+          toneMapped={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+
+      {/* Invisible catcher for the jersey's real cast shadow. Kept separate
+          from the baked ring so the shadow follows the model while the ring
+          lettering keeps turning. */}
+      <mesh
+        position={[0, STAGE_CONFIG.ring.y + 0.004, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        receiveShadow
+      >
+        <planeGeometry
+          args={[STAGE_CONFIG.ring.size * 0.92, STAGE_CONFIG.ring.size * 0.92]}
+        />
+        <shadowMaterial
+          transparent
+          depthWrite={false}
+          opacity={theme === "dark" ? 0.4 : 0.16}
+        />
+      </mesh>
+    </>
   );
 }
