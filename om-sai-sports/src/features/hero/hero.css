@@ -137,14 +137,23 @@ body::-webkit-scrollbar {
   text-shadow: var(--hero-word-shadow);
   pointer-events: none;
   user-select: none;
+  /* The word has to read as one surface turning with the wall behind it, so
+     the ink and the soft shadow cross-fade on a theme switch instead of
+     snapping. Both values come from --ink / --hero-word-shadow. */
+  transition:
+    color 220ms ease,
+    text-shadow 220ms ease;
 }
 
 .hero-word-line {
   display: inline-flex;
   align-items: flex-start;
+  transition: color 220ms ease;
 }
 
-.hero-word-line:last-child .hero-word-char {
+/* PRIDE carries the accent; the chars inherit it so a theme switch only has
+   to repaint one element. */
+.hero-word-line:last-child {
   color: var(--accent);
 }
 
@@ -154,8 +163,14 @@ body::-webkit-scrollbar {
   transform: translateY(40px);
   transition:
     transform 800ms var(--hero-ease),
-    opacity 600ms var(--hero-ease);
-  transition-delay: var(--hero-char-delay, 0ms);
+    opacity 600ms var(--hero-ease),
+    color 220ms ease;
+  /* Keep the entrance stagger on transform/opacity only; the theme colour
+     has to swap right away, not wait for the last letter. */
+  transition-delay:
+    var(--hero-char-delay, 0ms),
+    var(--hero-char-delay, 0ms),
+    0ms;
   will-change: transform, opacity;
 }
 
