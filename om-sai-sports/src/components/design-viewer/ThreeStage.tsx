@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ComponentRef,
   type MutableRefObject,
   type ReactNode,
@@ -94,7 +95,22 @@ class StageErrorBoundary extends Component<BoundaryProps, { failed: boolean }> {
   }
 }
 
-type SceneProps = Omit<Props, "fallback">;
+type SceneProps = Omit<Props, "fallback"> & { compact: boolean };
+
+/** True for the phone framing: portrait phones and short landscape phones. */
+function useCompactStage() {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(
+      "(max-width: 600px), (orientation: landscape) and (max-height: 560px)",
+    );
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return compact;
+}
 
 function Scene({
   design,
@@ -110,10 +126,43 @@ function Scene({
   apiRef,
   onInteracted,
   onLoaded,
+  compact,
 }: SceneProps) {
   const { camera, invalidate, size } = useThree();
   // The canvas runs on demand, so a theme swap needs an explicit redraw.
   useEffect(() => invalidate(), [theme, glow, accent, invalidate]);
+  // Phone stages are tall and narrow, so the desktop framing leaves the jersey
+  // small. Fit it to the actual canvas (R3F's size) with a ~12% margin.
+  useEffect(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera) || size.width === 0 || size.height === 0) {
+      return;
+    }
+    if (!compact) {
+      if (camera.zoom !== 1) {
+        camera.zoom = 1;
+        camera.updateProjectionMatrix();
+        invalidate();
+      }
+      return;
+    }
+    const margin = 0.12;
+    const aspect = size.width / size.height;
+    const baseDistance = STAGE_CONFIG.camera.position[2];
+    const visibleHeight =
+      2 * baseDistance * Math.tan((STAGE_CONFIG.camera.fov * Math.PI) / 360);
+    const targetHeight = 3.3 / (1 - margin * 2);
+    const targetWidth = 2.4 / (1 - margin * 2);
+    const zoom = THREE.MathUtils.clamp(
+      Math.min(visibleHeight / targetHeight, (visibleHeight * aspect) / targetWidth),
+      0.9,
+      1.35,
+    );
+    if (Math.abs(camera.zoom - zoom) > 0.001) {
+      camera.zoom = zoom;
+      camera.updateProjectionMatrix();
+      invalidate();
+    }
+  }, [compact, size.width, size.height, camera, invalidate]);
   const stageTheme = STAGE_THEME[theme];
   const controls = useRef<ComponentRef<typeof OrbitControls> | null>(null);
   const jerseyGroup = useRef<THREE.Group>(null);
@@ -334,6 +383,7 @@ function Scene({
         madeFor={design.madeFor || design.tag || "Custom"}
         theme={theme}
         reducedMotion={reducedMotion}
+        compact={compact}
       />
 
       <group ref={jerseyGroup} onClick={handleModelClick}>
@@ -371,6 +421,7 @@ function Scene({
 
 export default function ThreeStage(props: Props) {
   const { fallback, onLoaded, ...sceneProps } = props;
+  const compact = useCompactStage();
   return (
     <StageErrorBoundary fallback={fallback} onError={onLoaded}>
       <Canvas
@@ -395,7 +446,7 @@ export default function ThreeStage(props: Props) {
         }}
       >
         <Suspense fallback={null}>
-          <Scene {...sceneProps} onLoaded={onLoaded} />
+          <Scene {...sceneProps} compact={compact} onLoaded={onLoaded} />
         </Suspense>
       </Canvas>
     </StageErrorBoundary>

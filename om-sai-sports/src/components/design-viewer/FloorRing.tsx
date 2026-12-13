@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 import { STAGE_CONFIG, STAGE_THEME, type Theme } from "./config";
 
@@ -9,6 +10,7 @@ type Props = {
   madeFor: string;
   theme: Theme;
   reducedMotion: boolean;
+  compact: boolean;
 };
 
 const TEXTURE_SIZE = 1024;
@@ -73,7 +75,7 @@ function createRingTexture(label: string, ringColor: string, shadowColor: string
   return texture;
 }
 
-export default function FloorRing({ madeFor, theme, reducedMotion }: Props) {
+export default function FloorRing({ madeFor, theme, reducedMotion, compact }: Props) {
   const mesh = useRef<THREE.Mesh>(null);
   const colors = STAGE_THEME[theme];
   const label = `OM SAI SPORTS • JERSEY MAKERS SINCE 2000 • MADE FOR ${madeFor.toUpperCase()} • `;
@@ -108,23 +110,36 @@ export default function FloorRing({ madeFor, theme, reducedMotion }: Props) {
         />
       </mesh>
 
-      {/* Invisible catcher for the jersey's real cast shadow. Kept separate
-          from the baked ring so the shadow follows the model while the ring
-          lettering keeps turning. */}
-      <mesh
-        position={[0, STAGE_CONFIG.ring.y + 0.004, 0]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        receiveShadow
-      >
-        <planeGeometry
-          args={[STAGE_CONFIG.ring.size * 0.92, STAGE_CONFIG.ring.size * 0.92]}
+      {/* Phones get a soft contact shadow sized to the plinth. A directional
+          shadow catcher showed up as a dark slanted slab beside the ring, so
+          the compact stage uses drei's blurred contact pass instead. */}
+      {compact ? (
+        <ContactShadows
+          position={[0, STAGE_CONFIG.ring.y + 0.01, 0]}
+          scale={STAGE_CONFIG.ring.size * 0.72}
+          opacity={theme === "dark" ? 0.5 : 0.32}
+          blur={2.6}
+          far={2.2}
+          resolution={512}
+          color="#000000"
+          frames={reducedMotion ? 1 : Infinity}
         />
-        <shadowMaterial
-          transparent
-          depthWrite={false}
-          opacity={theme === "dark" ? 0.4 : 0.16}
-        />
-      </mesh>
+      ) : (
+        <mesh
+          position={[0, STAGE_CONFIG.ring.y + 0.004, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          receiveShadow
+        >
+          <planeGeometry
+            args={[STAGE_CONFIG.ring.size * 0.92, STAGE_CONFIG.ring.size * 0.92]}
+          />
+          <shadowMaterial
+            transparent
+            depthWrite={false}
+            opacity={theme === "dark" ? 0.4 : 0.16}
+          />
+        </mesh>
+      )}
     </>
   );
 }

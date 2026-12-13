@@ -525,6 +525,13 @@ export default function DesignStageViewer({
           <span className="dsv-counter">
             {formatCount(index + 1)} / {formatCount(designs.length)}
           </span>
+          <span
+            className="dsv-header-hint"
+            data-visible={dragHintVisible ? "true" : "false"}
+            aria-hidden="true"
+          >
+            · DRAG TO ROTATE
+          </span>
         </div>
         <div className="dsv-top-actions">
           <button
@@ -669,6 +676,15 @@ export default function DesignStageViewer({
               <span className="dsv-collection">
                 {categoryLabel(design.category)} collection · {design.seasonYear || "2026"}
               </span>
+              <button
+                type="button"
+                className="dsv-details-button"
+                onClick={onHandleClick}
+                aria-expanded={sheetExpanded}
+                aria-controls="dsv-extra"
+              >
+                {sheetExpanded ? "Hide" : "Details"}
+              </button>
             </div>
 
             <div className="dsv-extra" id="dsv-extra">
@@ -717,6 +733,8 @@ export default function DesignStageViewer({
                   onClick={() => handleControl(id)}
                   disabled={disabled}
                   aria-pressed={activeControl === id}
+                  aria-label={label}
+                  title={label}
                 >
                   <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
                   <span>{label}</span>
