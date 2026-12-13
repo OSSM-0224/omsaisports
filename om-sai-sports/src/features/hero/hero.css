@@ -260,6 +260,35 @@ body::-webkit-scrollbar {
   }
 }
 
+/* Mobile portrait: two lines instead of three — "WEAR YOUR" on the first,
+   "PRIDE" alone on the second. The 23cqw cap is what lets both words of
+   line one fit the stage width with the 0.18em word gap. Keep every colour
+   on the shared tokens so the word still follows the dark/light theme. */
+@media (max-width: 699px) and (orientation: portrait) {
+  .hero-word,
+  .hero-art {
+    --hero-word-size: min(23cqw, 26cqh);
+    --hero-word-lh: 0.8;
+    --hero-word-lines: 2;
+  }
+
+  .hero-word {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    column-gap: 0.18em;
+    row-gap: 0;
+    white-space: normal;
+  }
+
+  /* PRIDE always takes the full row, so it drops below WEAR YOUR. */
+  .hero-word-line:last-child {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
 /* ────────────────────────────────────────────────────────────────
    Bottom row
    ──────────────────────────────────────────────────────────────── */
