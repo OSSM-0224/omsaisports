@@ -872,15 +872,17 @@
 .ds-school-marquee-track {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 40px;
   width: max-content;
-  animation: ds-school-marquee 46s linear infinite;
+  animation: ds-school-marquee 70s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .ds-school-marquee-row.is-reverse .ds-school-marquee-track {
   animation-direction: reverse;
-  animation-duration: 52s;
+  animation-duration: 78s;
 }
 
 .ds-school-marquee:hover .ds-school-marquee-track {
@@ -889,40 +891,30 @@
 
 .ds-school-logo {
   flex: 0 0 auto;
-  width: 156px;
-  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 18px;
-  border-radius: 6px;
-  border: 1px solid var(--ds-line);
-  background: linear-gradient(180deg, #fbf8f2 0%, #f0ebe2 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
-  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .ds-school-logo img {
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
   width: auto;
-  height: auto;
+  height: 64px;
+  max-width: 170px;
   object-fit: contain;
-  filter: grayscale(1) saturate(0.2) contrast(1.05);
-  opacity: 0.82;
+  filter: grayscale(1) saturate(0.15) brightness(1.05);
+  opacity: 0.78;
   transition: filter 260ms ease, opacity 260ms ease, transform 260ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.ds-school-logo:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--orange) 45%, var(--ds-line));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
-}
-
 .ds-school-logo:hover img {
-  filter: grayscale(0) saturate(1) contrast(1);
+  filter: grayscale(0) saturate(1) brightness(1);
   opacity: 1;
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .ds-school-spotlight-note {
@@ -945,8 +937,8 @@
 }
 
 @keyframes ds-school-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (max-width: 900px) {
@@ -975,16 +967,19 @@
     mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
   .ds-school-marquee-track {
-    gap: 10px;
-    animation-duration: 36s;
+    gap: 28px;
+    animation-duration: 52s;
   }
   .ds-school-marquee-row.is-reverse .ds-school-marquee-track {
-    animation-duration: 40s;
+    animation-duration: 58s;
   }
   .ds-school-logo {
-    width: 132px;
-    height: 76px;
-    padding: 12px 14px;
+    padding: 4px 6px;
+  }
+
+  .ds-school-logo img {
+    height: 52px;
+    max-width: 140px;
   }
   .ds-school-spotlight-copy p {
     max-width: none;
