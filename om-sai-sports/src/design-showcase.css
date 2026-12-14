@@ -40,6 +40,10 @@
   outline-offset: 3px;
 }
 
+.ds-archive-page {
+  overflow-x: clip;
+}
+
 .ds-archive-page .glass-pill {
   width: min(1080px, calc(100% - 24px));
 }
@@ -772,8 +776,8 @@
 
 /* ── Schools spotlight (shows when Schools tab is active) ── */
 .ds-school-spotlight {
-  margin: 6px 0 34px;
-  padding: 28px 0 0;
+  margin: 0 0 20px;
+  padding: 20px 0 0;
   border-top: 1px solid var(--ds-line);
 }
 
@@ -784,8 +788,8 @@
     "eyebrow count"
     "copy count";
   align-items: end;
-  gap: 10px 24px;
-  margin-bottom: 22px;
+  gap: 8px 24px;
+  margin-bottom: 16px;
 }
 
 .ds-school-spotlight-eyebrow {
@@ -861,8 +865,10 @@
   gap: 12px;
   overflow: hidden;
   padding: 6px 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 
 .ds-school-marquee-row {
@@ -918,7 +924,7 @@
 }
 
 .ds-school-spotlight-note {
-  margin: 18px 0 0;
+  margin: 12px 0 0;
   display: flex;
   align-items: center;
   gap: 10px;
