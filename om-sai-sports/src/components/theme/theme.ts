@@ -26,7 +26,7 @@ export const THEME_PALETTE: Record<
   { bg: string; ink: string; accent: string }
 > = {
   dark: { bg: "#0C0C0D", ink: "#F7F1E9", accent: "#FF5A00" },
-  light: { bg: "#F2ECE2", ink: "#16120F", accent: "#E14B00" },
+  light: { bg: "#F6F5F1", ink: "#161412", accent: "#E14B00" },
 };
 
 export type ThemeTransitionRequest = {

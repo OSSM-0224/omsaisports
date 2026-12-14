@@ -1,23 +1,23 @@
-/* ══════════════════════════════════════════════════════════════
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    TOPSTITCH THEME SYSTEM
    Light / dark tokens, the theme toggle and the GSAP cloth switch.
    Loaded after night-atelier.css so it can paint the light world.
-   ══════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) {
-  --bg: #f2ece2;
-  --surface: #e9e1d4;
-  --ink: #16120f;
+  --bg: #f6f5f1;
+  --surface: #eceae5;
+  --ink: #161412;
   --accent: #e14b00;
   --accent-ink: #0c0c0d;
-  --muted: #6b6258;
-  --line: rgba(22, 18, 15, 0.16);
+  --muted: #625d56;
+  --line: rgba(22, 20, 18, 0.14);
   --fg: var(--ink);
   --thread: var(--accent);
-  --shadow: rgba(22, 18, 15, 0.38);
+  --shadow: rgba(22, 20, 18, 0.28);
   color-scheme: light;
   background: var(--bg);
-  scrollbar-color: #c9bcaa var(--bg);
+  scrollbar-color: #c8c3bb var(--bg);
 }
 
 /* The clone can be either theme, whichever way we are switching. */
@@ -37,7 +37,7 @@
   color: var(--ink);
 }
 
-/* ——— Toggle ——— */
+/* â€”â€”â€” Toggle â€”â€”â€” */
 .pill-actions {
   display: flex;
   align-items: center;
@@ -124,7 +124,7 @@
   }
 }
 
-/* ——— Stitch overlay ——— */
+/* â€”â€”â€” Stitch overlay â€”â€”â€” */
 .stitch-overlay {
   position: fixed;
   left: 0;
@@ -162,12 +162,12 @@
   }
 }
 
-/* ══════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    LIGHT WORLD
    Undo the dark-only surfaces from night-atelier.css while keeping
    the layout tweaks. Panels that are meant to be dark (menu, contact,
    the 3D viewer, the archive preview) keep their own token scope.
-   ══════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) body {
   background: var(--bg);
@@ -183,15 +183,15 @@
 
 /* Buttons */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-outline {
-  border-color: rgba(22, 18, 15, 0.22);
-  background: rgba(22, 18, 15, 0.025);
+  border-color: rgba(22, 20, 18, 0.22);
+  background: rgba(22, 20, 18, 0.025);
   color: var(--ink);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-outline:hover {
-  background: rgba(22, 18, 15, 0.06);
-  border-color: rgba(22, 18, 15, 0.4);
-  box-shadow: 0 8px 20px rgba(22, 18, 15, 0.08);
+  background: rgba(22, 20, 18, 0.06);
+  border-color: rgba(22, 20, 18, 0.4);
+  box-shadow: 0 8px 20px rgba(22, 20, 18, 0.08);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .button-orange {
@@ -210,33 +210,33 @@
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.92),
-    rgba(250, 246, 240, 0.74) 54%,
+    rgba(250, 249, 246, 0.74) 54%,
     rgba(255, 255, 255, 0.64)
   );
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 18, 15, 0.05),
-    0 16px 38px rgba(22, 18, 15, 0.12), 0 2px 8px rgba(22, 18, 15, 0.05);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 20, 18, 0.05),
+    0 16px 38px rgba(22, 20, 18, 0.12), 0 2px 8px rgba(22, 20, 18, 0.05);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill::after {
-  border-color: rgba(22, 18, 15, 0.055);
+  border-color: rgba(22, 20, 18, 0.055);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill.is-scrolled {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.97),
-    rgba(250, 246, 240, 0.92)
+    rgba(250, 249, 246, 0.92)
   );
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 18, 15, 0.05),
-    0 18px 42px rgba(22, 18, 15, 0.15), 0 3px 10px rgba(22, 18, 15, 0.06);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 20, 18, 0.05),
+    0 18px 42px rgba(22, 20, 18, 0.15), 0 3px 10px rgba(22, 20, 18, 0.06);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .brand-sub {
-  color: #6b6258;
+  color: #625d56;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link {
-  color: #5c534b;
+  color: #5a554f;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link:hover,
@@ -248,14 +248,14 @@
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 8px 18px rgba(22, 18, 15, 0.18);
+    0 8px 18px rgba(22, 20, 18, 0.18);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu:hover {
   background: var(--ink);
   color: var(--bg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 22px rgba(22, 18, 15, 0.24);
+    0 10px 22px rgba(22, 20, 18, 0.24);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu-dots {
@@ -278,11 +278,11 @@
 
 /* Hero */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .eyebrow-chip {
-  color: #6b6258;
+  color: #625d56;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-lede span:first-child {
-  color: #2b241e;
+  color: #2a2724;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-lede span:last-child {
@@ -290,7 +290,7 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .latest-sticker {
-  box-shadow: 4px 5px 0 rgba(22, 18, 15, 0.94);
+  box-shadow: 4px 5px 0 rgba(22, 20, 18, 0.94);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-scroll-cue,
@@ -315,16 +315,16 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1 > span:nth-child(3) {
-  color: #5c534b;
+  color: #5a554f;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-line--muted {
-  color: #5c534b;
+  color: #5a554f;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-copy > p,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-lede {
-  color: #4a423b;
+  color: #4a4540;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stats small,
@@ -337,45 +337,45 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-stats {
-  border-top-color: rgba(22, 18, 15, 0.14);
+  border-top-color: rgba(22, 20, 18, 0.14);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline {
-  border-color: rgba(22, 18, 15, 0.22);
-  background: rgba(22, 18, 15, 0.03);
+  border-color: rgba(22, 20, 18, 0.22);
+  background: rgba(22, 20, 18, 0.03);
   color: var(--ink);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline:hover {
-  border-color: rgba(22, 18, 15, 0.4);
-  background: rgba(22, 18, 15, 0.08);
+  border-color: rgba(22, 20, 18, 0.4);
+  background: rgba(22, 20, 18, 0.08);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost {
-  color: #4a423b;
-  border-bottom-color: rgba(22, 18, 15, 0.28);
+  color: #4a4540;
+  border-bottom-color: rgba(22, 20, 18, 0.28);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost:hover {
   color: var(--ink);
-  border-bottom-color: rgba(22, 18, 15, 0.7);
+  border-bottom-color: rgba(22, 20, 18, 0.7);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-counter-total {
-  color: rgba(22, 18, 15, 0.48);
+  color: rgba(22, 20, 18, 0.48);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-scroll-cue i {
-  border-color: rgba(22, 18, 15, 0.24);
+  border-color: rgba(22, 20, 18, 0.24);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-progress {
-  background: rgba(22, 18, 15, 0.1);
+  background: rgba(22, 20, 18, 0.1);
 }
 
 /* Clients */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .clients-section {
-  background: #ece4d8;
+  background: #eceae5;
   border-color: var(--line);
 }
 
@@ -386,8 +386,8 @@
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-marquee span {
   border-color: var(--line);
-  background: rgba(22, 18, 15, 0.025);
-  color: #3f3831;
+  background: rgba(22, 20, 18, 0.025);
+  color: #3d3935;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .client-marquee span.acronym {
@@ -417,15 +417,15 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter {
-  color: #5c534b;
+  color: #5a554f;
   border-color: var(--line);
-  background: rgba(22, 18, 15, 0.015);
+  background: rgba(22, 20, 18, 0.015);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter:hover {
-  background: rgba(22, 18, 15, 0.06);
+  background: rgba(22, 20, 18, 0.06);
   color: var(--ink);
-  border-color: rgba(22, 18, 15, 0.28);
+  border-color: rgba(22, 20, 18, 0.28);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .filter.active,
@@ -441,45 +441,45 @@
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-image,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-related-card img {
-  background: #e3d9c9;
+  background: #e2e0db;
   border-color: var(--line);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .image-open {
-  background: rgba(242, 236, 226, 0.9);
+  background: rgba(246, 245, 241, 0.92);
   color: var(--ink);
-  border-color: rgba(22, 18, 15, 0.16);
+  border-color: rgba(22, 20, 18, 0.16);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .empty-state {
   border-color: var(--line);
-  background: rgba(22, 18, 15, 0.02);
+  background: rgba(22, 20, 18, 0.02);
 }
 
 /* Archive design cards: lift the dark atelier card onto the light surface. */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-card {
   --dc-cream: #16120f;
-  --dc-cream-60: rgba(22, 18, 15, 0.58);
-  --dc-cream-75: rgba(22, 18, 15, 0.72);
-  border-color: rgba(22, 18, 15, 0.1);
+  --dc-cream-60: rgba(22, 20, 18, 0.58);
+  --dc-cream-75: rgba(22, 20, 18, 0.72);
+  border-color: rgba(22, 20, 18, 0.1);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 42%),
-    #f7f1e7;
-  box-shadow: 0 18px 34px -24px rgba(22, 18, 15, 0.28);
+    #f8f7f4;
+  box-shadow: 0 18px 34px -24px rgba(22, 20, 18, 0.28);
   color: var(--dc-cream);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-card:hover,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-card:focus-visible {
   border-color: rgba(225, 75, 0, 0.4);
-  box-shadow: 0 26px 44px -26px rgba(22, 18, 15, 0.34);
+  box-shadow: 0 26px 44px -26px rgba(22, 20, 18, 0.34);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-media {
   background: radial-gradient(
     88% 78% at 50% 34%,
-    color-mix(in oklab, var(--dc) 22%, #f4eee4) 0%,
-    #ece4d8 70%
+    color-mix(in oklab, var(--dc) 22%, #f3f2ee) 0%,
+    #eceae5 70%
   );
 }
 
@@ -492,33 +492,33 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-image {
-  filter: drop-shadow(0 14px 18px rgba(22, 18, 15, 0.18));
+  filter: drop-shadow(0 14px 18px rgba(22, 20, 18, 0.18));
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-swatch {
-  box-shadow: inset 0 0 0 1px rgba(22, 18, 15, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(22, 20, 18, 0.18);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .dc-open {
-  border-color: rgba(22, 18, 15, 0.2);
+  border-color: rgba(22, 20, 18, 0.2);
   color: var(--dc-cream);
 }
 
 /* Loading placeholders follow the same surface. */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-card {
   border-color: var(--line);
-  background: #f7f1e7;
+  background: #f8f7f4;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-media {
   background:
-    linear-gradient(100deg, transparent 20%, rgba(22, 18, 15, 0.06) 44%, transparent 68%),
-    radial-gradient(120% 80% at 50% 28%, rgba(225, 75, 0, 0.1), #ece4d8 72%);
+    linear-gradient(100deg, transparent 20%, rgba(22, 20, 18, 0.06) 44%, transparent 68%),
+    radial-gradient(120% 80% at 50% 28%, rgba(225, 75, 0, 0.1), #eceae5 72%);
   background-size: 220% 100%, 100% 100%;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-line {
-  background: rgba(22, 18, 15, 0.08);
+  background: rgba(22, 20, 18, 0.08);
 }
 
 /* Story */
@@ -528,14 +528,14 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-photo {
-  background: #e3d9c9;
+  background: #e2e0db;
   border-color: var(--line);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .story-photo:after {
   background: linear-gradient(
     to top,
-    rgba(242, 236, 226, 0.55),
+    rgba(246, 245, 241, 0.55),
     transparent 45%
   );
 }
@@ -554,24 +554,24 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art {
-  background: #f4eee4;
+  background: #f3f2ee;
   border-color: var(--line);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-2 {
-  background: #efe7da;
+  background: #efeeea;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-3 {
-  background: #ece3d5;
+  background: #eae8e3;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-art.art-4 {
-  background: #f1eadf;
+  background: #f2f0ec;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .step-card:hover .step-art {
-  background: #f8f2e8;
+  background: #f9f8f5;
   border-color: rgba(225, 75, 0, 0.36);
 }
 
@@ -591,7 +591,7 @@
 
 /* Journal */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .journal-card img {
-  background: #e3d9c9;
+  background: #e2e0db;
   border-color: var(--line);
 }
 
@@ -635,7 +635,7 @@
 
 /* Footer */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer {
-  background: #ece4d8;
+  background: #eceae5;
   border-top-color: var(--line);
 }
 
@@ -644,23 +644,23 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer > div a {
-  color: #3f3831;
+  color: #3d3935;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer > small {
-  color: #6b6258;
+  color: #625d56;
   border-top-color: var(--line);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .footer-brand img {
-  filter: drop-shadow(0 10px 24px rgba(22, 18, 15, 0.14));
+  filter: drop-shadow(0 10px 24px rgba(22, 20, 18, 0.14));
 }
 
 /* Lightbox */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-content {
   background: var(--surface);
   border-color: var(--line);
-  box-shadow: 0 44px 110px rgba(22, 18, 15, 0.45);
+  box-shadow: 0 44px 110px rgba(22, 20, 18, 0.45);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .lightbox-info p {
@@ -676,7 +676,7 @@
 
 /* Design detail */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .design-detail-media {
-  background: #e3d9c9;
+  background: #e2e0db;
   border-color: var(--line);
 }
 
@@ -713,7 +713,7 @@
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-box {
   background: var(--surface);
   border-color: var(--line);
-  box-shadow: 0 34px 90px rgba(22, 18, 15, 0.16);
+  box-shadow: 0 34px 90px rgba(22, 20, 18, 0.16);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-box p,
@@ -728,7 +728,7 @@
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields input,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields select,
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-fields textarea {
-  background: #f6f0e6;
+  background: #f7f6f3;
   border-color: var(--line);
   color: var(--ink);
 }
@@ -741,7 +741,7 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-switch-track {
-  background: #cfc4b5;
+  background: #cfcac4;
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .admin-list button {
@@ -765,17 +765,17 @@
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order:hover {
-  background: rgba(22, 18, 15, 0.03);
+  background: rgba(22, 20, 18, 0.03);
 }
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-track {
-  border-top-color: rgba(22, 18, 15, 0.22);
+  border-top-color: rgba(22, 20, 18, 0.22);
 }
 
 /* Archive (DesignShowcase) surfaces */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-site .button-outline {
-  border-color: rgba(22, 18, 15, 0.24);
-  background: rgba(22, 18, 15, 0.04);
+  border-color: rgba(22, 20, 18, 0.24);
+  background: rgba(22, 20, 18, 0.04);
   color: var(--ink);
 }
 
@@ -789,13 +789,13 @@
   background: linear-gradient(
       100deg,
       transparent 20%,
-      rgba(22, 18, 15, 0.06) 44%,
+      rgba(22, 20, 18, 0.06) 44%,
       transparent 68%
     ),
     radial-gradient(
       120% 80% at 50% 28%,
       rgba(225, 75, 0, 0.14),
-      #e7ded1 72%
+      #e5e3de 72%
     );
   background-size: 220% 100%, 100% 100%;
 }
@@ -803,8 +803,8 @@
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-state {
   background: linear-gradient(
     135deg,
-    rgba(22, 18, 15, 0.035),
-    rgba(22, 18, 15, 0.01)
+    rgba(22, 20, 18, 0.035),
+    rgba(22, 20, 18, 0.01)
   );
 }
 
@@ -814,7 +814,7 @@
       rgba(225, 75, 0, 0.14),
       transparent 65%
     ),
-    #ece4d8;
+    #eceae5;
 }
 
 /* The archive preview modal stays dark on purpose; the full 3D stage follows the theme. */
@@ -842,3 +842,5 @@
   border-color: var(--ds-accent);
   color: #0c0c0d;
 }
+
+

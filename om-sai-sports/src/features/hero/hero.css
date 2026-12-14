@@ -1,8 +1,8 @@
-/* ═══════════════════════════════════════════════════════════════════
-   HERO — one giant word, one product collage, one bottom row.
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   HERO â€” one giant word, one product collage, one bottom row.
    The word sits behind the artwork; the artwork covers its lower half.
    Geometry is derived from the stage size so nothing is ever clipped.
-   ═══════════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 /* No visible scrollbar; the page still scrolls normally. */
 html {
@@ -48,7 +48,7 @@ body::-webkit-scrollbar {
 }
 
 /* Full-bleed backdrop: cover the whole hero, padding included.
-   Do NOT give this a grid placement — that would confine the absolute
+   Do NOT give this a grid placement â€” that would confine the absolute
    element to the grid area instead of the hero's padding box. */
 .hero > .hero-background {
   inset: 0;
@@ -56,9 +56,9 @@ body::-webkit-scrollbar {
   height: 100%;
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Stage — the only container-query context in the hero
-   ──────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Stage â€” the only container-query context in the hero
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .hero-stage {
   position: relative;
@@ -73,9 +73,9 @@ body::-webkit-scrollbar {
 /* Shared geometry, computed on the children (never on the container).
    art-h  = height of the visible artwork
    art-w  = wrapper width; the ratio matches the sculpture engine branch,
-            so the visible image is 1.5 × art-h wide and its bottom lands
+            so the visible image is 1.5 Ã— art-h wide and its bottom lands
             on the wrapper's bottom edge (16px engine band at the top).
-   pair-h = word top → artwork bottom. */
+   pair-h = word top â†’ artwork bottom. */
 .hero-word,
 .hero-art {
   --hero-word-h: calc(
@@ -105,9 +105,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Giant word — decorative, behind the collage
-   ──────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Giant word â€” decorative, behind the collage
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .hero-word {
   position: absolute;
@@ -126,7 +126,7 @@ body::-webkit-scrollbar {
   justify-content: center;
   gap: 0.18em;
   margin: 0;
-  font-family: "Anton", "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: var(--hero-word-size);
   font-weight: 400;
   line-height: var(--hero-word-lh);
@@ -179,9 +179,9 @@ body::-webkit-scrollbar {
   transform: translateY(0);
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Artwork — transparent collage in front of the word
-   ──────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Artwork â€” transparent collage in front of the word
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .hero-art {
   position: absolute;
@@ -275,7 +275,7 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Mobile portrait: two lines instead of three — "WEAR YOUR" on the first,
+/* Mobile portrait: two lines instead of three â€” "WEAR YOUR" on the first,
    "PRIDE" alone on the second. The 23cqw cap is what lets both words of
    line one fit the stage width with the 0.18em word gap. Keep every colour
    on the shared tokens so the word still follows the dark/light theme. */
@@ -304,9 +304,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Bottom row
-   ──────────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .hero-bottom {
   position: relative;
@@ -341,7 +341,7 @@ body::-webkit-scrollbar {
 .hero .hero-bottom-title {
   display: block;
   margin: 0 0 10px;
-  font-family: "Anton", "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(1.4rem, 2.4vw, 2.2rem);
   font-weight: 400;
   line-height: 1.05;
@@ -353,7 +353,7 @@ body::-webkit-scrollbar {
 .hero-bottom-sub {
   max-width: 46ch;
   margin: 0;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Geist", "DM Sans", sans-serif;
   font-size: clamp(0.85rem, 0.95vw, 0.98rem);
   line-height: 1.55;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
@@ -366,14 +366,14 @@ body::-webkit-scrollbar {
   gap: clamp(16px, 2.2vw, 28px);
 }
 
-/* ── Buttons ── */
+/* â”€â”€ Buttons â”€â”€ */
 
 .hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   min-height: 48px;
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: "Geist", "DM Sans", sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1;
@@ -441,9 +441,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Light theme
-   ──────────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero {
   --hero-shadow: rgba(22, 18, 15, 0.2);
@@ -452,9 +452,9 @@ body::-webkit-scrollbar {
     0 24px 70px rgba(22, 18, 15, 0.16);
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Tablet — one line, wider art, stacked bottom row
-   ──────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Tablet â€” one line, wider art, stacked bottom row
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 @media (max-width: 900px) {
   .hero {
@@ -474,10 +474,10 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Mobile — tighter copy block + full-width stacked CTAs
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Mobile â€” tighter copy block + full-width stacked CTAs
    (Word/collage stacking lives in the aspect container query above.)
-   ──────────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 @media (max-width: 699px) {
   .hero {
@@ -517,9 +517,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Preloader (used globally by components/Preloader.tsx)
-   ──────────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .hero-preloader,
 .site-preloader {
@@ -547,7 +547,7 @@ body::-webkit-scrollbar {
   align-items: baseline;
   gap: 0.35em;
   margin: 0;
-  font-family: "Anton", "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(2rem, 7vw, 5.5rem);
   line-height: 0.92;
   letter-spacing: 0.01em;
@@ -617,9 +617,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Reduced motion
-   ──────────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-preloader-word-inner,
@@ -660,3 +660,4 @@ body::-webkit-scrollbar {
     transition: none;
   }
 }
+

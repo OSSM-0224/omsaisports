@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    OM SAI SPORTS - NFC tap card
    A self-contained link-in-bio page for the physical NFC card.
    ============================================================ */
@@ -23,7 +23,7 @@
     radial-gradient(90% 70% at 4% 104%, rgba(132, 54, 0, 0.12), transparent 62%),
     var(--tap-bg);
   color-scheme: dark;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Geist", "DM Sans", sans-serif;
 }
 
 .tap-page ::selection {
@@ -105,7 +105,7 @@
   bottom: -15vw;
   transform: translateX(-50%);
   color: transparent;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(14rem, 40vw, 34rem);
   font-weight: 700;
   line-height: 0.72;
@@ -246,7 +246,7 @@
 
 .tap-brand__text b {
   color: var(--tap-ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -332,7 +332,7 @@
 .tap-title {
   margin: 0;
   color: var(--tap-ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(2.25rem, 8.8vw, 3rem);
   font-weight: 700;
   line-height: 0.92;
@@ -450,7 +450,7 @@
 }
 
 .tap-primary__copy b {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -897,3 +897,4 @@
     transition-duration: 0.01ms !important;
   }
 }
+
