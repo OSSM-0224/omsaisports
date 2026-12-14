@@ -250,15 +250,6 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     loadDesigns(hasInitial);
   }, [initialDesigns, loadDesigns]);
 
-  // Warm the 3D viewer chunk after the archive is interactive. The chunk owns
-  // three.js, so starting early turns the first card tap into a quick open
-  // instead of a long "preparing" wait.
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void import("./Design3DModal");
-    }, 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (status !== "ready" || activeItem) return;
