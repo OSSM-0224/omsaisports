@@ -20,7 +20,7 @@ body::-webkit-scrollbar {
 .hero {
   --hero-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --hero-pad: clamp(18px, 4.5vw, 64px);
-  --hero-word-size: clamp(3.1rem, 12.8vw, 16rem);
+  --hero-word-size: clamp(3.1rem, 11.4vw, 16rem);
   --hero-word-lh: 0.82;
   --hero-word-lines: 1;
   --hero-visible: 0.34;
@@ -126,6 +126,8 @@ body::-webkit-scrollbar {
   justify-content: center;
   gap: 0.18em;
   margin: 0;
+  padding-inline: clamp(6px, 1.2vw, 18px);
+  box-sizing: border-box;
   font-family: "Outfit", sans-serif;
   font-size: var(--hero-word-size);
   font-weight: 800;
@@ -257,7 +259,7 @@ body::-webkit-scrollbar {
 @container (max-aspect-ratio: 1.34) {
   .hero-word,
   .hero-art {
-    --hero-word-size: min(30vw, 27cqh);
+    --hero-word-size: min(24vw, 26cqh);
     --hero-word-lh: 0.78;
     --hero-word-lines: 3;
     --hero-visible: 0.44;
@@ -282,7 +284,8 @@ body::-webkit-scrollbar {
 @media (max-width: 699px) and (orientation: portrait) {
   .hero-word,
   .hero-art {
-    --hero-word-size: min(23cqw, 26cqh);
+    /* Cap to container width so "WEAR YOUR" never clips off-screen. */
+    --hero-word-size: min(17.5cqw, 24cqh);
     --hero-word-lh: 0.8;
     --hero-word-lines: 2;
   }
