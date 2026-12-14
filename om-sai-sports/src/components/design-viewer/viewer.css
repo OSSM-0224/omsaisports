@@ -16,7 +16,7 @@ body.dsv-open .cursor-thread {
   --dsv-surface: #1a1716;
   --dsv-chip-bg: #f7f1e9;
   --dsv-chip-ink: #0c0c0d;
-  --dsv-display: var(--display, "Anton", "Geist", sans-serif);
+  --dsv-display: var(--display, "Outfit", "Outfit", sans-serif);
   --dsv-mono: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
   position: fixed;
   inset: 0;
@@ -998,7 +998,7 @@ body.dsv-open .cursor-thread {
 }
 
 .dsv-boot b {
-  font-family: var(--display, "Anton", sans-serif);
+  font-family: var(--display, "Outfit", sans-serif);
   font-size: clamp(1rem, 2.4vw, 1.25rem);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -1796,4 +1796,5 @@ body.dsv-open .cursor-thread {
     transition: background-color 0.28s ease;
   }
 }
+
 
