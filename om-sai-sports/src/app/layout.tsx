@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import Providers from "./providers";
 import Preloader from "@/components/Preloader";
 import { BRAND } from "@/lib/config";
@@ -199,6 +200,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
         <Script src="/cursor/cursor.js" strategy="afterInteractive" />
+        <Analytics />
       </body>
     </html>
   );
