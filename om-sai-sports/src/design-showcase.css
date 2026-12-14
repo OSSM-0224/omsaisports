@@ -770,3 +770,235 @@
 
 
 
+/* ── Schools spotlight (shows when Schools tab is active) ── */
+.ds-school-spotlight {
+  margin: 6px 0 34px;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-school-spotlight-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eyebrow count"
+    "copy count";
+  align-items: end;
+  gap: 10px 24px;
+  margin-bottom: 22px;
+}
+
+.ds-school-spotlight-eyebrow {
+  grid-area: eyebrow;
+  margin: 0;
+  color: var(--orange);
+  font: 700 0.62rem/1 var(--ds-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ds-school-spotlight-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--orange);
+  flex: 0 0 auto;
+}
+
+.ds-school-spotlight-copy {
+  grid-area: copy;
+}
+
+.ds-school-spotlight-copy h2 {
+  margin: 0;
+  font-family: var(--ds-display);
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ds-school-spotlight-copy h2 em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.ds-school-spotlight-copy p {
+  margin: 14px 0 0;
+  max-width: 40ch;
+  color: var(--ds-muted);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.ds-school-spotlight-count {
+  grid-area: count;
+  margin: 0;
+  align-self: end;
+  justify-self: end;
+  color: var(--ds-muted);
+  font: 500 0.7rem/1 var(--ds-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ds-school-spotlight-count b {
+  color: var(--ink);
+  font: 400 2.4rem/0.9 var(--ds-display);
+  letter-spacing: -0.02em;
+  margin-right: 8px;
+  vertical-align: -0.06em;
+}
+
+.ds-school-marquee {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ds-school-marquee-row {
+  overflow: hidden;
+}
+
+.ds-school-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  animation: ds-school-marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.ds-school-marquee-row.is-reverse .ds-school-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+
+.ds-school-marquee:hover .ds-school-marquee-track {
+  animation-play-state: paused;
+}
+
+.ds-school-logo {
+  flex: 0 0 auto;
+  width: 156px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--ds-line);
+  background: linear-gradient(180deg, #fbf8f2 0%, #f0ebe2 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ds-school-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) saturate(0.2) contrast(1.05);
+  opacity: 0.82;
+  transition: filter 260ms ease, opacity 260ms ease, transform 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.ds-school-logo:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--orange) 45%, var(--ds-line));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+.ds-school-logo:hover img {
+  filter: grayscale(0) saturate(1) contrast(1);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.ds-school-spotlight-note {
+  margin: 18px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ds-muted);
+  font: 500 0.68rem/1.4 var(--ds-mono);
+  letter-spacing: 0.04em;
+}
+
+.ds-school-spotlight-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 14%, transparent);
+}
+
+@keyframes ds-school-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 900px) {
+  .ds-school-spotlight-head {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "eyebrow"
+      "copy"
+      "count";
+    align-items: start;
+    gap: 10px;
+  }
+  .ds-school-spotlight-count {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-school-spotlight {
+    margin: 2px 0 28px;
+    padding-top: 22px;
+  }
+  .ds-school-marquee {
+    gap: 10px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+  .ds-school-marquee-track {
+    gap: 10px;
+    animation-duration: 36s;
+  }
+  .ds-school-marquee-row.is-reverse .ds-school-marquee-track {
+    animation-duration: 40s;
+  }
+  .ds-school-logo {
+    width: 132px;
+    height: 76px;
+    padding: 12px 14px;
+  }
+  .ds-school-spotlight-copy p {
+    max-width: none;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-school-marquee-track {
+    animation: none;
+  }
+  .ds-school-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

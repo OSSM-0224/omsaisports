@@ -59,6 +59,84 @@ const SCHOOL_FILTERS: { key: SchoolKey; label: string }[] = [
 
 const SCHOOL_NAMES = ["sahs", "slhs", "nhps", "bvpt", "ryan", "xavier", "st. xavier", "st xavier"];
 
+const SCHOOL_LOGOS: { name: string; src: string }[] = [
+  { name: "Ryan International", src: "/school/Ryan%20International.png" },
+  { name: "NHPS", src: "/school/nhps.png" },
+  { name: "Bharti Vidyapeeth", src: "/school/Bharti%20Vidyapeth.png" },
+  { name: "St. Xavier's", src: "/school/st.xaivers.png" },
+  { name: "St. Lawrence High School", src: "/school/St%20Lawerence.png" },
+  { name: "St. Mary High School", src: "/school/St%20Mary%20High%20School.png" },
+  { name: "St. Mary Vashi", src: "/school/ST%20Mary%20Vashi.png" },
+  { name: "Hiranandani Trust School", src: "/school/Hiranandani%20Trust%20School.png" },
+  { name: "Reliance Foundation School", src: "/school/Reliance%20foundation%20school.png" },
+  { name: "CJM Kharghar", src: "/school/CJM%20Kharghar.png" },
+  { name: "Empyrean School", src: "/school/Empyrean%20School.png" },
+  { name: "Cygnet School", src: "/school/Cygnet%20School.png" },
+  { name: "Vishwajot High School", src: "/school/Vishwajot.png" },
+  { name: "Saraswati College", src: "/school/Saraswati%20college.png" },
+  { name: "SNG International School", src: "/school/sng%20international.png" },
+  { name: "MNR Schools", src: "/school/MNR-Schools-logo-horizontal.png" },
+  { name: "NCRD Sterling", src: "/school/NCRD.png" },
+  { name: "Uran Education Society", src: "/school/Uran%20Education%20Society.png" },
+  { name: "CCHS", src: "/school/CCHS.png" },
+  { name: "Narayan Group", src: "/school/narayan%20group.png" },
+  { name: "Palamuru University", src: "/school/PALAMURU%20UNIVERSITY.png" },
+  { name: "AKTC", src: "/school/AKTC.png" },
+  { name: "Global School Sport", src: "/school/Global%20School%20Sport.png" },
+];
+
+function SchoolLogoMarquee() {
+  const rowA = SCHOOL_LOGOS;
+  const rowB = [...SCHOOL_LOGOS].reverse();
+
+  return (
+    <section className="ds-school-spotlight" aria-label="Schools we have made jerseys for">
+      <div className="ds-school-spotlight-head">
+        <p className="ds-school-spotlight-eyebrow">Schools we kit</p>
+        <div className="ds-school-spotlight-copy">
+          <h2>
+            Trusted by schools
+            <br />
+            <em>across Navi Mumbai.</em>
+          </h2>
+          <p>
+            From sports day kits to house colours, we make jerseys schools wear with pride.
+          </p>
+        </div>
+        <p className="ds-school-spotlight-count">
+          <b>{formatCount(SCHOOL_LOGOS.length)}</b> schools
+        </p>
+      </div>
+
+      <div className="ds-school-marquee" aria-hidden="true">
+        <div className="ds-school-marquee-row">
+          <div className="ds-school-marquee-track">
+            {[...rowA, ...rowA].map((logo, index) => (
+              <span className="ds-school-logo" key={`a-${logo.src}-${index}`}>
+                <img src={logo.src} alt="" loading="lazy" decoding="async" draggable="false" />
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="ds-school-marquee-row is-reverse">
+          <div className="ds-school-marquee-track">
+            {[...rowB, ...rowB].map((logo, index) => (
+              <span className="ds-school-logo" key={`b-${logo.src}-${index}`}>
+                <img src={logo.src} alt="" loading="lazy" decoding="async" draggable="false" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p className="ds-school-spotlight-note">
+        <span className="ds-school-spotlight-dot" aria-hidden="true" />
+        Your school logo, your colours, your jersey.
+      </p>
+    </section>
+  );
+}
+
 function hay(design: JerseyDesign) {
   return `${design.id} ${design.title} ${design.madeFor || ""} ${design.tag || ""} ${design.category || ""}`.toLowerCase();
 }
@@ -372,6 +450,8 @@ export default function DesignShowcase({ initialDesigns }: Props) {
             </div>
           )}
         </section>
+
+        {activeCollection === "school" ? <SchoolLogoMarquee /> : null}
 
         {status === "loading" ? (
           <section className="ds-gallery" aria-busy="true" aria-label="Loading jersey designs">
