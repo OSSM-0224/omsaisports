@@ -29,8 +29,9 @@ body::-webkit-scrollbar {
   --hero-art-ratio: 1.0453;
   --hero-shadow: rgba(0, 0, 0, 0.44);
   --hero-word-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.45),
-    0 24px 70px rgba(0, 0, 0, 0.55);
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 28px 70px rgba(0, 0, 0, 0.6);
 
   position: relative;
   z-index: 0;
@@ -113,13 +114,10 @@ body::-webkit-scrollbar {
   position: absolute;
   /* Bottom-anchored by default, but never leave a huge void under the header
      on tall phones: cap the top gap so the word lifts up instead. */
-  top: calc(
-    clamp(
-        0px,
-        calc(100cqh - var(--hero-pair-h)),
-        clamp(10px, 3cqh, 28px)
-      ) +
-      var(--hero-mt-word-y, 0px)
+  top: clamp(
+    0px,
+    calc(100cqh - var(--hero-pair-h)),
+    clamp(10px, 3cqh, 28px)
   );
   left: 0;
   right: 0;
@@ -288,17 +286,22 @@ body::-webkit-scrollbar {
   .hero-word,
   .hero-art {
     /* Cap to container width so "WEAR YOUR" never clips off-screen. */
-    --hero-word-size: min(17.5cqw, 24cqh);
-    --hero-word-lh: 0.8;
+    --hero-word-size: max(8rem, min(18.5cqw, 26cqh));
+    --hero-word-lh: 0.6;
     --hero-word-lines: 2;
   }
 
   .hero-word {
+    /* Keep the whole word clear of the collage instead of letting the image
+       swallow it; cqh keeps the offset proportional on short and tall phones. */
+    top: clamp(50px, 15cqh, 20px);
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: center;
-    column-gap: 0.18em;
+    padding-inline: 4px;
+    letter-spacing: 0;
+    column-gap: 0.1em;
     row-gap: 0;
     white-space: normal;
   }
@@ -454,8 +457,9 @@ body::-webkit-scrollbar {
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero {
   --hero-shadow: rgba(22, 18, 15, 0.2);
   --hero-word-shadow:
-    0 6px 18px rgba(22, 18, 15, 0.12),
-    0 24px 70px rgba(22, 18, 15, 0.16);
+    0 2px 0 rgba(22, 18, 15, 0.2),
+    0 8px 18px rgba(22, 18, 15, 0.26),
+    0 24px 60px rgba(22, 18, 15, 0.22);
 }
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -490,53 +494,15 @@ body::-webkit-scrollbar {
     --hero-pad: 5vw;
   }
 
-  /* Admin-controlled mobile text sizing. Values arrive as inline CSS vars
-     on .hero from Hero.tsx; the fallbacks keep the shipped look untouched. */
-  .hero-word,
-  .hero-art {
-    --hero-word-size: min(
-      calc(var(--hero-mt-word-size, 17.5) * 1cqw),
-      calc(var(--hero-mt-word-max, 24) * 1cqh)
-    );
-  }
-
-  .hero-word {
-    letter-spacing: var(--hero-mt-word-ls, 0.7px);
-  }
-
   .hero-bottom {
     gap: 18px;
     padding-top: 18px;
     padding-bottom: 24px;
   }
 
-  .hero-bottom-copy {
-    transform: translate(
-      var(--hero-mt-copy-x, 0px),
-      var(--hero-mt-copy-y, 0px)
-    );
-  }
-
   .hero .hero-bottom-title {
-    margin-bottom: var(--hero-mt-copy-gap, 8px);
-    font-size: var(--hero-mt-title-size, clamp(1.4rem, 6vw, 1.9rem));
-    font-weight: var(--hero-mt-title-weight, 800);
-    line-height: var(--hero-mt-title-lh, 1.05);
-    letter-spacing: var(--hero-mt-title-ls, -0.02em);
-    text-align: var(--hero-mt-title-align, left);
-    color: var(--hero-mt-title-color, var(--ink));
-  }
-
-  .hero-bottom-sub {
-    max-width: var(--hero-mt-copy-width, 100%);
-    font-size: var(--hero-mt-sub-size, clamp(0.85rem, 0.95vw, 0.98rem));
-    line-height: var(--hero-mt-sub-lh, 1.55);
-    letter-spacing: var(--hero-mt-sub-ls, 0);
-    text-align: var(--hero-mt-sub-align, left);
-    color: var(
-      --hero-mt-sub-color,
-      color-mix(in srgb, var(--ink) 70%, transparent)
-    );
+    margin-bottom: 8px;
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
   }
 
   .hero-bottom-actions {

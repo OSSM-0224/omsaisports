@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import "./admin-bento.css";
 import "./admin-login.css";
-import "../../features/admin/hero-text-editor.css";
 
 export const metadata: Metadata = {
   title: {
