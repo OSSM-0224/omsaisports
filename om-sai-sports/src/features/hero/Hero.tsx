@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+
 import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 import { HeroBackground } from "./HeroBackground";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
@@ -159,9 +159,6 @@ export default function Hero() {
         <div className="hero-bottom-actions">
           <a href="#designs" className="hero-cta hero-cta--primary">
             <span>Explore designs</span>
-            <span className="hero-cta-arrow" aria-hidden="true">
-              <ArrowUpRight size={16} strokeWidth={1.8} />
-            </span>
           </a>
           <a
             href={`https://wa.me/${WHATSAPP}`}
@@ -170,7 +167,6 @@ export default function Hero() {
             rel="noreferrer"
           >
             <span>Chat on WhatsApp</span>
-            <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>

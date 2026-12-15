@@ -2,7 +2,7 @@
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 import { getDesigns, type JerseyDesign } from "../lib/designs";
 import DesignCard, { type DesignCardDesign } from "./DesignCard";
 import ThemeToggle from "./theme/ThemeToggle";
@@ -368,7 +368,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </div>
           <div className="ds-archive-side">
             <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
-              ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+              ORDER JERSEY
             </Link>
             <span className="ds-archive-count">{formatCount(designs.length)} designs</span>
           </div>
@@ -542,7 +542,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                 <p>Send us the design number on WhatsApp. We’ll handle the rest.</p>
               </div>
               <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
-                ORDER JERSEY <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                ORDER JERSEY
               </Link>
             </section>
           </>
