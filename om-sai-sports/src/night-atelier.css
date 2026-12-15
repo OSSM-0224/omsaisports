@@ -247,6 +247,8 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
   .clients-head{display:block;padding:0 6vw;margin-bottom:36px}
   .clients-head p{max-width:480px;margin:18px 0 0}
   .gallery-tools{align-items:center}
+  .filter-list{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:4px;min-width:0;max-width:100%}
+  .filter-list .filter{flex:0 0 auto}
   .gallery-tools-end{gap:16px}
   .story-photo{height:390px}
   .facts-section{padding:92px 6vw}
