@@ -369,12 +369,13 @@ body::-webkit-scrollbar {
 }
 
 .hero-cta--primary {
-  padding: 5px 6px 5px 22px;
+  padding: 14px 24px;
   border-radius: 999px;
   background: #FF6A00;
   color: #0A0F1F;
   border-color: #FF6A00;
   box-shadow: 0 10px 28px rgba(255, 106, 0, 0.24);
+  justify-content: center;
 }
 
 .hero-cta-arrow {
@@ -565,8 +566,8 @@ body::-webkit-scrollbar {
   }
 
   .hero-cta--primary {
-    padding: 5px 8px 5px 20px;
-    justify-content: space-between;
+    padding: 14px 24px;
+    justify-content: center;
   }
 
   .hero-cta--ghost { padding: 12px 0; }
