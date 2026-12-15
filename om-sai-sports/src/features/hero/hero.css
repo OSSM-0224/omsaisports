@@ -1,8 +1,8 @@
-﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   HERO â€” one giant word, one product collage, one bottom row.
+﻿/* ============================================================
+   HERO — one giant word, one product collage, one bottom row.
    The word sits behind the artwork; the artwork covers its lower half.
    Geometry is derived from the stage size so nothing is ever clipped.
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ============================================================ */
 
 /* No visible scrollbar; the page still scrolls normally. */
 html {
@@ -48,10 +48,8 @@ body::-webkit-scrollbar {
   color: var(--ink);
 }
 
-
-
 /* Full-bleed backdrop: cover the whole hero, padding included.
-   Do NOT give this a grid placement â€” that would confine the absolute
+   Do NOT give this a grid placement — that would confine the absolute
    element to the grid area instead of the hero's padding box. */
 .hero > .hero-background {
   inset: 0;
@@ -59,9 +57,9 @@ body::-webkit-scrollbar {
   height: 100%;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Stage â€” the only container-query context in the hero
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ------------------------------------------------------------
+   Stage — the only container-query context in the hero
+   ------------------------------------------------------------ */
 
 .hero-stage {
   position: relative;
@@ -76,9 +74,9 @@ body::-webkit-scrollbar {
 /* Shared geometry, computed on the children (never on the container).
    art-h  = height of the visible artwork
    art-w  = wrapper width; the ratio matches the sculpture engine branch,
-            so the visible image is 1.5 Ã— art-h wide and its bottom lands
+            so the visible image is 1.5 x art-h wide and its bottom lands
             on the wrapper's bottom edge (16px engine band at the top).
-   pair-h = word top â†’ artwork bottom. */
+   pair-h = word top -> artwork bottom. */
 .hero-word,
 .hero-art {
   --hero-word-h: calc(
@@ -108,9 +106,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Giant word â€” decorative, behind the collage
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ------------------------------------------------------------
+   Giant word — decorative, behind the collage
+   ------------------------------------------------------------ */
 
 .hero-word {
   position: absolute;
@@ -192,9 +190,9 @@ body::-webkit-scrollbar {
   transform: translateY(0);
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Artwork â€” transparent collage in front of the word
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ------------------------------------------------------------
+   Artwork — transparent collage in front of the word
+   ------------------------------------------------------------ */
 
 .hero-art {
   position: absolute;
@@ -282,72 +280,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Portrait / square stages: a single line gets tiny next to a width-limited
-   collage and leaves a dead band above it. Stack the three words so the type
-   keeps its scale and the word/collage pair stays balanced at any ratio.
-   Declared after the base `.hero-word` rules so it actually overrides
-   align-items / gap / white-space (same specificity, later wins).
-   The cqh cap keeps short, narrow viewports from pushing the word off the top. */
-@container (max-aspect-ratio: 1.34) {
-  .hero-word,
-  .hero-art {
-    --hero-word-size: min(24vw, 26cqh);
-    --hero-word-lh: 0.95;
-    --hero-word-lines: 3;
-    --hero-visible: 0.44;
-    --hero-img-factor: 1.3;
-  }
-
-  .hero-word {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0;
-    /* Anton is very condensed; a little breathing room between letters. */
-    letter-spacing: 0.01em;
-    white-space: normal;
-  }
-}
-
-/* Mobile portrait: two lines instead of three — "WEAR YOUR" on the first,
-   "PRIDE" alone on the second. The 23cqw cap is what lets both words of
-   line one fit the stage width with the 0.18em word gap. Keep every colour
-   on the shared tokens so the word still follows the dark/light theme. */
-@media (max-width: 920px) and (orientation: portrait) {
-  .hero-word,
-  .hero-art {
-    /* WEAR YOUR on one line, PRIDE larger below; fits narrow + fold screens. */
-    --hero-word-size: min(10.8cqw, 8.6cqh);
-    --hero-word-lh: 0.95;
-    --hero-word-lines: 2;
-  }
-
-  .hero-word {
-    /* Responsive top offset across short/tall phones (keeps clear of header). */
-    top: clamp(10px, 5cqh, 48px);
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: center;
-    padding-inline: 4px;
-    letter-spacing: 0.01em;
-    column-gap: 0.12em;
-    row-gap: 0.02em;
-    white-space: normal;
-  }
-
-  /* PRIDE always takes the full row, so it drops below WEAR YOUR. */
-  .hero-word-line:last-child {
-    flex-basis: 100%;
-    justify-content: center;
-    font-size: 1.75em;
-    line-height: 0.9;
-  }
-}
-
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ------------------------------------------------------------
    Bottom row
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+   ------------------------------------------------------------ */
 
 .hero-bottom {
   position: relative;
@@ -407,7 +342,7 @@ body::-webkit-scrollbar {
   gap: clamp(16px, 2.2vw, 28px);
 }
 
-/* â”€â”€ Buttons â”€â”€ */
+/* -- Buttons -- */
 
 .hero-cta {
   display: inline-flex;
@@ -484,9 +419,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ------------------------------------------------------------
    Light theme
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+   ------------------------------------------------------------ */
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero {
   --hero-shadow: rgba(22, 18, 15, 0.2);
@@ -515,47 +450,104 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Tablet â€” one line, wider art, stacked bottom row
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
+/* ============================================================
+   MOBILE / SMALL TABLET (<= 900px) — ONE SOURCE OF TRUTH
+   ------------------------------------------------------------
+   All mobile headline/collage geometry lives here. No other
+   block overrides --hero-word-size / --hero-visible /
+   --hero-img-factor / --hero-word-lines for mobile.
+   Covers: 280/320/360/375/390/412/430px phones, foldables,
+   768px tablet portrait. Uses svh/cqw/clamp for short (568px)
+   and tall (932px) screens and mobile browser UI.
+   ============================================================ */
 @media (max-width: 900px) {
   .hero {
-    --hero-word-size: min(15vw, 14.2cqw);
-    --hero-img-factor: 1;
-    --hero-visible: 0.34;
+    /* Single source of truth for mobile geometry. */
+    --hero-pad: clamp(14px, 4.5vw, 28px);
+    --hero-visible: 0.38;   /* 38% of headline visible above collage */
+    --hero-img-factor: 1.18;
+    --hero-word-lh: 0.95;
+    /* 2 lines but PRIDE is 1.75em: effective height ≈ 2.75 lines. */
+    --hero-word-lines: 2.75;
+    /* Line 1 ("WEAR YOUR") sized fluidly from viewport width so it
+       fits one line with padding at 280-430px widths (never clipped). */
+    --hero-word-size: clamp(2.15rem, 12.5vw, 5.5rem);
+    min-height: max(640px, 100svh);
+    /* Header is fixed; keep stage clear of it + device safe area. */
+    padding-top: calc(96px + env(safe-area-inset-top, 0px));
   }
 
+  .hero-word,
+  .hero-art {
+    /* Center the pair in the stage; clamp keeps it inside on tight screens. */
+    --hero-pair-top: clamp(
+      4px,
+      calc((100cqh - var(--hero-pair-h) - 16px) / 2),
+      max(4px, calc(100cqh - var(--hero-pair-h) - 16px))
+    );
+  }
+
+  /* Headline: "WEAR YOUR" line 1, "PRIDE" line 2 (~1.75x bigger).
+     Pair top keeps overlap consistent and avoids dead bands.
+     Stage already starts below fixed header + safe area. */
+  .hero-word {
+    top: var(--hero-pair-top);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    column-gap: 0.18em;
+    row-gap: 0.04em;
+    padding-inline: clamp(10px, 4vw, 24px);
+    white-space: normal;
+    overflow: visible;
+  }
+
+  /* PRIDE sits alone on line 2 and is ~1.75x line 1. */
+  .hero-word-line:last-child {
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: 1.75em;
+    line-height: 0.9;
+  }
+
+  /* Collage: centered, ~100-108% width (slight bleed ok), proportional
+     height, never distorted. Bleed is clipped by .hero overflow:hidden.
+     Top follows pair offset so overlap stays 38% (within 35-40%). */
+  .hero-art {
+    top: calc(var(--hero-pair-top) + var(--hero-pair-h) - var(--hero-art-h));
+    left: 50%;
+    width: min(var(--hero-art-w), 108vw);
+    max-width: 108vw;
+    height: calc(var(--hero-art-h) + 16px);
+    transform: translate(-50%, 20px);
+  }
+
+  .hero.is-ready .hero-art {
+    transform: translate(-50%, 0);
+  }
+
+  /* Bottom row: full width, stacked, full-width CTAs (48px min),
+     safe-area bottom padding. */
   .hero-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-  }
-
-  .hero-bottom-actions {
-    flex-wrap: wrap;
-  }
-}
-
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Mobile â€” tighter copy block + full-width stacked CTAs
-   (Word/collage stacking lives in the aspect container query above.)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-@media (max-width: 699px) {
-  .hero {
-    --hero-pad: 5vw;
-  }
-
-  .hero-bottom {
     gap: 18px;
-    padding-top: 18px;
-    padding-bottom: 24px;
+    padding-top: clamp(14px, 2svh, 20px);
+    padding-bottom: calc(clamp(18px, 2.8svh, 28px) + env(safe-area-inset-bottom, 0px));
   }
 
   .hero .hero-bottom-title {
     margin-bottom: 8px;
-    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+  }
+
+  .hero-bottom-sub {
+    max-width: 34ch;
   }
 
   .hero-bottom-actions {
@@ -567,12 +559,13 @@ body::-webkit-scrollbar {
 
   .hero-cta {
     width: 100%;
+    min-height: 48px;
     justify-content: center;
   }
 
   .hero-cta--primary {
-    padding-right: 8px;
-    padding-left: 8px;
+    padding: 5px 8px 5px 20px;
+    justify-content: space-between;
   }
 
   .hero-cta--ghost {
@@ -580,9 +573,84 @@ body::-webkit-scrollbar {
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* Short phones (568-700px height): slightly less overlap so the
+   pair fits comfortably without crowding the bottom copy. */
+@media (max-width: 900px) and (max-height: 700px) {
+  .hero {
+    --hero-visible: 0.36;
+  }
+}
+
+/* Very tall phones (>= 900px height): keep overlap proportion and
+   let the balanced top formula distribute extra space evenly. */
+@media (max-width: 900px) and (min-height: 900px) {
+  .hero {
+    --hero-visible: 0.4;
+  }
+}
+
+/* ------------------------------------------------------------
+   LANDSCAPE PHONES (height < 500px) — compact fallback
+   One-line headline, collage below without clipping.
+   ------------------------------------------------------------ */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    --hero-pad: clamp(14px, 3vw, 28px);
+    --hero-word-size: clamp(2rem, 7vw, 4.2rem);
+    --hero-word-lines: 1;
+    --hero-visible: 0.3;
+    --hero-img-factor: 0.85;
+    min-height: max(320px, 100svh);
+    padding-top: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  .hero-word,
+  .hero-art {
+    --hero-pair-top: clamp(
+      2px,
+      calc((100cqh - var(--hero-pair-h) - 16px) / 2),
+      max(2px, calc(100cqh - var(--hero-pair-h) - 16px))
+    );
+  }
+
+  .hero-word {
+    top: var(--hero-pair-top);
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 0.16em;
+    padding-inline: clamp(8px, 2vw, 20px);
+  }
+
+  .hero-word-line:last-child {
+    flex-basis: auto;
+    font-size: 1em;
+    line-height: 0.95;
+  }
+
+  .hero-art {
+    top: calc(var(--hero-pair-top) + var(--hero-pair-h) - var(--hero-art-h));
+  }
+
+  .hero-bottom {
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .hero-cta {
+    width: auto;
+  }
+}
+
+/* ------------------------------------------------------------
    Preloader (used globally by components/Preloader.tsx)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+   ------------------------------------------------------------ */
 
 .hero-preloader,
 .site-preloader {
@@ -680,9 +748,9 @@ body::-webkit-scrollbar {
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ------------------------------------------------------------
    Reduced motion
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+   ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-preloader-word-inner,
@@ -723,7 +791,3 @@ body::-webkit-scrollbar {
     transition: none;
   }
 }
-
-
-
-

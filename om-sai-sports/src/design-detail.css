@@ -526,30 +526,43 @@
   .dp-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
 }
 @media (max-width: 640px){
-  .dp-page{padding:96px 0 56px;}
-  .dp-shell{width:min(100% - 32px, 1360px);}
-  .dp-topbar{flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:20px;margin-bottom:20px;}
+  .dp-page{padding:92px 0 52px;}
+  .dp-shell{width:min(100% - 28px, 1360px);}
+  .dp-topbar{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:18px;margin-bottom:18px;}
   .dp-topbar-right{justify-content:flex-start;}
-  .dp-visual-stage{min-height:56svh;}
-  .dp-visual-img{height:48svh;}
-  .dp-visual-meta{left:12px;right:12px;bottom:12px;}
-  .dp-title{flex-direction:column;gap:10px;}
+  .dp-back{font-size:.66rem;gap:10px;}
+  .dp-back-icon{width:34px;height:34px;}
+  .dp-visual-stage{min-height:auto;}
+  .dp-visual-frame{padding:14px;}
+  .dp-visual-img{height:auto;max-height:min(58svh, 480px);max-width:100%;}
+  .dp-visual-meta{left:10px;right:10px;bottom:10px;gap:8px;}
+  .dp-visual-meta-left,.dp-visual-meta-right{padding:7px 10px;font-size:.54rem;letter-spacing:.08em;}
+  .dp-visual-controls{gap:10px;}
+  .dp-toggle-btn{padding:10px 14px;min-height:38px;}
+  .dp-title{flex-direction:column;gap:8px;}
+  .dp-title-main{font-size:clamp(2rem, 10.5vw, 3.4rem);line-height:.94;}
   .dp-title-number{padding-top:0;}
-  .dp-spec-grid{grid-template-columns:1fr 1fr;}
-  .dp-actions{flex-direction:column;align-items:stretch;}
-  .dp-btn{justify-content:center;width:100%;}
+  .dp-lead{font-size:.94rem;line-height:1.7;margin-top:18px;max-width:none;}
+  .dp-chips{margin-top:20px;gap:8px;}
+  .dp-spec-grid{grid-template-columns:1fr 1fr;margin-top:24px;}
+  .dp-spec{padding:14px 12px 14px 0;}
+  .dp-actions{flex-direction:column;align-items:stretch;margin-top:24px;}
+  .dp-btn{justify-content:center;width:100%;min-height:48px;}
   .dp-related-head{flex-direction:column;align-items:flex-start;}
-  .dp-related-grid{grid-template-columns:1fr;}
+  .dp-related-grid{grid-template-columns:1fr;gap:18px;}
   .dp-related-media{aspect-ratio:4/4.4;}
 }
 @media (max-width: 420px){
+  .dp-shell{width:min(100% - 24px, 1360px);}
+  .dp-visual-img{max-height:min(52svh, 420px);}
   .dp-spec-grid{grid-template-columns:1fr;}
+  .dp-spec{padding:14px 0;}
   .dp-spec:nth-child(odd){border-right:0;padding-right:0;}
   .dp-spec:nth-child(even){padding-left:0;}
   .dp-spec:nth-last-child(2){border-bottom:1px solid var(--line);}
   .dp-visual-controls{flex-direction:column;align-items:stretch;}
   .dp-toggle{width:100%;}
-  .dp-toggle-btn{flex:1;}
+  .dp-toggle-btn{flex:1;justify-content:center;}
   .dp-3d-btn{justify-content:center;width:100%;}
 }
 
@@ -588,3 +601,35 @@
   to{opacity:1;transform:translateY(0);}
 }
 
+/* Skeleton loading */
+.dp-skel {
+  background: linear-gradient(90deg, rgba(247,241,233,0.06) 25%, rgba(247,241,233,0.12) 37%, rgba(247,241,233,0.06) 63%);
+  background-size: 400% 100%;
+  animation: dp-shimmer 1.2s ease-in-out infinite;
+  border-radius: 6px;
+}
+.dp-skel-back { width: 140px; height: 16px; }
+.dp-skel-pill { width: 96px; height: 34px; border-radius: 999px; }
+.dp-skel-stage { display: flex; align-items: center; justify-content: center; }
+.dp-skel-image { width: min(78%, 420px); height: min(60vh, 620px); border-radius: 10px; }
+.dp-skel-kicker { width: 110px; height: 12px; margin-bottom: 18px; }
+.dp-skel-title { width: min(420px, 90%); height: 44px; margin-bottom: 12px; }
+.dp-skel-title-short { width: min(260px, 60%); height: 44px; margin-bottom: 24px; }
+.dp-skel-line { width: 100%; height: 14px; margin-bottom: 10px; }
+.dp-skel-line-short { width: 68%; margin-bottom: 22px; }
+.dp-skel-chips { display: flex; gap: 10px; margin: 18px 0 24px; flex-wrap: wrap; }
+.dp-skel-chip { width: 84px; height: 32px; border-radius: 999px; }
+.dp-skel-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.dp-skel-spec { height: 72px; border-radius: 8px; }
+.dp-skel-btn { width: 240px; height: 52px; border-radius: 999px; }
+
+@keyframes dp-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+@media (max-width: 700px) {
+  .dp-skel-image { width: 86%; height: 52vh; }
+  .dp-skel-title, .dp-skel-title-short { height: 34px; }
+  .dp-skel-btn { width: 100%; }
+}
