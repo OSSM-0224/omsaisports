@@ -251,7 +251,7 @@ export default function Navbar() {
           <a className="brand-lockup" href={isHome ? "#top" : "/"} aria-label="OM SAI SPORTS - back to home" data-cursor="HOME">
             <img
               className="brand-mark"
-              src="/brand/oss-shield-sm.png"
+              src="/brand/oss-shield-sm.webp"
               width="96"
               height="120"
               alt=""
@@ -344,7 +344,7 @@ export default function Navbar() {
             >
               <img
                 className="brand-mark brand-mark--menu"
-                src="/brand/oss-shield-sm.png"
+                src="/brand/oss-shield-sm.webp"
                 width="96"
                 height="120"
                 alt=""

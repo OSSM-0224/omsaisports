@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/HeroSectionbackgrounImage.png",
+        url: "/HeroSectionbackgrounImage.webp",
         alt: "OM SAI SPORTS custom jersey collection",
       },
     ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${title} - ${SITE_NAME}`,
     description,
-    images: ["/HeroSectionbackgrounImage.png"],
+    images: ["/HeroSectionbackgrounImage.webp"],
   },
 };
 
@@ -48,8 +48,8 @@ const profileJsonLd = {
     "@type": "Organization",
     name: BRAND.name,
     url: SITE_URL,
-    logo: absoluteUrl("/brand/oss-shield.png"),
-    image: absoluteUrl("/HeroSectionbackgrounImage.png"),
+    logo: absoluteUrl("/brand/oss-shield.webp"),
+    image: absoluteUrl("/HeroSectionbackgrounImage.webp"),
     email: BRAND.email,
     telephone: BRAND.phoneDisplay,
     foundingDate: String(BRAND.foundedYear),

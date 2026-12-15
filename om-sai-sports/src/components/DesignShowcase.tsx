@@ -60,29 +60,29 @@ const SCHOOL_FILTERS: { key: SchoolKey; label: string }[] = [
 const SCHOOL_NAMES = ["sahs", "slhs", "nhps", "bvpt", "ryan", "xavier", "st. xavier", "st xavier"];
 
 const SCHOOL_LOGOS: { name: string; src: string }[] = [
-  { name: "Ryan International", src: "/school/Ryan%20International.png" },
-  { name: "NHPS", src: "/school/nhps.png" },
-  { name: "Bharti Vidyapeeth", src: "/school/Bharti%20Vidyapeth.png" },
-  { name: "St. Xavier's", src: "/school/st.xaivers.png" },
-  { name: "St. Lawrence High School", src: "/school/St%20Lawerence.png" },
-  { name: "St. Mary High School", src: "/school/St%20Mary%20High%20School.png" },
-  { name: "St. Mary Vashi", src: "/school/ST%20Mary%20Vashi.png" },
-  { name: "Hiranandani Trust School", src: "/school/Hiranandani%20Trust%20School.png" },
-  { name: "Reliance Foundation School", src: "/school/Reliance%20foundation%20school.png" },
-  { name: "CJM Kharghar", src: "/school/CJM%20Kharghar.png" },
-  { name: "Empyrean School", src: "/school/Empyrean%20School.png" },
-  { name: "Cygnet School", src: "/school/Cygnet%20School.png" },
-  { name: "Vishwajot High School", src: "/school/Vishwajot.png" },
-  { name: "Saraswati College", src: "/school/Saraswati%20college.png" },
-  { name: "SNG International School", src: "/school/sng%20international.png" },
-  { name: "MNR Schools", src: "/school/MNR-Schools-logo-horizontal.png" },
-  { name: "NCRD Sterling", src: "/school/NCRD.png" },
-  { name: "Uran Education Society", src: "/school/Uran%20Education%20Society.png" },
-  { name: "CCHS", src: "/school/CCHS.png" },
-  { name: "Narayan Group", src: "/school/narayan%20group.png" },
-  { name: "Palamuru University", src: "/school/PALAMURU%20UNIVERSITY.png" },
-  { name: "AKTC", src: "/school/AKTC.png" },
-  { name: "Global School Sport", src: "/school/Global%20School%20Sport.png" },
+  { name: "Ryan International", src: "/school/Ryan%20International.webp" },
+  { name: "NHPS", src: "/school/nhps.webp" },
+  { name: "Bharti Vidyapeeth", src: "/school/Bharti%20Vidyapeth.webp" },
+  { name: "St. Xavier's", src: "/school/st.xaivers.webp" },
+  { name: "St. Lawrence High School", src: "/school/St%20Lawerence.webp" },
+  { name: "St. Mary High School", src: "/school/St%20Mary%20High%20School.webp" },
+  { name: "St. Mary Vashi", src: "/school/ST%20Mary%20Vashi.webp" },
+  { name: "Hiranandani Trust School", src: "/school/Hiranandani%20Trust%20School.webp" },
+  { name: "Reliance Foundation School", src: "/school/Reliance%20foundation%20school.webp" },
+  { name: "CJM Kharghar", src: "/school/CJM%20Kharghar.webp" },
+  { name: "Empyrean School", src: "/school/Empyrean%20School.webp" },
+  { name: "Cygnet School", src: "/school/Cygnet%20School.webp" },
+  { name: "Vishwajot High School", src: "/school/Vishwajot.webp" },
+  { name: "Saraswati College", src: "/school/Saraswati%20college.webp" },
+  { name: "SNG International School", src: "/school/sng%20international.webp" },
+  { name: "MNR Schools", src: "/school/MNR-Schools-logo-horizontal.webp" },
+  { name: "NCRD Sterling", src: "/school/NCRD.webp" },
+  { name: "Uran Education Society", src: "/school/Uran%20Education%20Society.webp" },
+  { name: "CCHS", src: "/school/CCHS.webp" },
+  { name: "Narayan Group", src: "/school/narayan%20group.webp" },
+  { name: "Palamuru University", src: "/school/PALAMURU%20UNIVERSITY.webp" },
+  { name: "AKTC", src: "/school/AKTC.webp" },
+  { name: "Global School Sport", src: "/school/Global%20School%20Sport.webp" },
 ];
 
 function SchoolLogoMarquee() {
@@ -336,7 +336,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
       <header className="site-head" role="banner">
         <div className="glass-pill">
           <Link className="brand-lockup" href="/" aria-label="OM SAI SPORTS home">
-            <img className="brand-mark" src="/brand/oss-shield-sm.png" width="96" height="120" alt="" draggable="false" />
+            <img className="brand-mark" src="/brand/oss-shield-sm.webp" width="96" height="120" alt="" draggable="false" />
             <span className="brand-words">
               <span className="brand-name">
                 OM SAI <em>SPORTS.</em>

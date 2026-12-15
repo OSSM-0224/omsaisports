@@ -65,7 +65,7 @@ export async function GET(request: Request) {
     ? `Made for ${design.madeFor}`
     : "Custom Jersey Design";
   const image = toAbsolute(
-    design?.image || "/HeroSectionbackgrounImage.png",
+    design?.image || "/HeroSectionbackgrounImage.webp",
     base,
   );
   const number = design?.jerseyNumber || "OSS";

@@ -14,6 +14,7 @@ import {
   Save,
   Shirt,
   Trash2,
+  Type,
   Upload,
 } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "../../lib/supabase";
@@ -274,13 +275,17 @@ export default function JerseyUpload() {
       <div className="admin-shell-inner">
         <div className="admin-topbar">
           <a className="admin-brandmark" href="/" aria-label="OM SAI SPORTS home">
-            <img src="/brand/oss-shield.png" alt="" width="280" height="349" />
+            <img src="/brand/oss-shield.webp" alt="" width="280" height="349" />
             <span className="admin-brandmark-meta">
               <span className="admin-brandmark-name">OM SAI SPORTS</span>
               <span className="admin-brandmark-sub">Catalog control room</span>
             </span>
           </a>
           <div className="admin-topbar-actions">
+            <a className="admin-btn admin-btn-ghost" href="/admin/hero-text">
+              <Type size={16} />
+              Hero text
+            </a>
             <button
               className="admin-btn admin-btn-ghost"
               onClick={() => {

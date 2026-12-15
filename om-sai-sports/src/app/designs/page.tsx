@@ -93,13 +93,13 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
       url: "/designs",
       title: `${DEFAULT_TITLE} - ${SITE_NAME}`,
       description: DEFAULT_DESCRIPTION,
-      images: [{ url: "/HeroSectionbackgrounImage.png", alt: "OM SAI SPORTS custom jersey design archive" }],
+      images: [{ url: "/HeroSectionbackgrounImage.webp", alt: "OM SAI SPORTS custom jersey design archive" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${DEFAULT_TITLE} - ${SITE_NAME}`,
       description: DEFAULT_DESCRIPTION,
-      images: ["/HeroSectionbackgrounImage.png"],
+      images: ["/HeroSectionbackgrounImage.webp"],
     },
     robots: { index: true, follow: true },
   };

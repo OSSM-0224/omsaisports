@@ -6,6 +6,12 @@ import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 import { HeroBackground } from "./HeroBackground";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
 import type { SiteSettings } from "../../lib/siteSettings";
+import {
+  DEFAULT_HERO_MOBILE_TEXT,
+  getHeroMobileText,
+  heroMobileTextVars,
+} from "../../lib/heroMobileText";
+import type { HeroMobileText } from "../../lib/heroMobileText";
 import { useTheme } from "../../components/theme/ThemeProvider";
 
 /* ── Liquid sculpture tweaks ─────────────────────────────────────────
@@ -28,13 +34,16 @@ const SCULPTURE_TWEAKS = {
 
 const PRELOADER_MS = 1400;
 const STORAGE_KEY = "oss-preloader-seen";
-const WORDS = ["WEAR", "YOUR", "PRIDE"] as const;
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const { theme } = useTheme();
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
+  const [mobileText, setMobileText] = useState<HeroMobileText>(
+    DEFAULT_HERO_MOBILE_TEXT,
+  );
+  const [isMobile, setIsMobile] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -44,9 +53,22 @@ export default function Hero() {
         if (active) setSettings(next);
       })
       .catch(() => {});
+    getHeroMobileText()
+      .then((next) => {
+        if (active) setMobileText(next);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 699px)");
+    const sync = () => setIsMobile(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -68,18 +90,23 @@ export default function Hero() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  const words = isMobile ? mobileText.mobileWords : mobileText.words;
+  const headline = isMobile ? mobileText.headlineMobile : mobileText.headline;
+  const subtext = isMobile ? mobileText.subtextMobile : mobileText.subtext;
+
   return (
     <section
       id="top"
       ref={heroRef}
       className={`hero${ready ? " is-ready" : ""}`}
+      style={heroMobileTextVars(mobileText)}
     >
       <HeroBackground settings={settings} appearance={theme} />
 
       <div className="hero-stage">
         <div className="hero-word" aria-hidden="true">
-          {WORDS.map((word, wordIndex) => (
-            <span className="hero-word-line" key={word}>
+          {words.map((word, wordIndex) => (
+            <span className="hero-word-line" key={`${wordIndex}-${word}`}>
               {word.split("").map((char, charIndex) => (
                 <span
                   className="hero-word-char"
@@ -100,10 +127,10 @@ export default function Hero() {
         <div className="hero-art">
           <span className="hero-contact-shadow" aria-hidden="true" />
           <SculptureHero
-            src="/HeroSectionbackgrounImage.png"
-            darkSrc="/HeroSectionbackgrounImage.png"
-            mobileSrc="/HeroSectionbackgrounImage.png"
-            mobileDarkSrc="/HeroSectionbackgrounImage.png"
+            src="/HeroSectionbackgrounImage.webp"
+            darkSrc="/HeroSectionbackgrounImage.webp"
+            mobileSrc="/HeroSectionbackgrounImage.webp"
+            mobileDarkSrc="/HeroSectionbackgrounImage.webp"
             imageAlt="OM SAI SPORTS custom jersey collection — six jersey designs"
             theme={theme}
             background={theme === "dark" ? "#0C0C0D" : "#F2ECE2"}
@@ -147,13 +174,8 @@ export default function Hero() {
 
       <div className="hero-bottom">
         <div className="hero-bottom-copy">
-          <h1 className="hero-bottom-title">
-            We dress the team behind the victory.
-          </h1>
-          <p className="hero-bottom-sub">
-            Custom jerseys for schools, colleges and clubs across Navi Mumbai,
-            made since 2000.
-          </p>
+          <h1 className="hero-bottom-title">{headline}</h1>
+          <p className="hero-bottom-sub">{subtext}</p>
         </div>
 
         <div className="hero-bottom-actions">

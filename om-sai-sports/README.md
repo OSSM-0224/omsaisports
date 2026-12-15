@@ -92,7 +92,8 @@ Brand fallbacks live in `src/lib/config.ts` if an environment value is missing.
 | `/design/<id>`            | SSG + ISR, per-design metadata                |
 | `/tap`                    | NFC business card, server metadata + JSON-LD  |
 | `/admin`                  | Redirects to `/admin/jersey-upload`           |
-| `/admin/jersey-upload`    | Admin login + dashboard, `noindex`            |
+| `/admin/jersey-upload`    | Admin login + jersey dashboard, `noindex`     |
+| `/admin/hero-text`        | Admin widgets for mobile hero text, `noindex` |
 | `/api/og/design?id=<id>`  | Generated Open Graph image                    |
 | `/api/admin/session`      | Admin sign-in / sign-out cookie endpoint      |
 | `/sitemap.xml`            | Generated sitemap                             |
@@ -138,6 +139,7 @@ Runtime jersey models live in `public/models/` (GLB). They are large (tens of MB
 2. Open `/admin/jersey-upload`.
 3. Sign in. The form calls `/api/admin/session`, which validates credentials with Supabase `signInWithPassword` and sets an `httpOnly` `oss_admin` cookie for 8 hours. The client also keeps a Supabase session for row-level-security-protected writes.
 4. From the dashboard you can add, edit and delete jersey designs, upload thumbnail/full images to Cloudinary and preview the result live.
+5. Open **Hero text** from the top bar (or `/admin/hero-text`) to adjust the mobile headline, subtitle, giant word, size, spacing, alignment and position. The phone preview updates live; drag its orange handle to reposition the copy. Save persists the values in Supabase, so the live site picks them up on every load.
 
 `src/middleware.ts` redirects `/admin` to `/admin/jersey-upload` and sends signed-out visitors to the login screen.
 
@@ -146,16 +148,17 @@ Runtime jersey models live in `public/models/` (GLB). They are large (tens of MB
 ## Supabase setup
 
 1. Create a Supabase project.
-2. In the SQL Editor, run both:
+2. In the SQL Editor, run all three:
    - `supabase/schema.sql` - legacy `designs` table plus the single-row `site_settings` table.
    - `supabase/jersey_designs.sql` - the active archive table used by `/designs`, the 3D viewer and the admin.
+   - `supabase/hero_mobile_text.sql` - adds `site_settings.hero_mobile_text` for the hero-text widgets (safe to rerun; existing installs need this one).
 3. Replace `YOUR_ADMIN_EMAIL@example.com` in `schema.sql` with the real admin email. For `jersey_designs.sql`, replace `for insert/update/delete to authenticated` policies with email-scoped checks before launch.
 4. Create the admin user under **Authentication > Users**. Disable public signups after creating it.
 5. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env`.
 
 Public visitors can read designs. Never expose a Supabase service-role key in this frontend.
 
-Optional hero background data lives in `site_settings` (`hero_video_url`, `hero_poster_url`, `hero_use_video`). There is no hero settings UI in the current admin, so edit the row directly in the Supabase table editor. When the table is missing, video is off, or the URL is empty, the hero uses its built-in shader and `/hero-poster.svg`.
+Optional hero background data lives in `site_settings` (`hero_video_url`, `hero_poster_url`, `hero_use_video`). Edit those directly in the Supabase table editor; when the table is missing, video is off, or the URL is empty, the hero uses its built-in shader and `/hero-poster.svg`. Mobile hero text is managed from `/admin/hero-text` and stored in `site_settings.hero_mobile_text` as JSONB — no code edits or redeploys are needed after saving.
 
 ## Cloudinary setup
 

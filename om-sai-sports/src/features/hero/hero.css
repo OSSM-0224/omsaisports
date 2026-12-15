@@ -113,10 +113,13 @@ body::-webkit-scrollbar {
   position: absolute;
   /* Bottom-anchored by default, but never leave a huge void under the header
      on tall phones: cap the top gap so the word lifts up instead. */
-  top: clamp(
-    0px,
-    calc(100cqh - var(--hero-pair-h)),
-    clamp(10px, 3cqh, 28px)
+  top: calc(
+    clamp(
+        0px,
+        calc(100cqh - var(--hero-pair-h)),
+        clamp(10px, 3cqh, 28px)
+      ) +
+      var(--hero-mt-word-y, 0px)
   );
   left: 0;
   right: 0;
@@ -487,15 +490,53 @@ body::-webkit-scrollbar {
     --hero-pad: 5vw;
   }
 
+  /* Admin-controlled mobile text sizing. Values arrive as inline CSS vars
+     on .hero from Hero.tsx; the fallbacks keep the shipped look untouched. */
+  .hero-word,
+  .hero-art {
+    --hero-word-size: min(
+      calc(var(--hero-mt-word-size, 17.5) * 1cqw),
+      calc(var(--hero-mt-word-max, 24) * 1cqh)
+    );
+  }
+
+  .hero-word {
+    letter-spacing: var(--hero-mt-word-ls, 0.7px);
+  }
+
   .hero-bottom {
     gap: 18px;
     padding-top: 18px;
     padding-bottom: 24px;
   }
 
+  .hero-bottom-copy {
+    transform: translate(
+      var(--hero-mt-copy-x, 0px),
+      var(--hero-mt-copy-y, 0px)
+    );
+  }
+
   .hero .hero-bottom-title {
-    margin-bottom: 8px;
-    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    margin-bottom: var(--hero-mt-copy-gap, 8px);
+    font-size: var(--hero-mt-title-size, clamp(1.4rem, 6vw, 1.9rem));
+    font-weight: var(--hero-mt-title-weight, 800);
+    line-height: var(--hero-mt-title-lh, 1.05);
+    letter-spacing: var(--hero-mt-title-ls, -0.02em);
+    text-align: var(--hero-mt-title-align, left);
+    color: var(--hero-mt-title-color, var(--ink));
+  }
+
+  .hero-bottom-sub {
+    max-width: var(--hero-mt-copy-width, 100%);
+    font-size: var(--hero-mt-sub-size, clamp(0.85rem, 0.95vw, 0.98rem));
+    line-height: var(--hero-mt-sub-lh, 1.55);
+    letter-spacing: var(--hero-mt-sub-ls, 0);
+    text-align: var(--hero-mt-sub-align, left);
+    color: var(
+      --hero-mt-sub-color,
+      color-mix(in srgb, var(--ink) 70%, transparent)
+    );
   }
 
   .hero-bottom-actions {

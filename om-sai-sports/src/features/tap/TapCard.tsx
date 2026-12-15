@@ -161,7 +161,7 @@ export default function TapCard() {
               <div className="tap-brand">
                 <span className="tap-brand__mark">
                   <img
-                    src="/brand/oss-shield-sm.png"
+                    src="/brand/oss-shield-sm.webp"
                     alt=""
                     width={24}
                     height={30}
@@ -181,7 +181,7 @@ export default function TapCard() {
                 <span className="tap-emblem__orbit" />
                 <span className="tap-emblem__disc">
                   <img
-                    src="/brand/oss-shield-sm.png"
+                    src="/brand/oss-shield-sm.webp"
                     alt=""
                     width={44}
                     height={55}

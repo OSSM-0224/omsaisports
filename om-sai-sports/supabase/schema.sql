@@ -31,6 +31,7 @@ create table if not exists public.site_settings (
   hero_video_url text not null default '',
   hero_poster_url text not null default '/hero-poster.svg',
   hero_use_video boolean not null default false,
+  hero_mobile_text jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;

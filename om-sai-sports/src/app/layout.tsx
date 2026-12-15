@@ -16,7 +16,7 @@ import "../design-detail.css";
 import "../features/tap/tap.css";
 import "../features/hero/hero.css";
 
-const ogImage = "/HeroSectionbackgrounImage.png";
+const ogImage = "/HeroSectionbackgrounImage.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -96,7 +96,7 @@ const localBusinessJsonLd = {
   "@id": absoluteUrl("/#business"),
   name: SITE_NAME,
   url: SITE_URL,
-  image: absoluteUrl("/brand/oss-shield.png"),
+  image: absoluteUrl("/brand/oss-shield.webp"),
   description: SITE_DESCRIPTION,
   foundingDate: String(BRAND.foundedYear),
   founder: {
@@ -148,7 +148,7 @@ export default function RootLayout({
               <img
                 className="cursor__image cursor__sleeve cursor__sleeve--left"
                 id="cursor-sleeve-left"
-                src="/cursor/jersey-sleeve-left.png"
+                src="/cursor/jersey-sleeve-left.webp"
                 width="400"
                 height="375"
                 alt=""
@@ -157,7 +157,7 @@ export default function RootLayout({
               <img
                 className="cursor__image cursor__sleeve cursor__sleeve--right"
                 id="cursor-sleeve-right"
-                src="/cursor/jersey-sleeve-right.png"
+                src="/cursor/jersey-sleeve-right.webp"
                 width="400"
                 height="375"
                 alt=""
@@ -166,7 +166,7 @@ export default function RootLayout({
               <img
                 className="cursor__image cursor__body"
                 id="cursor-image"
-                src="/cursor/jersey-body.png"
+                src="/cursor/jersey-body.webp"
                 width="400"
                 height="375"
                 alt=""
@@ -174,7 +174,7 @@ export default function RootLayout({
               />
               <span className="cursor__crest" id="cursor-crest" aria-hidden="true">
                 <img
-                  src="/brand/oss-shield.png"
+                  src="/brand/oss-shield.webp"
                   width="280"
                   height="349"
                   alt=""
