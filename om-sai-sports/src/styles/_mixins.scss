@@ -1,0 +1,33 @@
+@use "sass:map";
+
+$breakpoints: (
+  xl: 1100px,
+  lg: 900px,
+  md: 700px,
+  sm: 600px,
+  xs: 420px,
+);
+
+@mixin down($key) {
+  @media (max-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin light {
+  :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) & {
+    @content;
+  }
+}

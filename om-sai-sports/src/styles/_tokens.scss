@@ -1,0 +1,50 @@
+@use "sass:color";
+@use "sass:map";
+
+$themes: (
+  dark: (
+    bg: #0c0c0d,
+    surface: #121112,
+    surface-2: #181513,
+    surface-inset: #141211,
+    ink: #f7f1e9,
+    text-soft: #d0c8bf,
+    text-dim: #8f8880,
+    muted: #a9a29b,
+    accent: #ff5a00,
+    accent-hover: #ff6a1a,
+    accent-ink: #0c0c0d,
+    line: rgba(247, 241, 233, 0.14),
+    shadow: rgba(0, 0, 0, 0.6),
+  ),
+  light: (
+    bg: #f6f5f1,
+    surface: #eceae5,
+    surface-2: #e2e0db,
+    surface-inset: #f3f2ee,
+    ink: #161412,
+    text-soft: #3d3935,
+    text-dim: #625d56,
+    muted: #625d56,
+    accent: #e14b00,
+    accent-hover: #f05a0e,
+    accent-ink: #0c0c0d,
+    line: rgba(22, 20, 18, 0.14),
+    shadow: rgba(22, 20, 18, 0.28),
+  ),
+);
+
+$channel-keys: (bg, surface, ink, accent, muted);
+
+@mixin emit-theme($name) {
+  $t: map.get($themes, $name);
+  @each $key, $value in $t {
+    --#{$key}: #{$value};
+  }
+  @each $key in $channel-keys {
+    $c: map.get($t, $key);
+    --#{$key}-rgb: #{color.channel($c, "red", $space: rgb)} #{color.channel($c, "green", $space: rgb)} #{color.channel($c, "blue", $space: rgb)};
+  }
+  --fg: var(--ink);
+  --thread: var(--accent);
+}

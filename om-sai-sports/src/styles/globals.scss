@@ -1,0 +1,34 @@
+@use "tokens" as t;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-theme="dark"],
+.stitch-overlay[data-theme="dark"] {
+  @include t.emit-theme(dark);
+  color-scheme: dark;
+}
+
+:root {
+  font-family: "Outfit", "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+html[data-theme="light"],
+.stitch-overlay[data-theme="light"] {
+  @include t.emit-theme(light);
+  color-scheme: light;
+  background: var(--bg);
+  scrollbar-color: #c8c3bb var(--bg);
+}
+
+.stitch-overlay[data-theme="dark"] {
+  background: var(--bg);
+  color: var(--ink);
+}
