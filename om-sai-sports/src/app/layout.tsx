@@ -6,15 +6,16 @@ import Preloader from "@/components/Preloader";
 import { BRAND } from "@/lib/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
-import "../styles.css";
-import "../night-atelier.css";
-import "../topstitch.css";
-import "../design-showcase.css";
-import "../components/design-card.css";
-import "../components/design-viewer/viewer.css";
-import "../design-detail.css";
-import "../features/tap/tap.css";
-import "../features/hero/hero.css";
+import "../styles/globals.scss";
+import "../styles.scss";
+import "../night-atelier.scss";
+import "../topstitch.scss";
+import "../design-showcase.scss";
+import "../components/design-card.scss";
+import "../components/design-viewer/viewer.scss";
+import "../design-detail.scss";
+import "../features/tap/tap.scss";
+import "../features/hero/hero.scss";
 
 const ogImage = "/HeroSectionbackgrounImage.webp";
 
