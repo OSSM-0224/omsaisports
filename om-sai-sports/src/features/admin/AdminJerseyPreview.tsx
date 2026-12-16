@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useMemo, useRef } from "react";
-import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
+import { Suspense, memo, useEffect, useMemo, useRef } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import TemplateJersey from "../../components/TemplateJersey";
 import type { JerseyDesign } from "../../lib/designs";
 import type { SpinState } from "../../lib/spin";
@@ -24,15 +24,24 @@ function Loading() {
   );
 }
 
-export default function AdminJerseyPreview({
+// Renders once when props change (frameloop="demand"), not every frame.
+function InvalidateOnChange({ deps }: { deps: unknown[] }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    invalidate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return null;
+}
+
+function AdminJerseyPreview({
   imageUrl,
   model = "collar",
   collarColor = "#ffffff",
   sleeveColor = "#ffffff",
   title = "Preview",
 }: Props) {
-  // Keep the model static and let OrbitControls own interaction/rotation so
-  // the camera and model never fight each other.
+  // Static refs: no model auto-spin fighting controls (main lag/jank source).
   const spinRef = useRef<SpinState>({
     yaw: 0,
     pitch: 0,
@@ -61,13 +70,7 @@ export default function AdminJerseyPreview({
   if (!imageUrl) {
     return (
       <div className="admin-preview-empty" aria-label="No preview image">
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M16 6l2 1 3 5-3 2-1-1v7H7v-7l-1 1-3-2 3-5 2-1 2 1h6l2-1Z"
             stroke="currentColor"
@@ -84,14 +87,15 @@ export default function AdminJerseyPreview({
     <div className="admin-preview-canvas" aria-label="3D jersey preview">
       <Canvas
         camera={{ position: [0, 0.25, 7.2], fov: 32, near: 0.1, far: 30 }}
-        dpr={[1, 1.75]}
+        dpr={[1, 1.25]}
+        frameloop="demand"
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
-        <ambientLight intensity={0.72} />
-        <directionalLight position={[3.5, 4.5, 5]} intensity={1.25} color="#fff7f0" />
-        <directionalLight position={[-4, 2.5, -3.5]} intensity={0.75} color="#ffe1cc" />
+        <InvalidateOnChange deps={[imageUrl, model, collarColor, sleeveColor, title]} />
+        <ambientLight intensity={0.8} />
+        <directionalLight position={[3.5, 4.5, 5]} intensity={1.2} color="#fff7f0" />
+        <directionalLight position={[-4, 2.5, -3.5]} intensity={0.65} color="#ffe1cc" />
         <Suspense fallback={<Loading />}>
-          <Environment preset="city" />
           <TemplateJersey
             design={design}
             start
@@ -103,20 +107,13 @@ export default function AdminJerseyPreview({
             baseY={-0.12}
             onLoaded={() => {}}
           />
-          <ContactShadows
-            position={[0, -1.55, 0]}
-            opacity={0.28}
-            scale={7}
-            blur={2.4}
-            far={3.2}
-          />
         </Suspense>
         <OrbitControls
           makeDefault
           enablePan={false}
           enableZoom={false}
-          autoRotate
-          autoRotateSpeed={0.9}
+          enableDamping
+          dampingFactor={0.08}
           minPolarAngle={Math.PI / 2.35}
           maxPolarAngle={Math.PI / 1.85}
           target={[0, 0.1, 0]}
@@ -125,3 +122,5 @@ export default function AdminJerseyPreview({
     </div>
   );
 }
+
+export default memo(AdminJerseyPreview);
