@@ -274,7 +274,7 @@ export default function JerseyUpload() {
       <div className="admin-shell-inner">
         <div className="admin-topbar">
           <a className="admin-brandmark" href="/" aria-label="OM SAI SPORTS home">
-            <img src="/brand/oss-shield.png" alt="" width="280" height="349" />
+            <img src="/brand/oss-shield-sm.webp" alt="" width="96" height="120" />
             <span className="admin-brandmark-meta">
               <span className="admin-brandmark-name">OM SAI SPORTS</span>
               <span className="admin-brandmark-sub">Catalog control room</span>

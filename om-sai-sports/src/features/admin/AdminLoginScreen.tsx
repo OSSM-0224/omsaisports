@@ -104,7 +104,7 @@ export default function AdminLoginScreen({
           <section className="oss-tile oss-tile-brand">
             <div className="oss-login-card-top">
               <a className="oss-login-logo" href="/" aria-label="OM SAI SPORTS home">
-                <img src="/brand/oss-logo-full.png" alt="OM SAI SPORTS" width="760" height="453" />
+                <img src="/brand/oss-logo-full.webp" alt="OM SAI SPORTS" width="1200" height="715" />
               </a>
               <span className="oss-login-badge">Staff only</span>
             </div>
