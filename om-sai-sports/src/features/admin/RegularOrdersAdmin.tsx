@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, LogOut, RefreshCw } from "lucide-react";
+import { Bell, LogOut, RefreshCw, Shirt } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
@@ -174,9 +174,18 @@ function OrdersScreen() {
               {orders.map((order) => (
                 <article className="admin-card" key={order.id}>
                   <div className="admin-card-head">
-                    <div>
-                      <h3 className="admin-card-title">{order.customer?.name || "Customer"}</h3>
-                      <p className="admin-card-sub">{order.jersey?.name || "Jersey"} • {fmtDate(order.created_at)}</p>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <div className="admin-order-jersey-thumb">
+                        {order.jersey?.image_url ? (
+                          <img src={order.jersey.image_url} alt={order.jersey.name} loading="lazy" />
+                        ) : (
+                          <div className="admin-order-jersey-empty"><Shirt size={22} /></div>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="admin-card-title">{order.customer?.name || "Customer"}</h3>
+                        <p className="admin-card-sub">{order.jersey?.name || "Jersey"} • {fmtDate(order.created_at)}</p>
+                      </div>
                     </div>
                     <span className={`admin-badge ${statusClass(order.status)}`}>{order.status.replace("_", " ")}</span>
                   </div>
