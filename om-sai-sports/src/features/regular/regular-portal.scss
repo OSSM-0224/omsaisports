@@ -15,7 +15,7 @@
 
 .portal-topbar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
@@ -143,7 +143,7 @@
 .portal-card-head {
   display: flex;
   gap: 14px;
-  align-items: flex-start;
+  align-items: center;
   margin-bottom: 18px;
 }
 .portal-card-head h2 { margin: 0; font-size: 22px; }
@@ -191,7 +191,7 @@
 }
 .portal-jersey-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .portal-jersey-fallback { color: var(--muted); }
-.portal-jersey-meta { padding: 10px 4px 2px; display: grid; gap: 4px; }
+.portal-jersey-meta { padding: 10px 4px 2px; display: grid; gap: 4px; text-align: center; }
 .portal-jersey-meta strong { font-size: 15px; }
 .portal-jersey-meta span { font-size: 12px; color: var(--muted); }
 .portal-muted { color: var(--muted); margin: 0; }
@@ -200,7 +200,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  align-items: end;
+  align-items: center;
 }
 .portal-field { display: grid; gap: 8px; }
 .portal-field span { font-size: 13px; font-weight: 600; color: var(--muted); }
