@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Moon, Sun } from "lucide-react";
+import styles from "./ThemeToggle.module.scss";
 import { STITCH_LABELS } from "./theme";
 import { useTheme } from "./ThemeProvider";
 
@@ -23,7 +24,7 @@ export default function ThemeToggle({ floating = false }: { floating?: boolean }
     <button
       ref={ref}
       type="button"
-      className={`theme-toggle${floating ? " theme-toggle--floating" : ""}`}
+      className={`${styles.themeToggle}${floating ? ` ${styles.themeToggleFloating}` : ""}`}
       onClick={onClick}
       aria-label={`Switch to ${nextLabel} theme. Topstitch technique: ${STITCH_LABELS[technique]}`}
       title={`Topstitch · ${STITCH_LABELS[technique]}`}
