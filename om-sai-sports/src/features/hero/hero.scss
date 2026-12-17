@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    HERO — one giant word, one product collage, one bottom row.
    The word sits behind the artwork; the artwork covers its lower half.
    Geometry is derived from the stage size so nothing is ever clipped.
@@ -637,117 +637,38 @@ body::-webkit-scrollbar {
    Preloader (used globally by components/Preloader.tsx)
    ------------------------------------------------------------ */
 
-.hero-preloader,
-.site-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  color: var(--ink);
-  pointer-events: none;
-}
 
-.hero-preloader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 0 24px;
-}
 
-.hero-preloader-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35em;
-  margin: 0;
-  font-family: "Outfit", sans-serif;
-  font-size: clamp(2rem, 7vw, 5.5rem);
-  line-height: 0.92;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-}
 
-.hero-preloader-word {
-  display: block;
-  overflow: hidden;
-}
 
-.hero-preloader-word-inner {
-  display: block;
-  transform: translateY(110%);
-  animation: hero-preloader-rise 800ms var(--hero-ease) forwards;
-}
 
-.hero-preloader-word--accent .hero-preloader-word-inner {
-  color: var(--accent);
-  animation-delay: 120ms;
-}
 
-.hero-preloader-line {
-  width: min(320px, 72vw);
-  height: 2px;
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
-  overflow: hidden;
-  transform-origin: left center;
-}
 
-.hero-preloader-line-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: hero-preloader-line 1100ms
-    cubic-bezier(0.77, 0, 0.175, 1) 100ms forwards;
-}
 
-.hero-preloader.is-leaving,
-.site-preloader.is-leaving {
-  opacity: 0;
-  transition: opacity 600ms var(--hero-ease);
-}
 
-.hero-preloader.is-done {
-  display: none;
-}
 
-@keyframes hero-preloader-rise {
-  from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 
-@keyframes hero-preloader-line {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ------------------------------------------------------------
    Reduced motion
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-preloader-word-inner,
-  .hero-preloader-line-fill {
-    animation: none;
-    transform: none;
-  }
+  
 
-  .hero-preloader,
-  .site-preloader {
-    display: none;
-  }
+  
 
   .hero-word-char,
   .hero-art,

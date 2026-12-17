@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import styles from "./Preloader.module.scss";
 
 const PRELOADER_MS = 1400;
 const STORAGE_KEY = "oss-preloader-seen";
@@ -59,18 +60,18 @@ export default function Preloader() {
   if (!show || done) return null;
 
   return (
-    <div className={`site-preloader${leaving ? " is-leaving" : ""}`} aria-hidden="true">
-      <div className="hero-preloader-inner">
-        <p className="hero-preloader-brand">
-          <span className="hero-preloader-word">
-            <span className="hero-preloader-word-inner">OM SAI</span>
+    <div className={`${styles.sitePreloader}${leaving ? " is-leaving" : ""}`} aria-hidden="true">
+      <div className={styles.heroPreloaderInner}>
+        <p className={styles.heroPreloaderBrand}>
+          <span className={styles.heroPreloaderWord}>
+            <span className={styles.heroPreloaderWordInner}>OM SAI</span>
           </span>
-          <span className="hero-preloader-word hero-preloader-word--accent">
-            <span className="hero-preloader-word-inner">SPORTS</span>
+          <span className={`${styles.heroPreloaderWord} ${styles.heroPreloaderWordAccent}`}>
+            <span className={styles.heroPreloaderWordInner}>SPORTS</span>
           </span>
         </p>
-        <div className="hero-preloader-line">
-          <span className="hero-preloader-line-fill" />
+        <div className={styles.heroPreloaderLine}>
+          <span className={styles.heroPreloaderLineFill} />
         </div>
       </div>
     </div>
