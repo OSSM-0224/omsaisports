@@ -90,6 +90,15 @@ grant select, insert, update, delete on public.regular_order_players to authenti
 grant select, insert, update, delete on public.customer_balances to authenticated;
 grant select, insert, update, delete on public.admin_push_subscriptions to authenticated;
 
+-- Server API routes use the secret key (role: service_role) and bypass RLS.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.regular_customers to service_role;
+grant select, insert, update, delete on public.regular_customer_jerseys to service_role;
+grant select, insert, update, delete on public.regular_orders to service_role;
+grant select, insert, update, delete on public.regular_order_players to service_role;
+grant select, insert, update, delete on public.customer_balances to service_role;
+grant select, insert, update, delete on public.admin_push_subscriptions to service_role;
+
 drop policy if exists "Admin read regular_customers" on public.regular_customers;
 create policy "Admin read regular_customers" on public.regular_customers for select to authenticated using (true);
 drop policy if exists "Admin insert regular_customers" on public.regular_customers;
