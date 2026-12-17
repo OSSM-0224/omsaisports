@@ -22,12 +22,14 @@
     "next": "^16.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.7",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
+    "@types/web-push": "^3.6.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.1",
     "sass": "^1.109.0",
