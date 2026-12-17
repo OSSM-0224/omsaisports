@@ -23,6 +23,7 @@ import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "..
 import ThemeToggle from "../../components/theme/ThemeToggle";
 import AdminLoginScreen from "./AdminLoginScreen";
 import AdminJerseyPreview from "./AdminJerseyPreview";
+import AdminNav from "./AdminNav";
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
 
@@ -307,6 +308,7 @@ export default function JerseyUpload() {
             </button>
           </div>
         </div>
+        <AdminNav />
 
         <div className="admin-bento">
           <section className="admin-tile admin-tile-hero" aria-labelledby="admin-hero-title">
