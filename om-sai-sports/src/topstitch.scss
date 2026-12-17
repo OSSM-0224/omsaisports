@@ -204,23 +204,6 @@
   background: rgba(22, 20, 18, 0.02);
 }
 
-/* Loading placeholders follow the same surface. */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-card{
-  border-color: var(--line);
-  background: #f8f7f4;
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-media{
-  background:
-    linear-gradient(100deg, transparent 20%, rgba(22, 20, 18, 0.06) 44%, transparent 68%),
-    radial-gradient(120% 80% at 50% 28%, rgba(225, 75, 0, 0.1), #eceae5 72%);
-  background-size: 220% 100%, 100% 100%;
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-line{
-  background: rgba(22, 20, 18, 0.08);
-}
-
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .timeline{
   color: var(--muted);
 }
@@ -307,75 +290,5 @@
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-track{
   border-top-color: rgba(22, 20, 18, 0.22);
-}
-
-/* Archive (DesignShowcase) surfaces */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-site .button-outline{
-  border-color: rgba(22, 20, 18, 0.24);
-  background: rgba(22, 20, 18, 0.04);
-  color: var(--ink);
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-site .button-outline:hover{
-  border-color: var(--accent);
-  background: rgba(225, 75, 0, 0.1);
-  color: var(--ink);
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-skeleton-card{
-  background: linear-gradient(
-      100deg,
-      transparent 20%,
-      rgba(22, 20, 18, 0.06) 44%,
-      transparent 68%
-    ),
-    radial-gradient(
-      120% 80% at 50% 28%,
-      rgba(225, 75, 0, 0.14),
-      #e5e3de 72%
-    );
-  background-size: 220% 100%, 100% 100%;
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-state{
-  background: linear-gradient(
-    135deg,
-    rgba(22, 20, 18, 0.035),
-    rgba(22, 20, 18, 0.01)
-  );
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-order-band{
-  background: radial-gradient(
-      70% 120% at 100% 0%,
-      rgba(225, 75, 0, 0.14),
-      transparent 65%
-    ),
-    #eceae5;
-}
-
-/* The archive preview modal stays dark on purpose; the full 3D stage follows the theme. */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-dialog{
-  --ds-ink: #f7f1e9;
-  --ds-muted: #a9a29b;
-  --ds-line: rgba(247, 241, 233, 0.14);
-  --ds-bg: #0c0c0d;
-  --ds-surface: #121010;
-  --ink: #f7f1e9;
-  --muted: #a9a29b;
-  --line: rgba(247, 241, 233, 0.14);
-  --accent-ink: #0c0c0d;
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-icon-btn{
-  border-color: rgba(247, 241, 233, 0.16);
-  background: rgba(12, 12, 13, 0.45);
-  color: #f7f1e9;
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .ds-preview-icon-btn:hover{
-  background: var(--ds-accent);
-  border-color: var(--ds-accent);
-  color: #0c0c0d;
 }
 

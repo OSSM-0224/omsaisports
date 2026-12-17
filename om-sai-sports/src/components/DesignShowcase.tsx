@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getDesigns, type JerseyDesign } from "../lib/designs";
 import DesignCard, { type DesignCardDesign } from "./DesignCard";
 import ThemeToggle from "./theme/ThemeToggle";
+import styles from "./DesignShowcase.module.scss";
 
 const Design3DModal = lazy(() => import("./Design3DModal"));
 
@@ -90,10 +91,10 @@ function SchoolLogoMarquee() {
   const rowB = [...SCHOOL_LOGOS].reverse();
 
   return (
-    <section className="ds-school-spotlight" aria-label="Schools we have made jerseys for">
-      <div className="ds-school-spotlight-head">
-        <p className="ds-school-spotlight-eyebrow">Schools we kit</p>
-        <div className="ds-school-spotlight-copy">
+    <section className={`${styles["ds-school-spotlight"]}`} aria-label="Schools we have made jerseys for">
+      <div className={`${styles["ds-school-spotlight-head"]}`}>
+        <p className={`${styles["ds-school-spotlight-eyebrow"]}`}>Schools we kit</p>
+        <div className={`${styles["ds-school-spotlight-copy"]}`}>
           <h2>
             Trusted by schools
             <br />
@@ -103,25 +104,25 @@ function SchoolLogoMarquee() {
             From sports day kits to house colours, we make jerseys schools wear with pride.
           </p>
         </div>
-        <p className="ds-school-spotlight-count">
+        <p className={`${styles["ds-school-spotlight-count"]}`}>
           <b>{formatCount(SCHOOL_LOGOS.length)}</b> schools
         </p>
       </div>
 
-      <div className="ds-school-marquee" aria-hidden="true">
-        <div className="ds-school-marquee-row">
-          <div className="ds-school-marquee-track">
+      <div className={`${styles["ds-school-marquee"]}`} aria-hidden="true">
+        <div className={`${styles["ds-school-marquee-row"]}`}>
+          <div className={`${styles["ds-school-marquee-track"]}`}>
             {[...rowA, ...rowA].map((logo, index) => (
-              <span className="ds-school-logo" key={`a-${logo.src}-${index}`}>
+              <span className={`${styles["ds-school-logo"]}`} key={`a-${logo.src}-${index}`}>
                 <img src={logo.src} alt="" loading="lazy" decoding="async" draggable="false" />
               </span>
             ))}
           </div>
         </div>
-        <div className="ds-school-marquee-row is-reverse">
-          <div className="ds-school-marquee-track">
+        <div className={`${styles["ds-school-marquee-row"]} is-reverse`}>
+          <div className={`${styles["ds-school-marquee-track"]}`}>
             {[...rowB, ...rowB].map((logo, index) => (
-              <span className="ds-school-logo" key={`b-${logo.src}-${index}`}>
+              <span className={`${styles["ds-school-logo"]}`} key={`b-${logo.src}-${index}`}>
                 <img src={logo.src} alt="" loading="lazy" decoding="async" draggable="false" />
               </span>
             ))}
@@ -129,8 +130,8 @@ function SchoolLogoMarquee() {
         </div>
       </div>
 
-      <p className="ds-school-spotlight-note">
-        <span className="ds-school-spotlight-dot" aria-hidden="true" />
+      <p className={`${styles["ds-school-spotlight-note"]}`}>
+        <span className={`${styles["ds-school-spotlight-dot"]}`} aria-hidden="true" />
         Your school logo, your colours, your jersey.
       </p>
     </section>
@@ -181,14 +182,14 @@ function getDesignSortName(design: JerseyDesign) {
 
 function GallerySkeleton() {
   return (
-    <div className="ds-gallery-grid" aria-hidden="true">
+    <div className={`${styles["ds-gallery-grid"]}`} aria-hidden="true">
       {Array.from({ length: 8 }, (_, index) => (
-        <div className="ds-gallery-cell ds-gallery-cell-skeleton" key={index}>
-          <div className="ds-skeleton-card">
-            <div className="ds-skeleton-media" />
-            <div className="ds-skeleton-body">
-              <span className="ds-skeleton-line ds-skeleton-line-sm" />
-              <span className="ds-skeleton-line" />
+        <div className={`${styles["ds-gallery-cell"]} ${styles["ds-gallery-cell-skeleton"]}`} key={index}>
+          <div className={`${styles["ds-skeleton-card"]}`}>
+            <div className={`${styles["ds-skeleton-media"]}`} />
+            <div className={`${styles["ds-skeleton-body"]}`}>
+              <span className={`${styles["ds-skeleton-line"]} ${styles["ds-skeleton-line-sm"]}`} />
+              <span className={`${styles["ds-skeleton-line"]}`} />
             </div>
           </div>
         </div>
@@ -332,7 +333,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
   );
 
   return (
-    <div className="ds-site ds-archive-page">
+    <div className={`${styles["ds-site"]} ${styles["ds-archive-page"]}`}>
       <header className="site-head" role="banner">
         <div className="glass-pill">
           <Link className="brand-lockup" href="/" aria-label="OM SAI SPORTS home">
@@ -358,25 +359,25 @@ export default function DesignShowcase({ initialDesigns }: Props) {
         </div>
       </header>
 
-      <main className="ds-archive-main">
-        <section className="ds-archive-masthead" aria-labelledby="archive-title">
-          <div className="ds-archive-copy">
+      <main className={`${styles["ds-archive-main"]}`}>
+        <section className={`${styles["ds-archive-masthead"]}`} aria-labelledby="archive-title">
+          <div className={`${styles["ds-archive-copy"]}`}>
             <h1 id="archive-title">
               Jerseys worth <em>showing off.</em>
             </h1>
             <p>Pick a design. We’ll make it yours.</p>
           </div>
-          <div className="ds-archive-side">
-            <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
+          <div className={`${styles["ds-archive-side"]}`}>
+            <Link className={`button button-orange ${styles["ds-order-button"]}`} href={ORDER_HREF}>
               ORDER JERSEY
             </Link>
-            <span className="ds-archive-count">{formatCount(designs.length)} designs</span>
+            <span className={`${styles["ds-archive-count"]}`}>{formatCount(designs.length)} designs</span>
           </div>
         </section>
 
-        <section className="ds-filters" aria-label="Design categories">
-          <div className="ds-filters-row">
-            <div className="ds-filter-pills" role="tablist" aria-label="Categories">
+        <section className={`${styles["ds-filters"]}`} aria-label="Design categories">
+          <div className={`${styles["ds-filters-row"]}`}>
+            <div className={`${styles["ds-filter-pills"]}`} role="tablist" aria-label="Categories">
               {COLLECTIONS.map((item) => {
                 const count = collectionCounts[item.key];
                 const isActive = activeCollection === item.key;
@@ -386,15 +387,15 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`ds-filter-pill ${isActive ? "is-active" : ""}`}
+                    className={`${styles["ds-filter-pill"]} ${isActive ? "is-active" : ""}`}
                     onClick={() => {
                       setActiveCollection(item.key);
                       if (item.key !== "festival") setActiveFestival("all");
                       if (item.key !== "school") setActiveSchool("all");
                     }}
                   >
-                    <span className="ds-filter-pill-label">{item.label}</span>
-                    <span className="ds-filter-pill-count">{formatCount(count)}</span>
+                    <span className={`${styles["ds-filter-pill-label"]}`}>{item.label}</span>
+                    <span className={`${styles["ds-filter-pill-count"]}`}>{formatCount(count)}</span>
                   </button>
                 );
               })}
@@ -402,15 +403,15 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </div>
 
           {activeCollection === "festival" && (
-            <div className="ds-subfilters" aria-label="Festival types">
-              <span className="ds-subfilters-label">Festival:</span>
+            <div className={`${styles["ds-subfilters"]}`} aria-label="Festival types">
+              <span className={`${styles["ds-subfilters-label"]}`}>Festival:</span>
               {FESTIVAL_FILTERS.map((item) => {
                 const isActive = activeFestival === item.key;
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    className={`ds-subfilter ${isActive ? "is-active" : ""}`}
+                    className={`${styles["ds-subfilter"]} ${isActive ? "is-active" : ""}`}
                     aria-pressed={isActive}
                     onClick={() => setActiveFestival(item.key)}
                   >
@@ -422,15 +423,15 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           )}
 
           {activeCollection === "school" && (
-            <div className="ds-subfilters" aria-label="School names">
-              <span className="ds-subfilters-label">Schools:</span>
+            <div className={`${styles["ds-subfilters"]}`} aria-label="School names">
+              <span className={`${styles["ds-subfilters-label"]}`}>Schools:</span>
               {SCHOOL_FILTERS.map((item) => {
                 const isActive = activeSchool === item.key;
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    className={`ds-subfilter ${isActive ? "is-active" : ""}`}
+                    className={`${styles["ds-subfilter"]} ${isActive ? "is-active" : ""}`}
                     aria-pressed={isActive}
                     onClick={() => setActiveSchool(item.key)}
                   >
@@ -445,11 +446,11 @@ export default function DesignShowcase({ initialDesigns }: Props) {
         {activeCollection === "school" ? <SchoolLogoMarquee /> : null}
 
         {status === "loading" ? (
-          <section className="ds-gallery" aria-busy="true" aria-label="Loading jersey designs">
+          <section className={`${styles["ds-gallery"]}`} aria-busy="true" aria-label="Loading jersey designs">
             <GallerySkeleton />
           </section>
         ) : status === "error" ? (
-          <section className="ds-state" role="alert">
+          <section className={`${styles["ds-state"]}`} role="alert">
             <b>The archive could not load.</b>
             <span>{error || "Please try again in a moment."}</span>
             <button type="button" className="button button-outline" onClick={() => loadDesigns()}>
@@ -457,12 +458,12 @@ export default function DesignShowcase({ initialDesigns }: Props) {
             </button>
           </section>
         ) : designs.length === 0 ? (
-          <section className="ds-state">
+          <section className={`${styles["ds-state"]}`}>
             <b>No designs yet.</b>
             <span>New jerseys will appear here soon.</span>
           </section>
         ) : filteredDesigns.length === 0 ? (
-          <section className="ds-state">
+          <section className={`${styles["ds-state"]}`}>
             <b>Nothing here yet.</b>
             <span>Try another filter, or view all designs.</span>
             <button
@@ -479,9 +480,9 @@ export default function DesignShowcase({ initialDesigns }: Props) {
           </section>
         ) : (
           <>
-            <section className="ds-gallery" id="ds-archive" aria-label="Jersey designs">
-              <div className="ds-gallery-head">
-                <p className="ds-gallery-heading">
+            <section className={`${styles["ds-gallery"]}`} id="ds-archive" aria-label="Jersey designs">
+              <div className={`${styles["ds-gallery-head"]}`}>
+                <p className={`${styles["ds-gallery-heading"]}`}>
                   {activeCollection === "all"
                     ? "All designs"
                     : activeCollection === "school"
@@ -498,14 +499,14 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                           ? "Corporate jerseys"
                           : "Sports jerseys"}
                 </p>
-                <p className="ds-gallery-meta">
+                <p className={`${styles["ds-gallery-meta"]}`}>
                   {formatCount(visibleDesigns.length)} of {formatCount(filteredDesigns.length)}
                 </p>
               </div>
-              <div className="ds-gallery-grid">
+              <div className={`${styles["ds-gallery-grid"]}`}>
                 {visibleDesigns.map((design, index) => (
                   <div
-                    className="ds-gallery-cell"
+                    className={`${styles["ds-gallery-cell"]}`}
                     key={design.id}
                     onClickCapture={(event) => {
                       const target = event.target as HTMLElement;
@@ -523,7 +524,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
               </div>
 
               {remaining > 0 ? (
-                <div className="ds-load-more">
+                <div className={`${styles["ds-load-more"]}`}>
                   <button
                     type="button"
                     className="button button-outline"
@@ -536,12 +537,12 @@ export default function DesignShowcase({ initialDesigns }: Props) {
               ) : null}
             </section>
 
-            <section className="ds-order-band">
+            <section className={`${styles["ds-order-band"]}`}>
               <div>
                 <h2>Like a design?</h2>
                 <p>Send us the design number on WhatsApp. We’ll handle the rest.</p>
               </div>
-              <Link className="button button-orange ds-order-button" href={ORDER_HREF}>
+              <Link className={`button button-orange ${styles["ds-order-button"]}`} href={ORDER_HREF}>
                 ORDER JERSEY
               </Link>
             </section>

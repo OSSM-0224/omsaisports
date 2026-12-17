@@ -1,6 +1,8 @@
+import showcaseStyles from "@/components/DesignShowcase.module.scss";
+
 export default function LoadingDesigns() {
   return (
-    <div className="ds-site ds-archive-page" aria-busy="true" aria-label="Loading designs">
+    <div className={`${showcaseStyles["ds-site"]} ${showcaseStyles["ds-archive-page"]}`} aria-busy="true" aria-label="Loading designs">
       <header className="site-head" role="banner">
         <div className="glass-pill">
           <div className="brand-lockup" aria-hidden="true">
@@ -22,22 +24,22 @@ export default function LoadingDesigns() {
         </div>
       </header>
 
-      <main className="ds-archive-main">
-        <section className="ds-archive-masthead">
-          <div className="ds-archive-copy">
+      <main className={`${showcaseStyles["ds-archive-main"]}`}>
+        <section className={`${showcaseStyles["ds-archive-masthead"]}`}>
+          <div className={`${showcaseStyles["ds-archive-copy"]}`}>
             <div className="dp-skel" style={{ width: "min(520px, 90%)", height: 54, marginBottom: 12 }} />
             <div className="dp-skel" style={{ width: "min(320px, 65%)", height: 54, marginBottom: 18 }} />
             <div className="dp-skel" style={{ width: 240, height: 16 }} />
           </div>
-          <div className="ds-archive-side">
+          <div className={`${showcaseStyles["ds-archive-side"]}`}>
             <div className="dp-skel" style={{ width: 160, height: 46, borderRadius: 999 }} />
             <div className="dp-skel" style={{ width: 90, height: 14 }} />
           </div>
         </section>
 
-        <div className="ds-filters" aria-hidden="true">
-          <div className="ds-filters-row">
-            <div className="ds-filter-pills">
+        <div className={`${showcaseStyles["ds-filters"]}`} aria-hidden="true">
+          <div className={`${showcaseStyles["ds-filters-row"]}`}>
+            <div className={`${showcaseStyles["ds-filter-pills"]}`}>
               {Array.from({ length: 4 }, (_, i) => (
                 <div className="dp-skel" key={i} style={{ width: 96, height: 38, borderRadius: 999 }} />
               ))}
@@ -45,15 +47,15 @@ export default function LoadingDesigns() {
           </div>
         </div>
 
-        <section className="ds-gallery" aria-hidden="true">
-          <div className="ds-gallery-grid">
+        <section className={`${showcaseStyles["ds-gallery"]}`} aria-hidden="true">
+          <div className={`${showcaseStyles["ds-gallery-grid"]}`}>
             {Array.from({ length: 10 }, (_, i) => (
-              <div className="ds-gallery-cell ds-gallery-cell-skeleton" key={i}>
-                <div className="ds-skeleton-card">
-                  <div className="ds-skeleton-media" />
-                  <div className="ds-skeleton-body">
-                    <span className="ds-skeleton-line ds-skeleton-line-sm" />
-                    <span className="ds-skeleton-line" />
+              <div className={`${showcaseStyles["ds-gallery-cell"]} ${showcaseStyles["ds-gallery-cell-skeleton"]}`} key={i}>
+                <div className={`${showcaseStyles["ds-skeleton-card"]}`}>
+                  <div className={`${showcaseStyles["ds-skeleton-media"]}`} />
+                  <div className={`${showcaseStyles["ds-skeleton-body"]}`}>
+                    <span className={`${showcaseStyles["ds-skeleton-line"]} ${showcaseStyles["ds-skeleton-line-sm"]}`} />
+                    <span className={`${showcaseStyles["ds-skeleton-line"]}`} />
                   </div>
                 </div>
               </div>

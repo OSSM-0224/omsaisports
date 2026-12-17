@@ -10,7 +10,7 @@ import "../styles/globals.scss";
 import "../styles.scss";
 import "../night-atelier.scss";
 import "../topstitch.scss";
-import "../design-showcase.scss";
+import "../components/DesignShowcase.module.scss";
 import "../components/DesignCard.module.scss";
 import "../components/design-viewer/viewer.scss";
 import "../design-detail.scss";

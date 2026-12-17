@@ -1,4 +1,114 @@
-﻿/* OM SAI SPORTS - jersey archive surface.
+@use "../styles/mixins" as m;
+
+.ds-skeleton-card {
+  @include m.light-module {
+    border-color: var(--line);
+    background: #f8f7f4;
+  }
+}
+
+.ds-skeleton-media {
+  @include m.light-module {
+    background:
+      linear-gradient(100deg, transparent 20%, rgba(22, 20, 18, 0.06) 44%, transparent 68%),
+      radial-gradient(120% 80% at 50% 28%, rgba(225, 75, 0, 0.1), #eceae5 72%);
+    background-size: 220% 100%, 100% 100%;
+  }
+}
+
+.ds-skeleton-line {
+  @include m.light-module {
+    background: rgba(22, 20, 18, 0.08);
+  }
+}
+
+.ds-site :global(.button-outline) {
+  @include m.light-module {
+    border-color: rgba(22, 20, 18, 0.24);
+    background: rgba(22, 20, 18, 0.04);
+    color: var(--ink);
+  }
+}
+
+.ds-site :global(.button-outline):hover {
+  @include m.light-module {
+    border-color: var(--accent);
+    background: rgba(225, 75, 0, 0.1);
+    color: var(--ink);
+  }
+}
+
+.ds-skeleton-card {
+  @include m.light-module {
+    background:
+      linear-gradient(
+        100deg,
+        transparent 20%,
+        rgba(22, 20, 18, 0.06) 44%,
+        transparent 68%
+      ),
+      radial-gradient(
+        120% 80% at 50% 28%,
+        rgba(225, 75, 0, 0.14),
+        #e5e3de 72%
+      );
+    background-size: 220% 100%, 100% 100%;
+  }
+}
+
+.ds-state {
+  @include m.light-module {
+    background: linear-gradient(
+      135deg,
+      rgba(22, 20, 18, 0.035),
+      rgba(22, 20, 18, 0.01)
+    );
+  }
+}
+
+.ds-order-band {
+  @include m.light-module {
+    background: radial-gradient(
+        70% 120% at 100% 0%,
+        rgba(225, 75, 0, 0.14),
+        transparent 65%
+      ),
+      #eceae5;
+  }
+}
+
+.ds-preview,
+.ds-preview-dialog {
+  @include m.light-module {
+    --ds-ink: #f7f1e9;
+    --ds-muted: #a9a29b;
+    --ds-line: rgba(247, 241, 233, 0.14);
+    --ds-bg: #0c0c0d;
+    --ds-surface: #121010;
+    --ink: #f7f1e9;
+    --muted: #a9a29b;
+    --line: rgba(247, 241, 233, 0.14);
+    --accent-ink: #0c0c0d;
+  }
+}
+
+.ds-preview-icon-btn {
+  @include m.light-module {
+    border-color: rgba(247, 241, 233, 0.16);
+    background: rgba(12, 12, 13, 0.45);
+    color: #f7f1e9;
+  }
+}
+
+.ds-preview-icon-btn:hover {
+  @include m.light-module {
+    background: var(--ds-accent);
+    border-color: var(--ds-accent);
+    color: #0c0c0d;
+  }
+}
+
+/* OM SAI SPORTS - jersey archive surface.
    Dark atelier base, one accent, gallery first. */
 
 .ds-site {
@@ -44,26 +154,26 @@
   overflow-x: clip;
 }
 
-.ds-archive-page .glass-pill {
+.ds-archive-page :global(.glass-pill) {
   width: min(1080px, calc(100% - 24px));
 }
 
-.ds-site .button-orange {
+.ds-site :global(.button-orange) {
   background: var(--ds-accent);
   color: var(--ds-bg);
 }
 
-.ds-site .button-orange:hover {
+.ds-site :global(.button-orange):hover {
   color: #fff;
 }
 
-.ds-site .button-outline {
+.ds-site :global(.button-outline) {
   border-color: rgba(247, 241, 233, 0.24);
   background: rgba(247, 241, 233, 0.04);
   color: var(--ds-ink);
 }
 
-.ds-site .button-outline:hover {
+.ds-site :global(.button-outline):hover {
   border-color: var(--ds-accent);
   background: rgba(255, 90, 0, 0.1);
   color: var(--ds-ink);
@@ -147,7 +257,7 @@
   contain-intrinsic-size: auto 380px;
 }
 
-.ds-gallery-cell .dc-card {
+.ds-gallery-cell :global(.dc-card) {
   height: 100%;
 }
 
@@ -204,7 +314,7 @@
   padding-top: clamp(48px, 6vw, 80px);
 }
 
-.ds-load-more .button {
+.ds-load-more :global(.button) {
   white-space: nowrap;
 }
 
@@ -397,7 +507,7 @@
   touch-action: none;
 }
 
-.ds-preview-canvas.is-dragging {
+.ds-preview-canvas:global(.is-dragging) {
   cursor: grabbing;
 }
 
@@ -433,7 +543,7 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 1100px) {
+@include m.down(1100px) {
   .ds-archive-masthead {
     grid-template-columns: 1fr;
   }
@@ -443,7 +553,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@include m.down(900px) {
   .ds-archive-main {
     width: min(1280px, calc(100% - 32px));
   }
@@ -458,7 +568,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include m.down(640px) {
   .ds-archive-main {
     width: min(1280px, calc(100% - 24px));
     padding-top: 104px;
@@ -473,7 +583,7 @@
     font-size: 0.88rem;
   }
 
-  .ds-archive-side .button {
+  .ds-archive-side :global(.button) {
     width: 100%;
   }
 
@@ -579,7 +689,7 @@
   line-height: 1.8;
 }
 
-@media (max-width: 900px) {
+@include m.down(900px) {
   .ds-seo-grid {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -642,13 +752,13 @@
   outline-offset: 3px;
 }
 
-.ds-filter-pill.is-active {
+.ds-filter-pill:global(.is-active) {
   color: var(--accent-ink, #0c0c0d);
   background: var(--ds-accent);
   border-color: var(--ds-accent);
 }
 
-.ds-filter-pill.is-active .ds-filter-pill-count {
+.ds-filter-pill:global(.is-active) .ds-filter-pill-count {
   color: color-mix(in srgb, var(--accent-ink, #0c0c0d) 72%, transparent);
 }
 
@@ -694,12 +804,12 @@
   color: var(--ink);
 }
 
-.ds-subfilter.is-active {
+.ds-subfilter:global(.is-active) {
   color: var(--ds-accent);
   border-color: var(--ds-accent);
 }
 
-@media (max-width: 900px) {
+@include m.down(900px) {
   .ds-filters-row {
     align-items: flex-start;
     flex-direction: column;
@@ -711,7 +821,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include m.down(640px) {
   .ds-filter-pill {
     padding: 9px 12px;
     font-size: 0.62rem;
@@ -764,7 +874,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+@include m.down(640px) {
   .ds-gallery-head {
     flex-direction: column;
     align-items: flex-start;
@@ -886,7 +996,7 @@
   backface-visibility: hidden;
 }
 
-.ds-school-marquee-row.is-reverse .ds-school-marquee-track {
+.ds-school-marquee-row:global(.is-reverse) .ds-school-marquee-track {
   animation-direction: reverse;
   animation-duration: 78s;
 }
@@ -947,7 +1057,7 @@
   to { transform: translate3d(-50%, 0, 0); }
 }
 
-@media (max-width: 900px) {
+@include m.down(900px) {
   .ds-school-spotlight-head {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -962,7 +1072,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include m.down(640px) {
   .ds-school-spotlight {
     margin: 2px 0 28px;
     padding-top: 22px;
@@ -976,7 +1086,7 @@
     gap: 28px;
     animation-duration: 52s;
   }
-  .ds-school-marquee-row.is-reverse .ds-school-marquee-track {
+  .ds-school-marquee-row:global(.is-reverse) .ds-school-marquee-track {
     animation-duration: 58s;
   }
   .ds-school-logo {
