@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import styles from "./DesignCard.module.scss";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -95,16 +96,16 @@ export default function DesignCard({ design, onOpen, className = "", eager = fal
       ref={cardRef}
       role="button"
       tabIndex={0}
-      className={`dc-card ${className}`.trim()}
+      className={`${styles["dc-card"]} dc-card ${className}`.trim()}
       style={{ "--dc": dc, "--dc2": dc2 } as React.CSSProperties}
       aria-label={`${design.title}, made for ${design.madeFor}, open in 3D`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
     >
-      <div className="dc-media">
+      <div className={styles["dc-media"]}>
         {imageSrc ? (
           <img
-            className="dc-image"
+            className={styles["dc-image"]}
             src={imageSrc}
             alt={alt}
             loading={eager ? "eager" : "lazy"}
@@ -112,31 +113,31 @@ export default function DesignCard({ design, onOpen, className = "", eager = fal
             draggable={false}
           />
         ) : (
-          <span className="dc-image dc-image-empty">Design preview</span>
+          <span className={`${styles["dc-image"]} ${styles["dc-image-empty"]}`}>Design preview</span>
         )}
       </div>
 
-      <div className="dc-body">
-        <p className="dc-meta">
+      <div className={styles["dc-body"]}>
+        <p className={styles["dc-meta"]}>
           <span style={{ fontVariantCaps: "all-small-caps" }}>{normalizeAcronyms(design.designId)}</span>
-          <span className="dc-meta-dot" aria-hidden="true">/</span>
+          <span className={styles["dc-meta-dot"]} aria-hidden="true">/</span>
           {design.seasonYear}
         </p>
 
-        <h3 className="dc-title">{design.title}</h3>
+        <h3 className={styles["dc-title"]}>{design.title}</h3>
 
-        <div className="dc-foot">
-          <span className="dc-made-for" title={`Made for ${design.madeFor}`}>
+        <div className={styles["dc-foot"]}>
+          <span className={styles["dc-made-for"]} title={`Made for ${design.madeFor}`}>
             Made for {design.madeFor}
           </span>
 
-          <span className="dc-foot-end">
-            <span className="dc-swatches" aria-label="Design colours">
+          <span className={styles["dc-foot-end"]}>
+            <span className={styles["dc-swatches"]} aria-label="Design colours">
               {swatches.map((color, i) => (
-                <span key={`${color}-${i}`} className="dc-swatch" style={{ background: color }} />
+                <span key={`${color}-${i}`} className={styles["dc-swatch"]} style={{ background: color }} />
               ))}
             </span>
-            <span className="dc-open" aria-hidden="true">
+            <span className={styles["dc-open"]} aria-hidden="true">
               <ArrowUpRight strokeWidth={1.8} />
             </span>
           </span>

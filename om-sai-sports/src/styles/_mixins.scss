@@ -9,7 +9,11 @@ $breakpoints: (
 );
 
 @mixin down($key) {
-  @media (max-width: map.get($breakpoints, $key)) {
+  $value: map.get($breakpoints, $key);
+  @if $value == null {
+    $value: $key;
+  }
+  @media (max-width: $value) {
     @content;
   }
 }

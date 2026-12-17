@@ -11,7 +11,7 @@ import "../styles.scss";
 import "../night-atelier.scss";
 import "../topstitch.scss";
 import "../design-showcase.scss";
-import "../components/design-card.scss";
+import "../components/DesignCard.module.scss";
 import "../components/design-viewer/viewer.scss";
 import "../design-detail.scss";
 import "../features/tap/tap.scss";
