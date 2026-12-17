@@ -234,6 +234,12 @@
   vertical-align: super;
 }
 
+.admin-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .admin-stat-foot {
   display: grid;
   gap: 10px;
@@ -258,7 +264,7 @@
 
 .admin-tile-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 22px;
