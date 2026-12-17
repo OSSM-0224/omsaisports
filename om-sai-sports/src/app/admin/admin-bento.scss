@@ -1099,6 +1099,35 @@
 .admin-balance-row { display: grid; grid-template-columns: minmax(0,1fr) 160px 140px auto; gap: 10px; align-items: end; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .admin-balance-name { font-weight: 700; color: var(--ink); }
 .admin-balance-phone { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+.admin-order-jersey-thumb {
+  width: 48px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  border: 1px solid var(--line);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+.admin-order-jersey-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.admin-order-jersey-empty {
+  width: 48px;
+  height: 60px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  border: 1px solid var(--line);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
 @media (max-width: 860px) {
   .admin-grid-2 { grid-template-columns: 1fr; }
   .admin-balance-row { grid-template-columns: 1fr; }
