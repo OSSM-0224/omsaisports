@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "./providers";
 import Preloader from "@/components/Preloader";
+import PwaRegister from "@/components/PwaRegister";
 import { BRAND } from "@/lib/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
@@ -25,6 +26,7 @@ const ogImage = "/HeroSectionbackgrounImage.webp";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  manifest: "/manifest.webmanifest",
   title: {
     default: "OM SAI SPORTS — Jerseys with a story",
     template: `%s — ${SITE_NAME}`,
@@ -204,6 +206,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
         <Script src="/cursor/cursor.js" strategy="afterInteractive" />
+        <PwaRegister />
         <Analytics />
       </body>
     </html>
