@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, ChevronRight, LockKeyhole, LogOut, Package, Shirt, UserRound } from "lucide-react";
+import { CheckCircle2, ChevronRight, LockKeyhole, LogOut, Package, Shirt, UserRound, X } from "lucide-react";
 import { parseRoster } from "@/lib/regularRoster";
 
 type Jersey = {
@@ -172,7 +172,7 @@ export default function CustomerPortal({ token }: { token: string }) {
               maxLength={4}
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
-              placeholder="â€¢â€¢â€¢â€¢"
+              placeholder="••••"
               required
             />
             {error ? <p className="portal-error">{error}</p> : null}
@@ -306,7 +306,7 @@ export default function CustomerPortal({ token }: { token: string }) {
                   <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" />
                   <input className="portal-input" value={row.jersey_number} onChange={(e) => updateRow(index, "jersey_number", e.target.value)} placeholder="16" />
                   <input className="portal-input" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" />
-                  <button type="button" className="portal-row-remove" onClick={() => removeRow(index)} aria-label="Remove row">Ã—</button>
+                  <button type="button" className="portal-row-remove" onClick={() => removeRow(index)} aria-label="Remove row"><X size={14} /></button>
                 </div>
               ))}
             </div>
