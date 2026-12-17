@@ -18,12 +18,26 @@ export default function AdminGate({ children }: { children: (session: Session) =
       setReady(true);
       return;
     }
-    supabase.auth.getSession().then(({ data }) => {
+    let mounted = true;
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (!mounted) return;
       setSession(data.session);
-      setReady(true);
-    });
+      if (data.session?.access_token) {
+        // Re-establish the middleware/API cookie from the persisted Supabase session.
+        await fetch("/api/admin/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accessToken: data.session.access_token }),
+        }).catch(() => {});
+      }
+      if (mounted) setReady(true);
+    })();
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
-    return () => data.subscription.unsubscribe();
+    return () => {
+      mounted = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
   async function login(e: React.FormEvent<HTMLFormElement>) {

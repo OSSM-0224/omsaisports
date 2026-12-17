@@ -13,9 +13,12 @@ export function middleware(request: NextRequest) {
   }
 
   // Protect admin routes. /admin/jersey-upload is the login + dashboard page.
+  // Regular order admin pages self-gate with AdminGate (Supabase session + PIN-free admin auth),
+  // so middleware must not bounce them back to the login URL when the UI cookie has expired.
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/jersey-upload";
-  if (!isAdminRoute || isLoginPage) return NextResponse.next();
+  const isSelfGatedPage = pathname.startsWith("/admin/regular-");
+  if (!isAdminRoute || isLoginPage || isSelfGatedPage) return NextResponse.next();
 
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   if (token === "1") return NextResponse.next();

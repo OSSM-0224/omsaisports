@@ -14,25 +14,39 @@ function getServerSupabase() {
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { email?: string; password?: string };
+    const body = (await request.json()) as {
+      email?: string;
+      password?: string;
+      accessToken?: string;
+    };
+    const accessToken = String(body.accessToken || "").trim();
     const email = String(body.email || "").trim();
     const password = String(body.password || "");
-
-    if (!email || !password) {
-      return NextResponse.json({ error: "Email and password are required." }, { status: 400 });
-    }
 
     const supabase = getServerSupabase();
     if (!supabase) {
       return NextResponse.json({ error: "Supabase is not configured on server." }, { status: 500 });
     }
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error || !data.session) {
-      return NextResponse.json({ error: error?.message || "Invalid login." }, { status: 401 });
+    let userEmail = email;
+    if (accessToken) {
+      const { data, error } = await supabase.auth.getUser(accessToken);
+      if (error || !data.user) {
+        return NextResponse.json({ error: error?.message || "Invalid session." }, { status: 401 });
+      }
+      userEmail = data.user.email ?? "";
+    } else {
+      if (!email || !password) {
+        return NextResponse.json({ error: "Email and password are required." }, { status: 400 });
+      }
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error || !data.session) {
+        return NextResponse.json({ error: error?.message || "Invalid login." }, { status: 401 });
+      }
+      userEmail = data.user.email ?? email;
     }
 
-    const res = NextResponse.json({ ok: true, email: data.user.email ?? email });
+    const res = NextResponse.json({ ok: true, email: userEmail });
     res.cookies.set(COOKIE, "1", {
       httpOnly: true,
       sameSite: "lax",
