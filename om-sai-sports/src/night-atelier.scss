@@ -78,7 +78,6 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
 .timeline i{background:var(--accent)}
 
 /* ——— Design detail ——— */
-.design-detail-page{background:var(--bg);padding-top:clamp(122px,12vw,150px)}
 .design-detail-media{border:1px solid var(--line);border-radius:4px;background:#181513}
 .design-detail-tag{background:rgba(12,12,13,.78);border:1px solid rgba(247,241,233,.18);color:var(--ink);font-size:.7rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .design-detail-copy>p{color:#a9a29b}
@@ -137,7 +136,6 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
   .design-caption h3{font-size:.95rem}
   .est-crest{width:30px;height:30px;padding:3px}
   .est-year{letter-spacing:.02em}
-  .design-detail-page{padding:105px 5vw 75px}
   .admin-page{padding:20px 4vw}
   .admin-dashboard h1{font-size:2.5rem}
   

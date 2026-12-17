@@ -13,7 +13,7 @@ import "../topstitch.scss";
 import "../components/DesignShowcase.module.scss";
 import "../components/DesignCard.module.scss";
 import "../components/design-viewer/viewer.scss";
-import "../design-detail.scss";
+import "../features/design/DesignDetail.module.scss";
 import "../features/tap/tap.scss";
 import "../components/Navbar.module.scss";
 import "../components/theme/ThemeToggle.module.scss";

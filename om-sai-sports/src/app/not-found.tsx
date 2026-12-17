@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/sections/Footer";
+import detailStyles from "@/features/design/DesignDetail.module.scss";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,8 +13,8 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="design-detail-page">
-        <div className="design-detail-missing">
+      <main className={detailStyles["design-detail-page"]}>
+        <div className={detailStyles["design-detail-missing"]}>
           <h1>
             That one isn’t
             <br />

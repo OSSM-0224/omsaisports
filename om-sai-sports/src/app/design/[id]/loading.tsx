@@ -1,36 +1,38 @@
+import detailStyles from "@/features/design/DesignDetail.module.scss";
+
 export default function LoadingDesign() {
   return (
-    <main className="dp-page" aria-busy="true" aria-label="Loading design">
-      <div className="dp-shell">
-        <div className="dp-topbar">
-          <div className="dp-skel dp-skel-back" />
-          <div className="dp-skel dp-skel-pill" />
+    <main className={`${detailStyles["dp-page"]}`} aria-busy="true" aria-label="Loading design">
+      <div className={`${detailStyles["dp-shell"]}`}>
+        <div className={`${detailStyles["dp-topbar"]}`}>
+          <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-back"]}`} />
+          <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-pill"]}`} />
         </div>
 
-        <section className="dp-hero">
-          <div className="dp-visual">
-            <div className="dp-visual-stage dp-skel-stage">
-              <div className="dp-skel dp-skel-image" />
+        <section className={`${detailStyles["dp-hero"]}`}>
+          <div className={`${detailStyles["dp-visual"]}`}>
+            <div className={`${detailStyles["dp-visual-stage"]} ${detailStyles["dp-skel-stage"]}`}>
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-image"]}`} />
             </div>
           </div>
 
-          <div className="dp-copy">
-            <div className="dp-skel dp-skel-kicker" />
-            <div className="dp-skel dp-skel-title" />
-            <div className="dp-skel dp-skel-title dp-skel-title-short" />
-            <div className="dp-skel dp-skel-line" />
-            <div className="dp-skel dp-skel-line" />
-            <div className="dp-skel dp-skel-line dp-skel-line-short" />
-            <div className="dp-skel-chips">
-              <div className="dp-skel dp-skel-chip" />
-              <div className="dp-skel dp-skel-chip" />
-              <div className="dp-skel dp-skel-chip" />
+          <div className={`${detailStyles["dp-copy"]}`}>
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-kicker"]}`} />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-title"]}`} />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-title"]} ${detailStyles["dp-skel-title-short"]}`} />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-line"]}`} />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-line"]}`} />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-line"]} ${detailStyles["dp-skel-line-short"]}`} />
+            <div className={`${detailStyles["dp-skel-chips"]}`}>
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-chip"]}`} />
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-chip"]}`} />
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-chip"]}`} />
             </div>
-            <div className="dp-skel-specs">
-              <div className="dp-skel dp-skel-spec" />
-              <div className="dp-skel dp-skel-spec" />
+            <div className={`${detailStyles["dp-skel-specs"]}`}>
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-spec"]}`} />
+              <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-spec"]}`} />
             </div>
-            <div className="dp-skel dp-skel-btn" />
+            <div className={`${detailStyles["dp-skel"]} ${detailStyles["dp-skel-btn"]}`} />
           </div>
         </section>
       </div>

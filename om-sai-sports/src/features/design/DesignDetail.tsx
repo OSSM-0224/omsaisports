@@ -8,6 +8,7 @@ import Footer from "../../sections/Footer";
 import { buildDesignInquiryMessage, buildWhatsAppUrl } from "../../lib/config";
 import type { Design } from "../../types";
 import type { JerseyDesign } from "../../lib/designs";
+import styles from "./DesignDetail.module.scss";
 
 const Design3DModal = lazy(() => import("../../components/Design3DModal"));
 
@@ -96,50 +97,50 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
   return (
     <>
       <Navbar />
-      <main className="dp-page">
-        <div className="dp-shell">
-          <div className="dp-topbar">
-            <Link className="dp-back" href="/designs" data-cursor="BACK">
-              <span className="dp-back-icon" aria-hidden="true"><ArrowLeft size={16} /></span>
+      <main className={`${styles["dp-page"]}`}>
+        <div className={`${styles["dp-shell"]}`}>
+          <div className={`${styles["dp-topbar"]}`}>
+            <Link className={`${styles["dp-back"]}`} href="/designs" data-cursor="BACK">
+              <span className={`${styles["dp-back-icon"]}`} aria-hidden="true"><ArrowLeft size={16} /></span>
               <span>Back to archive</span>
             </Link>
-            <span className="dp-id-pill">{design.id}</span>
+            <span className={`${styles["dp-id-pill"]}`}>{design.id}</span>
           </div>
 
-          <section className="dp-hero" aria-label={`${design.title} details`}>
-            <div className="dp-visual">
-              <div className="dp-visual-stage">
+          <section className={`${styles["dp-hero"]}`} aria-label={`${design.title} details`}>
+            <div className={`${styles["dp-visual"]}`}>
+              <div className={`${styles["dp-visual-stage"]}`}>
                 <div
-                  className="dp-visual-glow"
+                  className={`${styles["dp-visual-glow"]}`}
                   style={{ background: `radial-gradient(ellipse 60% 50% at 50% 40%, ${manifestDesign?.accent || "#E8652B"}33, transparent 70%)` }}
                   aria-hidden="true"
                 />
-                <div className="dp-visual-frame">
+                <div className={`${styles["dp-visual-frame"]}`}>
                   <img
                     src={showImage}
                     alt={design.alt || design.title}
-                    className="dp-visual-img"
+                    className={`${styles["dp-visual-img"]}`}
                     fetchPriority="high"
                     decoding="async"
                   />
                 </div>
-                <div className="dp-visual-meta">
-                  <span className="dp-visual-meta-left">
+                <div className={`${styles["dp-visual-meta"]}`}>
+                  <span className={`${styles["dp-visual-meta-left"]}`}>
                     <Sparkles size={13} aria-hidden="true" />
                     <span>{manifestDesign?.tag || design.category}</span>
                   </span>
-                  <span className="dp-visual-meta-right">{season}</span>
+                  <span className={`${styles["dp-visual-meta-right"]}`}>{season}</span>
                 </div>
               </div>
 
-              <div className="dp-visual-controls">
+              <div className={`${styles["dp-visual-controls"]}`}>
                 {hasMockup && (
-                  <div className="dp-toggle" role="radiogroup" aria-label="Image view">
+                  <div className={`${styles["dp-toggle"]}`} role="radiogroup" aria-label="Image view">
                     <button
                       type="button"
                       role="radio"
                       aria-checked={activeImage === "design"}
-                      className={`dp-toggle-btn ${activeImage === "design" ? "is-active" : ""}`}
+                      className={`${styles["dp-toggle-btn"]} ${activeImage === "design" ? "is-active" : ""}`}
                       onClick={() => setActiveImage("design")}
                     >
                       Design
@@ -148,7 +149,7 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
                       type="button"
                       role="radio"
                       aria-checked={activeImage === "mockup"}
-                      className={`dp-toggle-btn ${activeImage === "mockup" ? "is-active" : ""}`}
+                      className={`${styles["dp-toggle-btn"]} ${activeImage === "mockup" ? "is-active" : ""}`}
                       onClick={() => setActiveImage("mockup")}
                     >
                       Mockup
@@ -156,7 +157,7 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
                   </div>
                 )}
                 {canOpen3D && (
-                  <button type="button" className="dp-3d-btn" onClick={() => setViewerOpen(true)} data-cursor="3D VIEW">
+                  <button type="button" className={`${styles["dp-3d-btn"]}`} onClick={() => setViewerOpen(true)} data-cursor="3D VIEW">
                     <Box size={16} aria-hidden="true" />
                     <span>View in 3D</span>
                   </button>
@@ -164,53 +165,53 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
               </div>
             </div>
 
-            <div className="dp-copy">
-              <h1 className="dp-title">
-                <span className="dp-title-main">{design.title}</span>
-                {jerseyNumber && <span className="dp-title-number" aria-label={`Jersey number ${jerseyNumber}`}>{jerseyNumber}</span>}
+            <div className={`${styles["dp-copy"]}`}>
+              <h1 className={`${styles["dp-title"]}`}>
+                <span className={`${styles["dp-title-main"]}`}>{design.title}</span>
+                {jerseyNumber && <span className={`${styles["dp-title-number"]}`} aria-label={`Jersey number ${jerseyNumber}`}>{jerseyNumber}</span>}
               </h1>
 
-              <p className="dp-lead">
+              <p className={`${styles["dp-lead"]}`}>
                 {design.description || `Custom ${design.category.toLowerCase()} jersey, made to order in Navi Mumbai.`}
               </p>
 
-              <div className="dp-chips" aria-label="Categories">
+              <div className={`${styles["dp-chips"]}`} aria-label="Categories">
                 {typeChips.map((chip) => (
-                  <span key={chip.label} className={`dp-chip dp-chip--${chip.tone}`}>{chip.label}</span>
+                  <span key={chip.label} className={`${styles["dp-chip"]} dp-chip--${chip.tone}`}>{chip.label}</span>
                 ))}
               </div>
 
-              <div className="dp-spec-grid">
-                <div className="dp-spec">
-                  <span className="dp-spec-label">Season</span>
-                  <span className="dp-spec-value">{season}</span>
+              <div className={`${styles["dp-spec-grid"]}`}>
+                <div className={`${styles["dp-spec"]}`}>
+                  <span className={`${styles["dp-spec-label"]}`}>Season</span>
+                  <span className={`${styles["dp-spec-value"]}`}>{season}</span>
                 </div>
-                <div className="dp-spec">
-                  <span className="dp-spec-label">Colours</span>
-                  <span className="dp-spec-value dp-colors">
+                <div className={`${styles["dp-spec"]}`}>
+                  <span className={`${styles["dp-spec-label"]}`}>Colours</span>
+                  <span className={`${styles["dp-spec-value"]} ${styles["dp-colors"]}`}>
                     {colors.length > 0 ? (
                       <>
-                        <span className="dp-color-dots" aria-hidden="true">
+                        <span className={`${styles["dp-color-dots"]}`} aria-hidden="true">
                           {colors.map((c, i) => (
-                            <span key={`${c}-${i}`} className="dp-color-dot" style={{ backgroundColor: c }} />
+                            <span key={`${c}-${i}`} className={`${styles["dp-color-dot"]}`} style={{ backgroundColor: c }} />
                           ))}
                         </span>
-                        <span className="dp-color-count">{colors.length} colour{colors.length > 1 ? "s" : ""}</span>
+                        <span className={`${styles["dp-color-count"]}`}>{colors.length} colour{colors.length > 1 ? "s" : ""}</span>
                       </>
                     ) : (
-                      <span className="dp-color-count">Custom</span>
+                      <span className={`${styles["dp-color-count"]}`}>Custom</span>
                     )}
                   </span>
                 </div>
               </div>
 
-              <div className="dp-actions">
-                <a className="dp-btn dp-btn--primary" href={waLink} target="_blank" rel="noreferrer" data-cursor="ENQUIRE">
+              <div className={`${styles["dp-actions"]}`}>
+                <a className={`${styles["dp-btn"]} ${styles["dp-btn--primary"]}`} href={waLink} target="_blank" rel="noreferrer" data-cursor="ENQUIRE">
                   <MessageCircle size={17} aria-hidden="true" />
                   <span>Get this for your team</span>
-                  <ExternalLink size={15} aria-hidden="true" className="dp-btn-ext" />
+                  <ExternalLink size={15} aria-hidden="true" className={`${styles["dp-btn-ext"]}`} />
                 </a>
-                <button type="button" className="dp-btn dp-btn--ghost" onClick={copyLink} data-cursor="COPY LINK">
+                <button type="button" className={`${styles["dp-btn"]} ${styles["dp-btn--ghost"]}`} onClick={copyLink} data-cursor="COPY LINK">
                   <Copy size={15} aria-hidden="true" />
                   <span>{copied ? "Link copied" : "Copy link"}</span>
                 </button>
@@ -221,23 +222,23 @@ export default function DesignDetail({ design, related, manifestDesign, manifest
 
 
           {related.length > 0 && (
-            <section className="dp-related" aria-label="More designs">
-              <div className="dp-related-head">
-                <h2 className="dp-related-title">More designs</h2>
-                <Link className="dp-related-all" href="/designs">
+            <section className={`${styles["dp-related"]}`} aria-label="More designs">
+              <div className={`${styles["dp-related-head"]}`}>
+                <h2 className={`${styles["dp-related-title"]}`}>More designs</h2>
+                <Link className={`${styles["dp-related-all"]}`} href="/designs">
                   <span>See all</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </div>
-              <div className="dp-related-grid">
+              <div className={`${styles["dp-related-grid"]}`}>
                 {related.map((item) => (
-                  <Link className="dp-related-card" href={`/design/${item.id}`} key={item.id} data-cursor="VIEW">
-                    <div className="dp-related-media">
+                  <Link className={`${styles["dp-related-card"]}`} href={`/design/${item.id}`} key={item.id} data-cursor="VIEW">
+                    <div className={`${styles["dp-related-media"]}`}>
                       <img src={item.imageUrl} alt={item.alt || item.title} loading="lazy" decoding="async" />
                     </div>
-                    <div className="dp-related-meta">
-                      <span className="dp-related-id">{item.category} / {item.id}</span>
-                      <h3 className="dp-related-name">{item.title}</h3>
+                    <div className={`${styles["dp-related-meta"]}`}>
+                      <span className={`${styles["dp-related-id"]}`}>{item.category} / {item.id}</span>
+                      <h3 className={`${styles["dp-related-name"]}`}>{item.title}</h3>
                     </div>
                   </Link>
                 ))}
