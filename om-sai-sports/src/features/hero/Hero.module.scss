@@ -1,22 +1,146 @@
-/* ============================================================
-   HERO — one giant word, one product collage, one bottom row.
-   The word sits behind the artwork; the artwork covers its lower half.
-   Geometry is derived from the stage size so nothing is ever clipped.
-   ============================================================ */
+@use "../../styles/mixins" as m;
 
-/* No visible scrollbar; the page still scrolls normally. */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.hero {
+  min-height:100svh;padding:145px 5vw 88px;display:grid;grid-template-columns:48% 52%;align-items:center;position:relative;overflow:hidden
 }
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+.hero h1 {
+  font-size:clamp(46px,7.25vw,118px);line-height:.9;letter-spacing:-.01em;margin:0;font-weight:800;display:flex;flex-direction:column;font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1
 }
-
+.hero h1>span {
+  display:block;white-space:nowrap
+}
+.hero h1 :global(.period) {
+  display:inline
+}
+@media(max-width:1100px) {
+  .hero {
+    grid-template-columns:1fr 1fr;padding-left:4vw;padding-right:4vw
+  }
+}
+@media(max-width:1100px) {
+  .hero h1 {
+    font-size:clamp(44px,6.9vw,86px);line-height:.92
+  }
+}
+@media(max-width:900px) {
+  .hero {
+    display:flex;flex-direction:column;align-items:stretch;padding:120px 6vw 90px;gap:25px
+  }
+}
+@media(max-width:900px) {
+  .hero h1 {
+    font-size:clamp(44px,10.4vw,82px);line-height:.92
+  }
+}
+@media(max-width:600px) {
+  .hero {
+    padding:105px 5vw 82px
+  }
+}
+@media(max-width:600px) {
+  .hero h1 {
+    font-size:clamp(39px,11.2vw,64px);line-height:.94;letter-spacing:-.045em
+  }
+}
+.hero {
+  --hero-progress:0;min-height:max(100svh,640px);background:#0C0C0D;color:#F7F1E9;isolation:isolate;overflow:hidden
+}
+:global(.hero-background) {
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(88% 82% at 72% 32%,#7A2A00 0%,#371405 40%,#0C0C0D 78%)
+}
+.hero h1 {
+  color:#F7F1E9
+}
+.hero h1>span {
+  transform:translate3d(0,calc(max(0,var(--hero-progress,0) - var(--line-offset,0)) * -96px),0);opacity:calc(1 - max(0,var(--hero-progress,0) - var(--line-offset,0)) * 2.4);will-change:transform,opacity;transition:opacity .12s linear,transform .12s linear
+}
+.hero h1>span:nth-child(2) {
+  --line-offset:.045
+}
+.hero h1>span:nth-child(3) {
+  --line-offset:.09;color:#D3C8BD
+}
+.hero h1>span:nth-child(4) {
+  --line-offset:.135
+}
+.hero h1 :global(.period) {
+  color:#F7F1E9
+}
+.hero :global(.eyebrow-chip) {
+  border:0;background:none;color:#C9C0B6;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+.hero :global(.button) {
+  font-size:.79rem;font-weight:600;letter-spacing:.01em;padding:15px 22px
+}
+.hero :global(.button-outline) {
+  border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.035);color:#F7F1E9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+}
+.hero :global(.button-outline):hover {
+  background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.46);box-shadow:0 7px 18px #00000026
+}
+.hero :global(.design-wall) {
+  border-color:rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(12,12,13,.3));box-shadow:0 30px 80px rgba(0,0,0,.28)
+}
+.hero :global(.wall-card) {
+  background:#181513
+}
+.hero :global(.wall-card) span {
+  background:#F7F1E9;color:#0C0C0D
+}
+:global(.admin-hero-preview) :global(.hero-background) {
+  position:absolute
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero h1>span {
+    transform:none
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero h1>span {
+    opacity:1
+  }
+}
+.hero {
+  @include m.light-module {
+    background: var(--bg);
+    color: var(--ink);
+  }
+}
+.hero h1, .hero h1 :global(.period), .hero :global(.hero-title) {
+  @include m.light-module {
+    color: var(--ink);
+  }
+}
+.hero h1 > span:nth-child(3) {
+  @include m.light-module {
+    color: #5a554f;
+  }
+}
+.hero :global(.button-outline) {
+  @include m.light-module {
+    border-color: rgba(22, 20, 18, 0.22);
+    background: rgba(22, 20, 18, 0.03);
+    color: var(--ink);
+  }
+}
+.hero :global(.button-outline):hover {
+  @include m.light-module {
+    border-color: rgba(22, 20, 18, 0.4);
+    background: rgba(22, 20, 18, 0.08);
+  }
+}
+.heroCtaGhost {
+  @include m.light-module {
+    color: #4a4540;
+    border-bottom-color: rgba(22, 20, 18, 0.28);
+  }
+}
+.heroCtaGhost:hover {
+  @include m.light-module {
+    color: var(--ink);
+    border-bottom-color: rgba(22, 20, 18, 0.7);
+  }
+}
 .hero {
   --hero-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --hero-pad: clamp(18px, 4.5vw, 64px);
@@ -29,9 +153,9 @@ body::-webkit-scrollbar {
   --hero-art-ratio: 1.0453;
   --hero-shadow: rgba(0, 0, 0, 0.44);
   --hero-word-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.3),
-    0 8px 20px rgba(0, 0, 0, 0.5),
-    0 28px 70px rgba(0, 0, 0, 0.6);
+  0 2px 0 rgba(0, 0, 0, 0.3),
+  0 8px 20px rgba(0, 0, 0, 0.5),
+  0 28px 70px rgba(0, 0, 0, 0.6);
 
   position: relative;
   z-index: 0;
@@ -47,21 +171,12 @@ body::-webkit-scrollbar {
   background: var(--bg);
   color: var(--ink);
 }
-
-/* Full-bleed backdrop: cover the whole hero, padding included.
-   Do NOT give this a grid placement — that would confine the absolute
-   element to the grid area instead of the hero's padding box. */
-.hero > .hero-background {
+.hero > :global(.hero-background) {
   inset: 0;
   width: 100%;
   height: 100%;
 }
-
-/* ------------------------------------------------------------
-   Stage — the only container-query context in the hero
-   ------------------------------------------------------------ */
-
-.hero-stage {
+.heroStage {
   position: relative;
   z-index: 1;
   grid-row: 1;
@@ -70,54 +185,35 @@ body::-webkit-scrollbar {
   min-height: 0;
   container-type: size;
 }
-
-/* Shared geometry, computed on the children (never on the container).
-   art-h  = height of the visible artwork
-   art-w  = wrapper width; the ratio matches the sculpture engine branch,
-            so the visible image is 1.5 x art-h wide and its bottom lands
-            on the wrapper's bottom edge (16px engine band at the top).
-   pair-h = word top -> artwork bottom. */
-.hero-word,
-.hero-art {
+.heroWord, .heroArt {
   --hero-word-h: calc(
-    var(--hero-word-size) * var(--hero-word-lh) * var(--hero-word-lines)
+  var(--hero-word-size) * var(--hero-word-lh) * var(--hero-word-lines)
   );
   --hero-art-h: min(
-    calc(100cqh - var(--hero-visible) * var(--hero-word-h)),
-    calc(var(--hero-img-factor) * 100cqw / 1.5),
-    var(--hero-art-cap)
+  calc(100cqh - var(--hero-visible) * var(--hero-word-h)),
+  calc(var(--hero-img-factor) * 100cqw / 1.5),
+  var(--hero-art-cap)
   );
   --hero-art-w: calc(var(--hero-art-h) / var(--hero-art-ratio));
   --hero-pair-h: calc(
-    var(--hero-art-h) + var(--hero-visible) * var(--hero-word-h)
+  var(--hero-art-h) + var(--hero-visible) * var(--hero-word-h)
   );
 }
-
-/* Tall AND wide stages can afford the engine's >=640px frame, which draws
-   the same artwork noticeably larger. Both conditions matter: a tall but
-   narrow stage is width-limited, and switching the ratio there would leave
-   a gap under the image. 1.0453 keeps the frame just under 640px; 1.1107
-   fills a frame above it without overflowing the bottom row. */
 @container (min-height: 780px) and (min-width: 1367px) {
-  .hero-word,
-  .hero-art {
+  .heroWord, .heroArt {
     --hero-art-ratio: 1.1107;
     --hero-art-cap: 1200px;
+
   }
 }
-
-/* ------------------------------------------------------------
-   Giant word — decorative, behind the collage
-   ------------------------------------------------------------ */
-
-.hero-word {
+.heroWord {
   position: absolute;
   /* Bottom-anchored by default, but never leave a huge void under the header
-     on tall phones: cap the top gap so the word lifts up instead. */
+  on tall phones: cap the top gap so the word lifts up instead. */
   top: clamp(
-    0px,
-    calc(100cqh - var(--hero-pair-h)),
-    clamp(10px, 3cqh, 28px)
+  0px,
+  calc(100cqh - var(--hero-pair-h)),
+  clamp(10px, 3cqh, 28px)
   );
   left: 0;
   right: 0;
@@ -141,60 +237,48 @@ body::-webkit-scrollbar {
   pointer-events: none;
   user-select: none;
   /* The word has to read as one surface turning with the wall behind it, so
-     the ink and the soft shadow cross-fade on a theme switch instead of
-     snapping. Both values come from --ink / --hero-word-shadow. */
+  the ink and the soft shadow cross-fade on a theme switch instead of
+  snapping. Both values come from --ink / --hero-word-shadow. */
   transition:
-    color 220ms ease,
-    text-shadow 220ms ease;
+  color 220ms ease,
+  text-shadow 220ms ease;
 }
-
-.hero-word-line {
+.heroWordLine {
   display: inline-flex;
   align-items: flex-start;
   transition: color 220ms ease;
 }
-
-/* WEAR YOUR = solid white for crisp readability on responsive. */
-.hero-word-line:not(:last-child) {
+.heroWordLine:not(:last-child) {
   color: #FFFFFF;
   text-shadow: var(--hero-word-shadow);
 }
-
-/* PRIDE = solid orange (hard color, no gradient overlap). */
-.hero-word-line:last-child {
+.heroWordLine:last-child {
   color: #FF6A00;
   text-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.28),
-    0 8px 28px rgba(255, 106, 0, 0.18);
+  0 2px 10px rgba(0, 0, 0, 0.28),
+  0 8px 28px rgba(255, 106, 0, 0.18);
 }
-
-.hero-word-char {
+.heroWordChar {
   display: inline-block;
   opacity: 0;
   transform: translateY(40px);
   transition:
-    transform 800ms var(--hero-ease),
-    opacity 600ms var(--hero-ease),
-    color 220ms ease;
+  transform 800ms var(--hero-ease),
+  opacity 600ms var(--hero-ease),
+  color 220ms ease;
   /* Keep the entrance stagger on transform/opacity only; the theme colour
-     has to swap right away, not wait for the last letter. */
+  has to swap right away, not wait for the last letter. */
   transition-delay:
-    var(--hero-char-delay, 0ms),
-    var(--hero-char-delay, 0ms),
-    0ms;
+  var(--hero-char-delay, 0ms),
+  var(--hero-char-delay, 0ms),
+  0ms;
   will-change: transform, opacity;
 }
-
-.hero.is-ready .hero-word-char {
+.hero:global(.is-ready) .heroWordChar {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ------------------------------------------------------------
-   Artwork — transparent collage in front of the word
-   ------------------------------------------------------------ */
-
-.hero-art {
+.heroArt {
   position: absolute;
   top: calc(100cqh - var(--hero-art-h) - 16px);
   left: 50%;
@@ -202,24 +286,22 @@ body::-webkit-scrollbar {
   width: var(--hero-art-w);
   height: calc(var(--hero-art-h) + 16px);
   /* The engine scales the collage past this frame; clip only the bottom at
-     the stage edge so it can't bleed into the copy row (no solid fill needed)
-     while the horizontal bleed stays full-width. */
+  the stage edge so it can't bleed into the copy row (no solid fill needed)
+  while the horizontal bleed stays full-width. */
   clip-path: inset(-100vmax -100vmax 0 -100vmax);
   opacity: 0;
   transform: translate(-50%, 20px);
   transition:
-    opacity 900ms var(--hero-ease),
-    transform 900ms var(--hero-ease);
+  opacity 900ms var(--hero-ease),
+  transform 900ms var(--hero-ease);
   transition-delay: 420ms;
   will-change: transform, opacity;
 }
-
-.hero.is-ready .hero-art {
+.hero:global(.is-ready) .heroArt {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-
-.hero-contact-shadow {
+.heroContactShadow {
   position: absolute;
   left: 50%;
   bottom: calc(var(--hero-art-h) * 0.015);
@@ -228,15 +310,13 @@ body::-webkit-scrollbar {
   height: calc(var(--hero-art-h) * 0.18);
   transform: translateX(-50%);
   background: radial-gradient(
-    ellipse at 50% 50%,
-    var(--hero-shadow) 0%,
-    transparent 68%
+  ellipse at 50% 50%,
+  var(--hero-shadow) 0%,
+  transparent 68%
   );
   pointer-events: none;
 }
-
-/* Thin orange rim light behind jerseys for separation (color-only). */
-.hero-art::before {
+.heroArt::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -246,19 +326,16 @@ body::-webkit-scrollbar {
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse at 50% 52%,
-    rgba(255, 106, 0, 0) 52%,
-    rgba(255, 106, 0, 0.22) 62%,
-    rgba(255, 106, 0, 0) 74%
+  ellipse at 50% 52%,
+  rgba(255, 106, 0, 0) 52%,
+  rgba(255, 106, 0, 0.22) 62%,
+  rgba(255, 106, 0, 0) 74%
   );
   filter: blur(8px);
   pointer-events: none;
   z-index: 0;
 }
-
-/* The engine root must stay transparent and must not clip the scaled image.
-   Only the .hero-art wrapper is animated, never the SculptureHero root. */
-.hero-art > .hero-liquid-sculpture {
+.heroArt > :global(.hero-liquid-sculpture) {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -270,21 +347,14 @@ body::-webkit-scrollbar {
   overflow: visible;
   container-type: normal;
 }
-
-/* Desktop: tuck the collage a little smaller and lower (bottom stays anchored
-   on the stage edge), so it doesn't crowd the headline behind it. */
 @media (min-width: 1024px) {
-  .hero-art > .hero-liquid-sculpture {
+  .heroArt > :global(.hero-liquid-sculpture) {
     transform: scale(0.93);
     transform-origin: 50% 100%;
+
   }
 }
-
-/* ------------------------------------------------------------
-   Bottom row
-   ------------------------------------------------------------ */
-
-.hero-bottom {
+.heroBottom {
   position: relative;
   z-index: 3;
   grid-row: 2;
@@ -294,27 +364,24 @@ body::-webkit-scrollbar {
   justify-content: space-between;
   gap: clamp(24px, 4vw, 64px);
   padding: clamp(14px, 2vh, 22px) 0
-    calc(clamp(18px, 3vh, 30px) + env(safe-area-inset-bottom, 0px));
+  calc(clamp(18px, 3vh, 30px) + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   opacity: 0;
   transform: translateY(18px);
   transition:
-    opacity 700ms var(--hero-ease),
-    transform 700ms var(--hero-ease);
+  opacity 700ms var(--hero-ease),
+  transform 700ms var(--hero-ease);
   transition-delay: 760ms;
 }
-
-.hero.is-ready .hero-bottom {
+.hero:global(.is-ready) .heroBottom {
   opacity: 1;
   transform: translateY(0);
 }
-
-.hero-bottom-copy {
+.heroBottomCopy {
   min-width: 0;
   flex: 1 1 auto;
 }
-
-.hero .hero-bottom-title {
+.hero .heroBottomTitle {
   display: block;
   margin: 0 0 10px;
   font-family: "Outfit", sans-serif;
@@ -325,8 +392,7 @@ body::-webkit-scrollbar {
   text-transform: uppercase;
   color: var(--ink);
 }
-
-.hero-bottom-sub {
+.heroBottomSub {
   max-width: 46ch;
   margin: 0;
   font-family: "Outfit", "DM Sans", sans-serif;
@@ -334,17 +400,13 @@ body::-webkit-scrollbar {
   line-height: 1.55;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
-
-.hero-bottom-actions {
+.heroBottomActions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: clamp(16px, 2.2vw, 28px);
 }
-
-/* -- Buttons -- */
-
-.hero-cta {
+.heroCta {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -357,18 +419,16 @@ body::-webkit-scrollbar {
   text-decoration: none;
   border: 0;
   transition:
-    transform 220ms var(--hero-ease),
-    background-color 220ms ease,
-    color 220ms ease,
-    border-color 220ms ease;
+  transform 220ms var(--hero-ease),
+  background-color 220ms ease,
+  color 220ms ease,
+  border-color 220ms ease;
 }
-
-.hero-cta:focus-visible {
+.heroCta:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
-
-.hero-cta--primary {
+.heroCtaPrimary {
   padding: 14px 24px;
   border-radius: 999px;
   background: #FF6A00;
@@ -377,8 +437,7 @@ body::-webkit-scrollbar {
   box-shadow: 0 10px 28px rgba(255, 106, 0, 0.24);
   justify-content: center;
 }
-
-.hero-cta-arrow {
+.heroCtaArrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -388,77 +447,78 @@ body::-webkit-scrollbar {
   background: color-mix(in srgb, var(--accent-ink) 13%, transparent);
   transition: transform 260ms var(--hero-ease);
 }
-
-.hero-cta--ghost {
+.heroCtaGhost {
   gap: 8px;
   padding: 12px 0;
   border-bottom: 1px solid
-    color-mix(in srgb, var(--ink) 32%, transparent);
+  color-mix(in srgb, var(--ink) 32%, transparent);
   color: var(--ink);
 }
-
-.hero-cta--ghost svg {
+.heroCtaGhost svg {
   transition: transform 260ms var(--hero-ease);
 }
-
 @media (hover: hover) and (pointer: fine) {
-  .hero-cta--primary:hover {
+  .heroCtaPrimary:hover {
     transform: translateY(-2px);
-  }
-  .hero-cta--primary:hover .hero-cta-arrow {
-    transform: translate(2px, -2px);
-  }
-  .hero-cta--primary:active {
-    transform: translateY(0);
-  }
-  .hero-cta--ghost:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .hero-cta--ghost:hover svg {
-    transform: translate(2px, -2px);
+
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  .heroCtaPrimary:hover .heroCtaArrow {
+    transform: translate(2px, -2px);
 
-/* ------------------------------------------------------------
-   Light theme
-   ------------------------------------------------------------ */
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .heroCtaPrimary:active {
+    transform: translateY(0);
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero {
-  --hero-shadow: rgba(22, 18, 15, 0.2);
-  --hero-word-shadow:
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .heroCtaGhost:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .heroCtaGhost:hover svg {
+    transform: translate(2px, -2px);
+
+  }
+}
+.hero {
+  @include m.light-module {
+    --hero-shadow: rgba(22, 18, 15, 0.2);
+    --hero-word-shadow:
     0 3px 10px rgba(40, 28, 18, 0.1),
     0 12px 28px rgba(40, 28, 18, 0.12),
     0 30px 64px rgba(40, 28, 18, 0.08);
-  background: var(--bg);
+    background: var(--bg);
+  }
 }
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-word-line:not(:last-child) {
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--ink);
-  text-shadow: var(--hero-word-shadow);
+.heroWordLine:not(:last-child) {
+  @include m.light-module {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+    text-shadow: var(--hero-word-shadow);
+  }
 }
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-word-line:last-child {
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--accent);
-  text-shadow: var(--hero-word-shadow);
+.heroWordLine:last-child {
+  @include m.light-module {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--accent);
+    text-shadow: var(--hero-word-shadow);
+  }
 }
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-art::before {
-  display: none;
+.heroArt::before {
+  @include m.light-module {
+    display: none;
+  }
 }
-
-/* ============================================================
-   MOBILE / SMALL TABLET (<= 900px) — ONE SOURCE OF TRUTH
-   ------------------------------------------------------------
-   Geometry is vw-based so headline, collage and stage scale
-   together (320-430px, foldables, 768px tablet). No per-device
-   overrides for --hero-word-size/visible/img-factor/word-lines.
-   Stage height is content-sized (no 100svh dead band).
-   ============================================================ */
 @media (max-width: 900px) {
   .hero {
     /* vw-based geometry (single source of truth) */
@@ -484,15 +544,19 @@ body::-webkit-scrollbar {
     align-content: start;
     /* fixed header + safe area + small gap */
     padding-top: calc(96px + env(safe-area-inset-top, 0px) + 12px);
-  }
 
-  .hero-stage {
+  }
+}
+@media (max-width: 900px) {
+  .heroStage {
     /* explicit height for container-type:size; content-derived (no dead band) */
     height: calc(var(--m-top) + var(--m-line1-h) + (var(--m-pride-h) * var(--m-pride-visible)) + var(--m-art-h));
     min-height: 0;
-  }
 
-  .hero-word {
+  }
+}
+@media (max-width: 900px) {
+  .heroWord {
     top: var(--m-top);
     left: 0;
     right: 0;
@@ -506,21 +570,26 @@ body::-webkit-scrollbar {
     padding-inline: clamp(8px, 3vw, 20px);
     white-space: normal;
     overflow: visible;
-  }
 
-  .hero-word-line {
+  }
+}
+@media (max-width: 900px) {
+  .heroWordLine {
     white-space: nowrap;
-  }
 
-  /* PRIDE: line 2, ~1.75x (capped to fit 92% width), ~60% visible */
-  .hero-word-line:last-child {
+  }
+}
+@media (max-width: 900px) {
+  .heroWordLine:last-child {
     flex-basis: 100%;
     justify-content: center;
     font-size: var(--m-pride-size);
     line-height: 0.9;
-  }
 
-  .hero-art {
+  }
+}
+@media (max-width: 900px) {
+  .heroArt {
     /* overlap bottom ~40% of PRIDE; wrapper includes 16px engine band */
     --hero-art-h: var(--m-art-h);
     --hero-art-w: calc(var(--hero-art-h) / var(--hero-art-ratio));
@@ -530,52 +599,66 @@ body::-webkit-scrollbar {
     max-width: none;
     height: calc(var(--hero-art-h) + 16px);
     transform: translate(-50%, 20px);
-  }
 
-  .hero.is-ready .hero-art {
+  }
+}
+@media (max-width: 900px) {
+  .hero:global(.is-ready) .heroArt {
     transform: translate(-50%, 0);
-  }
 
-  /* Bottom row: stacked, full-width CTAs, 48px min tap, safe-area */
-  .hero-bottom {
+  }
+}
+@media (max-width: 900px) {
+  .heroBottom {
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
     padding-top: 14px;
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  }
 
-  .hero .hero-bottom-title {
+  }
+}
+@media (max-width: 900px) {
+  .hero .heroBottomTitle {
     margin-bottom: 8px;
     font-size: clamp(1.35rem, 6vw, 1.9rem);
+
   }
-
-  .hero-bottom-sub { max-width: 34ch; }
-
-  .hero-bottom-actions {
+}
+@media (max-width: 900px) {
+  .heroBottomSub {
+    max-width: 34ch;
+  }
+}
+@media (max-width: 900px) {
+  .heroBottomActions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
     gap: 10px;
-  }
 
-  .hero-cta {
+  }
+}
+@media (max-width: 900px) {
+  .heroCta {
     width: 100%;
     min-height: 48px;
     justify-content: center;
-  }
 
-  .hero-cta--primary {
+  }
+}
+@media (max-width: 900px) {
+  .heroCtaPrimary {
     padding: 14px 24px;
     justify-content: center;
+
   }
-
-  .hero-cta--ghost { padding: 12px 0; }
 }
-
-/* ------------------------------------------------------------
-   LANDSCAPE PHONES (height < 500px) — compact single-line fallback
-   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .heroCtaGhost {
+    padding: 12px 0;
+  }
+}
 @media (orientation: landscape) and (max-height: 500px) {
   .hero {
     --m-word-size: clamp(2rem, 7vw, 3.6rem);
@@ -594,106 +677,92 @@ body::-webkit-scrollbar {
     min-height: 0;
     grid-template-rows: auto auto;
     padding-top: calc(64px + env(safe-area-inset-top, 0px) + 8px);
-  }
 
-  .hero-stage {
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroStage {
     height: calc(var(--m-top) + (var(--m-line1-h) * 0.7) + var(--m-art-h));
     min-height: 180px;
-  }
 
-  .hero-word {
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroWord {
     top: var(--m-top);
     flex-wrap: nowrap;
     white-space: nowrap;
     gap: 0.16em;
     padding-inline: clamp(8px, 2vw, 20px);
-  }
 
-  .hero-word-line:last-child {
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroWordLine:last-child {
     flex-basis: auto;
     font-size: 1em;
     line-height: 0.95;
-  }
 
-  .hero-art {
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroArt {
     --hero-art-h: var(--m-art-h);
     --hero-art-w: calc(var(--hero-art-h) / var(--hero-art-ratio));
     top: calc(var(--m-top) + (var(--m-line1-h) * 0.7) - 16px);
     width: var(--hero-art-w);
     max-width: none;
-  }
 
-  .hero-bottom {
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroBottom {
     gap: 10px;
     padding-top: 10px;
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  }
 
-  .hero-bottom-actions { display: flex; flex-wrap: wrap; width: auto; }
-  .hero-cta { width: auto; }
+  }
 }
-
-/* ------------------------------------------------------------
-   Preloader (used globally by components/Preloader.tsx)
-   ------------------------------------------------------------ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ------------------------------------------------------------
-   Reduced motion
-   ------------------------------------------------------------ */
-
-@media (prefers-reduced-motion: reduce) {
-  
-
-  
-
-  .hero-word-char,
-  .hero-art,
-  .hero-bottom {
-    transition: none;
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroBottomActions {
+    display: flex; flex-wrap: wrap; width: auto;
   }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .heroCta {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroWordChar, .heroArt, .heroBottom {
+    transition: none;
 
-  .hero-word-char {
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroWordChar {
     opacity: 1;
     transform: none;
-  }
 
-  .hero-art {
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroArt {
     opacity: 1;
     transform: translate(-50%, 0);
-  }
 
-  .hero-bottom {
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroBottom {
     opacity: 1;
     transform: none;
-  }
 
-  .hero-cta,
-  .hero-cta-arrow,
-  .hero-cta--ghost svg {
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroCta, .heroCtaArrow, .heroCtaGhost svg {
     transition: none;
+
   }
 }

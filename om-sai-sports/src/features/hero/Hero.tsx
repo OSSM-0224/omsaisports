@@ -7,6 +7,7 @@ import { HeroBackground } from "./HeroBackground";
 import { defaultSiteSettings, getSiteSettings } from "../../lib/siteSettings";
 import type { SiteSettings } from "../../lib/siteSettings";
 import { useTheme } from "../../components/theme/ThemeProvider";
+import styles from "./Hero.module.scss";
 
 /* ── Liquid sculpture tweaks ─────────────────────────────────────────
  * The art frame is deliberately narrow (under 640px), so the sculpture
@@ -72,17 +73,17 @@ export default function Hero() {
     <section
       id="top"
       ref={heroRef}
-      className={`hero${ready ? " is-ready" : ""}`}
+      className={`${styles.hero}${ready ? " is-ready" : ""}`}
     >
       <HeroBackground settings={settings} appearance={theme} />
 
-      <div className="hero-stage">
-        <div className="hero-word" aria-hidden="true">
+      <div className={styles.heroStage}>
+        <div className={styles.heroWord} aria-hidden="true">
           {WORDS.map((word, wordIndex) => (
-            <span className="hero-word-line" key={word}>
+            <span className={styles.heroWordLine} key={word}>
               {word.split("").map((char, charIndex) => (
                 <span
-                  className="hero-word-char"
+                  className={styles.heroWordChar}
                   key={`${word}-${charIndex}`}
                   style={
                     {
@@ -97,8 +98,8 @@ export default function Hero() {
           ))}
         </div>
 
-        <div className="hero-art">
-          <span className="hero-contact-shadow" aria-hidden="true" />
+        <div className={styles.heroArt}>
+          <span className={styles.heroContactShadow} aria-hidden="true" />
           <SculptureHero
             src="/HeroSectionbackgrounImage.webp"
             darkSrc="/HeroSectionbackgrounImage.webp"
@@ -145,24 +146,24 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-bottom">
-        <div className="hero-bottom-copy">
-          <h1 className="hero-bottom-title">
+      <div className={styles.heroBottom}>
+        <div className={styles.heroBottomCopy}>
+          <h1 className={styles.heroBottomTitle}>
             We dress the team behind the victory.
           </h1>
-          <p className="hero-bottom-sub">
+          <p className={styles.heroBottomSub}>
             Custom jerseys for schools, colleges and clubs across Navi Mumbai,
             made since 2000.
           </p>
         </div>
 
-        <div className="hero-bottom-actions">
-          <a href="#designs" className="hero-cta hero-cta--primary">
+        <div className={styles.heroBottomActions}>
+          <a href="#designs" className={`${styles.heroCta} ${styles.heroCtaPrimary}`}>
             <span>Explore designs</span>
           </a>
           <a
             href={`https://wa.me/${WHATSAPP}`}
-            className="hero-cta hero-cta--ghost"
+            className={`${styles.heroCta} ${styles.heroCtaGhost}`}
             target="_blank"
             rel="noreferrer"
           >

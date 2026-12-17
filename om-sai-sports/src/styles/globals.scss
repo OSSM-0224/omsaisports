@@ -38,3 +38,16 @@ html[data-theme="light"],
 html.menu-open {
   overflow: hidden;
 }
+
+/* Scrollbar hiding moved out of hero.scss; stays global. */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

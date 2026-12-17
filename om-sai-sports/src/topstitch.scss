@@ -132,18 +132,13 @@
 }
 
 /* The silk wall turns light,so the type has to turn dark with it. */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero{
-  background: var(--bg);
+
+
+:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-title .period,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stat-value{
   color: var(--ink);
 }
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1 .period,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .hero-title,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-title .period,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-stat-value{
-  color: var(--ink);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero h1 > span:nth-child(3){
-  color: #5a554f;
-}
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-line--muted{
   color: #5a554f;
@@ -153,26 +148,13 @@
   color: var(--muted);
 }
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline{
-  border-color: rgba(22, 20, 18, 0.22);
-  background: rgba(22, 20, 18, 0.03);
-  color: var(--ink);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero .button-outline:hover{
-  border-color: rgba(22, 20, 18, 0.4);
-  background: rgba(22, 20, 18, 0.08);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost{
-  color: #4a4540;
-  border-bottom-color: rgba(22, 20, 18, 0.28);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-cta--ghost:hover{
-  color: var(--ink);
-  border-bottom-color: rgba(22, 20, 18, 0.7);
-}
+
+
+
+
 
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .hero-counter-total{
   color: rgba(22, 20, 18, 0.48);

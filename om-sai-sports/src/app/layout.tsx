@@ -18,7 +18,7 @@ import "../features/tap/tap.scss";
 import "../components/Navbar.module.scss";
 import "../components/theme/ThemeToggle.module.scss";
 import "../components/Preloader.module.scss";
-import "../features/hero/hero.scss";
+import "../features/hero/Hero.module.scss";
 
 const ogImage = "/HeroSectionbackgrounImage.webp";
 
