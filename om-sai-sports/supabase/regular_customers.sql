@@ -90,35 +90,62 @@ grant select, insert, update, delete on public.regular_order_players to authenti
 grant select, insert, update, delete on public.customer_balances to authenticated;
 grant select, insert, update, delete on public.admin_push_subscriptions to authenticated;
 
+drop policy if exists "Admin read regular_customers" on public.regular_customers;
 create policy "Admin read regular_customers" on public.regular_customers for select to authenticated using (true);
+drop policy if exists "Admin insert regular_customers" on public.regular_customers;
 create policy "Admin insert regular_customers" on public.regular_customers for insert to authenticated with check (true);
+drop policy if exists "Admin update regular_customers" on public.regular_customers;
 create policy "Admin update regular_customers" on public.regular_customers for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete regular_customers" on public.regular_customers;
 create policy "Admin delete regular_customers" on public.regular_customers for delete to authenticated using (true);
 
+drop policy if exists "Admin read regular_customer_jerseys" on public.regular_customer_jerseys;
 create policy "Admin read regular_customer_jerseys" on public.regular_customer_jerseys for select to authenticated using (true);
+drop policy if exists "Admin insert regular_customer_jerseys" on public.regular_customer_jerseys;
 create policy "Admin insert regular_customer_jerseys" on public.regular_customer_jerseys for insert to authenticated with check (true);
+drop policy if exists "Admin update regular_customer_jerseys" on public.regular_customer_jerseys;
 create policy "Admin update regular_customer_jerseys" on public.regular_customer_jerseys for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete regular_customer_jerseys" on public.regular_customer_jerseys;
 create policy "Admin delete regular_customer_jerseys" on public.regular_customer_jerseys for delete to authenticated using (true);
 
+drop policy if exists "Admin read regular_orders" on public.regular_orders;
 create policy "Admin read regular_orders" on public.regular_orders for select to authenticated using (true);
+drop policy if exists "Admin insert regular_orders" on public.regular_orders;
 create policy "Admin insert regular_orders" on public.regular_orders for insert to authenticated with check (true);
+drop policy if exists "Admin update regular_orders" on public.regular_orders;
 create policy "Admin update regular_orders" on public.regular_orders for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete regular_orders" on public.regular_orders;
 create policy "Admin delete regular_orders" on public.regular_orders for delete to authenticated using (true);
 
+drop policy if exists "Admin read regular_order_players" on public.regular_order_players;
 create policy "Admin read regular_order_players" on public.regular_order_players for select to authenticated using (true);
+drop policy if exists "Admin insert regular_order_players" on public.regular_order_players;
 create policy "Admin insert regular_order_players" on public.regular_order_players for insert to authenticated with check (true);
+drop policy if exists "Admin update regular_order_players" on public.regular_order_players;
 create policy "Admin update regular_order_players" on public.regular_order_players for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete regular_order_players" on public.regular_order_players;
 create policy "Admin delete regular_order_players" on public.regular_order_players for delete to authenticated using (true);
 
+drop policy if exists "Admin read customer_balances" on public.customer_balances;
 create policy "Admin read customer_balances" on public.customer_balances for select to authenticated using (true);
+drop policy if exists "Admin insert customer_balances" on public.customer_balances;
 create policy "Admin insert customer_balances" on public.customer_balances for insert to authenticated with check (true);
+drop policy if exists "Admin update customer_balances" on public.customer_balances;
 create policy "Admin update customer_balances" on public.customer_balances for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete customer_balances" on public.customer_balances;
 create policy "Admin delete customer_balances" on public.customer_balances for delete to authenticated using (true);
 
+drop policy if exists "Admin read admin_push_subscriptions" on public.admin_push_subscriptions;
 create policy "Admin read admin_push_subscriptions" on public.admin_push_subscriptions for select to authenticated using (true);
+drop policy if exists "Admin insert admin_push_subscriptions" on public.admin_push_subscriptions;
 create policy "Admin insert admin_push_subscriptions" on public.admin_push_subscriptions for insert to authenticated with check (true);
+drop policy if exists "Admin update admin_push_subscriptions" on public.admin_push_subscriptions;
 create policy "Admin update admin_push_subscriptions" on public.admin_push_subscriptions for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete admin_push_subscriptions" on public.admin_push_subscriptions;
 create policy "Admin delete admin_push_subscriptions" on public.admin_push_subscriptions for delete to authenticated using (true);
+
+-- Force PostgREST to pick up the new tables immediately.
+notify pgrst, 'reload schema';
 
 -- IMPORTANT:
 -- No anon/public policies are created. Customer portal uses server routes with service-role key.
