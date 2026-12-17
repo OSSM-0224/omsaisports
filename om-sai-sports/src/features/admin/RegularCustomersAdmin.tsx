@@ -191,8 +191,10 @@ function CustomersScreen() {
       <div className="admin-shell-inner">
         <header className="admin-topbar">
           <div className="admin-brandmark">
-            <span className="admin-eyebrow">Om Sai Sports</span>
-            <p className="admin-brand-sub">Regular customer portal</p>
+            <div className="admin-brandmark-meta">
+              <span className="admin-eyebrow">Om Sai Sports</span>
+              <p className="admin-brand-sub">Regular customer portal</p>
+            </div>
           </div>
           <div className="admin-topbar-actions">
             <Link className="admin-btn admin-btn-ghost" href="/">Website</Link>
@@ -217,7 +219,7 @@ function CustomersScreen() {
           <section className="admin-tile admin-tile-stats">
             <div className="admin-stat">
               <span className="admin-stat-label">Portal</span>
-              <span className="admin-stat-value" style={{ fontSize: 22 }}>Permanent link + PIN</span>
+              <span className="admin-stat-value">Permanent link + PIN</span>
               <span className="admin-stat-note">No balance. No order history shown to customer.</span>
             </div>
           </section>
