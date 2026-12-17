@@ -15,6 +15,7 @@ import "../components/design-card.scss";
 import "../components/design-viewer/viewer.scss";
 import "../design-detail.scss";
 import "../features/tap/tap.scss";
+import "../components/Navbar.module.scss";
 import "../features/hero/hero.scss";
 
 const ogImage = "/HeroSectionbackgrounImage.webp";

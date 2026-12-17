@@ -1,16 +1,11 @@
-﻿/* ──────────────────────────────────────────────────────────────
+/* ──────────────────────────────────────────────────────────────
    TOPSTITCH THEME SYSTEM
    Light / dark tokens,the theme toggle and the GSAP cloth switch.
    Loaded after night-atelier.css so it can paint the light world.
    ────────────────────────────────────────────────────────────── */
 
 /* ——— Toggle ——— */
-.pill-actions{
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
+
 
 .theme-toggle{
   position: relative;
@@ -169,75 +164,28 @@
 }
 
 /* Navigation */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill{
-  border-color: rgba(255, 255, 255, 0.8);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.92),
-    rgba(250, 249, 246, 0.74) 54%,
-    rgba(255, 255, 255, 0.64)
-  );
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 20, 18, 0.05),
-    0 16px 38px rgba(22, 20, 18, 0.12), 0 2px 8px rgba(22, 20, 18, 0.05);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill::after{
-  border-color: rgba(22, 20, 18, 0.055);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .glass-pill.is-scrolled{
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.97),
-    rgba(250, 249, 246, 0.92)
-  );
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22, 20, 18, 0.05),
-    0 18px 42px rgba(22, 20, 18, 0.15), 0 3px 10px rgba(22, 20, 18, 0.06);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .brand-sub{
-  color: #625d56;
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link{
-  color: #5a554f;
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link:hover,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-link[aria-current]{
-  color: var(--ink);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu{
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 8px 18px rgba(22, 20, 18, 0.18);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu:hover{
-  background: var(--ink);
-  color: var(--bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 22px rgba(22, 20, 18, 0.24);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu-dots{
-  background: rgba(12, 12, 13, 0.14);
-}
 
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .pill-menu:hover .pill-menu-dots{
-  background: rgba(255, 255, 255, 0.18);
-}
+
+
+
+
+
+
+
+
+
+
 
 /* The full-screen menu stays a dark atelier card. */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .menu-dialog{
-  --bg: #0c0c0d;
-  --ink: #f7f1e9;
-  --muted: #a9a29b;
-  --line: rgba(247, 241, 233, 0.14);
-  --accent-ink: #0c0c0d;
-  color: #f7f1e9;
-}
+
 
 /* Hero */
 :is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .eyebrow-chip{

@@ -32,3 +32,9 @@ html[data-theme="light"],
   background: var(--bg);
   color: var(--ink);
 }
+
+/* Phase 2: moved global shell rules */
+/* JS-coupled class toggled by Navbar.tsx. */
+html.menu-open {
+  overflow: hidden;
+}

@@ -1,4 +1,4 @@
-﻿/* ──────────────────────────────────────────────────────────────
+/* ──────────────────────────────────────────────────────────────
    NIGHT ATELIER — site-wide world matched to the hero
    Warm black surfaces,cream type,vermilion accent,hairlines.
    Loaded after the legacy sheet so the hero stays intact.
@@ -17,29 +17,29 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
 .button-outline:hover{background:rgba(247,241,233,.07);border-color:rgba(247,241,233,.38);box-shadow:0 8px 20px rgba(0,0,0,.28)}
 
 /* ——— Navigation ——— */
-.glass-pill{border-color:rgba(247,241,233,.13);background:linear-gradient(135deg,rgba(24,22,20,.84),rgba(12,12,13,.62) 54%,rgba(24,20,17,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.28),0 18px 44px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.24);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
-.glass-pill::after{border-color:rgba(247,241,233,.055)}
-.glass-pill.is-scrolled{background:linear-gradient(135deg,rgba(22,20,18,.94),rgba(10,10,11,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.3),0 20px 46px rgba(0,0,0,.48),0 3px 10px rgba(0,0,0,.3)}
-.brand-name{color:var(--ink)}
-.brand-sub{font-size:.7rem;letter-spacing:.1em;color:#9b938a;margin-top:4px}
-.pill-link{color:#aea69d}
-.pill-link:hover,.pill-link[aria-current]{color:var(--ink)}
-.pill-menu{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 18px rgba(0,0,0,.34)}
-.pill-menu:hover{background:var(--ink);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 22px rgba(0,0,0,.44)}
-.pill-menu-dots{background:rgba(12,12,13,.14)}
-.pill-menu:hover .pill-menu-dots{background:rgba(12,12,13,.16)}
-.pill-progress{background:var(--accent)}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ——— Full-screen menu contrast fixes after the token flip ——— */
-.menu-dialog{color:var(--ink)}
-.menu-brand{color:var(--ink)}
-.menu-close{color:var(--ink)}
-.menu-close:hover{background:var(--ink);border-color:var(--ink);color:var(--accent-ink)}
-.menu-close:hover .menu-close-icon{background:rgba(12,12,13,.12)}
-.menu-preview-cta{color:var(--ink)}
-.menu-meta,.menu-eyebrow,.menu-item-num,.menu-preview-tag,.menu-preview-cta,.menu-foot,.menu-foot a{font-size:.7rem}
-.menu-meta,.menu-eyebrow{color:#b5ada4}
-.menu-shell::after{display:none;background-image:none}
+
+
+
+
+
+
+
+
+
 .badge-ring{border-color:rgba(12,12,13,.34);animation-duration:40s}
 .est-crest{position:static;width:44px;height:44px;flex:0 0 auto}
 .est-year{position:relative;z-index:1;font:500 .7rem/1 "Outfit",sans-serif;letter-spacing:.08em;color:var(--accent-ink);white-space:nowrap}
@@ -125,7 +125,7 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
 @media(max-width:700px){
   .search{margin-top:0;flex:1;min-width:0}
   .search input{width:100%}
-  .menu-body{align-items:center}
+  
 }
 @media(max-width:600px){
   .client-marquee span{font-size:.82rem;padding:10px 15px}
@@ -140,7 +140,7 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit
   .design-detail-page{padding:105px 5vw 75px}
   .admin-page{padding:20px 4vw}
   .admin-dashboard h1{font-size:2.5rem}
-  .menu-close{width:42px;padding:0;justify-content:center}
+  
 }
 
 /* ——— Home only: stitching / under-construction state ——— */

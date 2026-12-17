@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
+import styles from "./Navbar.module.scss";
 import ThemeToggle from "./theme/ThemeToggle";
 
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920200218";
@@ -307,7 +308,7 @@ export default function Navbar() {
           </div>
 
           <span
-            className="pill-progress"
+            className={styles.pillProgress}
             aria-hidden="true"
             style={{ transform: `scaleX(${progress})` }}
           />
@@ -317,7 +318,7 @@ export default function Navbar() {
       <dialog
         ref={dialogRef}
         id="site-menu"
-        className="menu-dialog"
+        className={styles.menuDialog}
         aria-label="Site menu"
         onCancel={(event) => {
           event.preventDefault();
@@ -329,12 +330,12 @@ export default function Navbar() {
         onClose={() => setOpen(false)}
       >
         <div
-          className="menu-shell"
+          className={styles.menuShell}
           style={{ "--menu-accent": activeItem.color } as CSSProperties}
         >
-          <div className="menu-top">
+          <div className={styles.menuTop}>
             <a
-              className="menu-brand"
+              className={styles.menuBrand}
               href="/"
               data-cursor="HOME"
               onClick={(event) => {
@@ -353,22 +354,22 @@ export default function Navbar() {
               />
               OM SAI <em>SPORTS.</em>
             </a>
-            <span className="menu-meta">Navi Mumbai / India - time on the field</span>
-            <button className="menu-close" type="button" data-cursor="CLOSE" onClick={() => closeMenu()}>
+            <span className={styles.menuMeta}>Navi Mumbai / India - time on the field</span>
+            <button className={styles.menuClose} type="button" data-cursor="CLOSE" onClick={() => closeMenu()}>
               <span>Close</span>
-              <span className="menu-close-icon"><X size={16} /></span>
+              <span className={styles.menuCloseIcon}><X size={16} /></span>
             </button>
           </div>
 
-          <div className="menu-body">
-            <div className="menu-index">
-              <span className="menu-eyebrow">INDEX / 01-06</span>
-              <nav className="menu-list" aria-label="Site sections">
+          <div className={styles.menuBody}>
+            <div className={styles.menuIndex}>
+              <span className={styles.menuEyebrow}>INDEX / 01-06</span>
+              <nav className={styles.menuList} aria-label="Site sections">
                 {menuItems.map((item, index) => (
                   <a
                     key={item.label}
                     ref={(node) => { menuLinkRefs.current[index] = node; }}
-                    className="menu-item"
+                    className={styles.menuItem}
                     href={item.href ?? (isHome ? item.hash : `/${item.hash}`)}
                     data-cursor="GO TO"
                     style={{ "--item-color": item.color, "--item-index": index } as CSSProperties}
@@ -389,16 +390,16 @@ export default function Navbar() {
                       if (item.hash) navigateTo(item.hash);
                     }}
                   >
-                    <span className="menu-item-num">{item.number}</span>
-                    <span className="menu-item-label" data-text={item.label}><span>{item.label}</span></span>
-                    <span className="menu-item-arrow"><ArrowUpRight size={17} /></span>
+                    <span className={styles.menuItemNum}>{item.number}</span>
+                    <span className={styles.menuItemLabel} data-text={item.label}><span>{item.label}</span></span>
+                    <span className={styles.menuItemArrow}><ArrowUpRight size={17} /></span>
                   </a>
                 ))}
               </nav>
             </div>
 
-            <aside className="menu-preview">
-              <div className="menu-preview-art">
+            <aside className={styles.menuPreview}>
+              <div className={styles.menuPreviewArt}>
                 {menuItems.map((item, index) => (
                   <img
                     key={item.label}
@@ -409,15 +410,15 @@ export default function Navbar() {
                     className={index === activeIndex ? "is-active" : undefined}
                   />
                 ))}
-                <span className="menu-preview-tag"><i />{activeItem.tag}</span>
-                <span className="menu-preview-color" aria-hidden="true" />
+                <span className={styles.menuPreviewTag}><i />{activeItem.tag}</span>
+                <span className={styles.menuPreviewColor} aria-hidden="true" />
               </div>
-              <div className="menu-preview-copy">
+              <div className={styles.menuPreviewCopy}>
                 <b>{activeItem.title}</b>
                 <p>{activeItem.copy}</p>
               </div>
               <a
-                className="menu-preview-cta"
+                className={styles.menuPreviewCta}
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -428,14 +429,14 @@ export default function Navbar() {
             </aside>
           </div>
 
-          <div className="menu-foot">
-            <span className="menu-copy">© {new Date().getFullYear()} OM SAI SPORTS</span>
-            <div className="menu-foot-links">
+          <div className={styles.menuFoot}>
+            <span className={styles.menuCopy}>© {new Date().getFullYear()} OM SAI SPORTS</span>
+            <div className={styles.menuFootLinks}>
               <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} /></a>
               <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               <a href={`tel:${contactPhone.replace(/\s/g, "")}`}>{contactPhone}</a>
             </div>
-            <span className="menu-location">NAVI MUMBAI / IN</span>
+            <span className={styles.menuLocation}>NAVI MUMBAI / IN</span>
           </div>
         </div>
       </dialog>
