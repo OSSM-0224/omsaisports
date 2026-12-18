@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import styles from "./Admin.module.scss";
 
 type Order = {
   id: string;
@@ -323,42 +324,42 @@ function OrdersScreen() {
         : "Install the admin app on the phone, then tap Enable notifications and allow permission.";
 
   return (
-    <main className="admin-shell">
-      <div className="admin-shell-inner">
-        <header className="admin-topbar">
-          <div className="admin-brandmark">
-            <span className="admin-eyebrow">Om Sai Sports</span>
+    <main className={styles["admin-shell"]}>
+      <div className={styles["admin-shell-inner"]}>
+        <header className={styles["admin-topbar"]}>
+          <div className={styles["admin-brandmark"]}>
+            <span className={styles["admin-eyebrow"]}>Om Sai Sports</span>
             <p className="admin-brand-sub">Regular orders</p>
           </div>
-          <div className="admin-topbar-actions">
-            <Link className="admin-btn admin-btn-ghost" href="/">Website</Link>
-            <button className="admin-btn admin-btn-ghost" onClick={logout}><LogOut size={16} /> Logout</button>
+          <div className={styles["admin-topbar-actions"]}>
+            <Link className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} href="/">Website</Link>
+            <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} onClick={logout}><LogOut size={16} /> Logout</button>
           </div>
         </header>
 
         <AdminNav />
 
-        <div className="admin-bento">
-          <section className="admin-tile admin-tile-hero">
+        <div className={styles["admin-bento"]}>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-hero"]}`}>
             <div>
-              <span className="admin-eyebrow">Orders</span>
-              <h1 className="admin-hero-title">Regular Orders</h1>
-              <p className="admin-hero-copy">New customer orders appear here automatically. Open an order to see jersey, pieces, and roster.</p>
+              <span className={styles["admin-eyebrow"]}>Orders</span>
+              <h1 className={styles["admin-hero-title"]}>Regular Orders</h1>
+              <p className={styles["admin-hero-copy"]}>New customer orders appear here automatically. Open an order to see jersey, pieces, and roster.</p>
             </div>
-            <div className="admin-hero-meta">
-              <div className="admin-meta-pill"><strong>{newCount}</strong> new</div>
-              <div className="admin-meta-pill"><strong>{orders.length}</strong> total</div>
+            <div className={styles["admin-hero-meta"]}>
+              <div className={styles["admin-meta-pill"]}><strong>{newCount}</strong> new</div>
+              <div className={styles["admin-meta-pill"]}><strong>{orders.length}</strong> total</div>
             </div>
           </section>
 
-          <section className="admin-tile admin-tile-stats">
-            <div className="admin-stat">
-              <span className="admin-stat-label">Order notifications</span>
-              <span className="admin-stat-value" style={{ fontSize: 22 }}>{notifTitle}</span>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-stats"]}`}>
+            <div className={styles["admin-stat"]}>
+              <span className={styles["admin-stat-label"]}>Order notifications</span>
+              <span className={styles["admin-stat-value"]} style={{ fontSize: 22 }}>{notifTitle}</span>
               <span className="admin-stat-note">{notifNote}</span>
-              <div className="admin-inline-actions" style={{ marginTop: 4 }}>
+              <div className={styles["admin-inline-actions"]} style={{ marginTop: 4 }}>
                 <button
-                  className="admin-btn admin-btn-primary admin-btn-sm"
+                  className={`${styles["admin-btn"]} ${styles["admin-btn-primary"]} ${styles["admin-btn-sm"]}`}
                   type="button"
                   onClick={enableNotifications}
                   disabled={notifBusy === "enable"}
@@ -367,7 +368,7 @@ function OrdersScreen() {
                 </button>
                 {pushStatus?.configured && deviceSubscribed ? (
                   <button
-                    className="admin-btn admin-btn-ghost admin-btn-sm"
+                    className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`}
                     type="button"
                     onClick={sendTestNotification}
                     disabled={notifBusy === "test"}
@@ -379,11 +380,11 @@ function OrdersScreen() {
             </div>
           </section>
 
-          <section className="admin-tile admin-tile-library" style={{ gridColumn: "span 12" }}>
-            <div className="admin-tile-head">
-              <div><span className="admin-eyebrow">Inbox</span><h2 className="admin-tile-title">Latest orders</h2></div>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-library"]}`} style={{ gridColumn: "span 12" }}>
+            <div className={styles["admin-tile-head"]}>
+              <div><span className={styles["admin-eyebrow"]}>Inbox</span><h2 className={styles["admin-tile-title"]}>Latest orders</h2></div>
               <button
-                className="admin-btn admin-btn-ghost"
+                className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`}
                 type="button"
                 onClick={() => load({ quiet: true, announce: true })}
                 disabled={loading || refreshing}
@@ -391,43 +392,43 @@ function OrdersScreen() {
                 <RefreshCw size={16} /> {loading || refreshing ? "Refreshing..." : "Refresh"}
               </button>
             </div>
-            {msg ? <p className="admin-status" data-tone={msgTone} style={{ marginBottom: 12 }}>{msg}</p> : null}
+            {msg ? <p className={styles["admin-status"]} data-tone={msgTone} style={{ marginBottom: 12 }}>{msg}</p> : null}
             {newCount > 0 ? (
-              <div className="admin-note-box" style={{ marginTop: 0, marginBottom: 12 }}>
+              <div className={styles["admin-note-box"]} style={{ marginTop: 0, marginBottom: 12 }}>
                 <strong>{newCount} new order{newCount === 1 ? "" : "s"}</strong> waiting for review.
               </div>
             ) : null}
-            <div className="admin-list">
+            <div className={styles["admin-list"]}>
               {orders.map((order) => (
-                <article className="admin-card" key={order.id}>
-                  <div className="admin-card-head">
+                <article className={styles["admin-card"]} key={order.id}>
+                  <div className={styles["admin-card-head"]}>
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <div className="admin-order-jersey-thumb">
+                      <div className={styles["admin-order-jersey-thumb"]}>
                         {order.jersey?.image_url ? (
                           <img src={order.jersey.image_url} alt={order.jersey.name} loading="lazy" />
                         ) : (
-                          <div className="admin-order-jersey-empty"><Shirt size={22} /></div>
+                          <div className={styles["admin-order-jersey-empty"]}><Shirt size={22} /></div>
                         )}
                       </div>
                       <div>
-                        <h3 className="admin-card-title">{order.customer?.name || "Customer"}</h3>
-                        <p className="admin-card-sub">{order.jersey?.name || "Jersey"} • {fmtDate(order.created_at)}</p>
+                        <h3 className={styles["admin-card-title"]}>{order.customer?.name || "Customer"}</h3>
+                        <p className={styles["admin-card-sub"]}>{order.jersey?.name || "Jersey"} • {fmtDate(order.created_at)}</p>
                       </div>
                     </div>
-                    <span className={`admin-badge ${statusClass(order.status)}`}>{order.status.replace("_", " ")}</span>
+                    <span className={`${styles["admin-badge"]} ${statusClass(order.status)}`}>{order.status.replace("_", " ")}</span>
                   </div>
 
-                  <div className="admin-kv">
+                  <div className={styles["admin-kv"]}>
                     <div><span>Total pieces</span><strong>{order.total_pieces || order.players?.length || 0}</strong></div>
                     <div><span>Players</span><strong>{order.players?.length || 0}</strong></div>
                   </div>
 
-                  {order.customer_note ? <div className="admin-note-box"><strong>Note:</strong> {order.customer_note}</div> : null}
+                  {order.customer_note ? <div className={styles["admin-note-box"]}><strong>Note:</strong> {order.customer_note}</div> : null}
 
                   {order.players && order.players.length > 0 ? (
-                    <div className="admin-roster">
+                    <div className={styles["admin-roster"]}>
                       {order.players.map((p) => (
-                        <div className="admin-roster-row" key={p.id}>
+                        <div className={styles["admin-roster-row"]} key={p.id}>
                           <span>{p.player_name || "—"}</span>
                           <span>{p.jersey_number || "—"}</span>
                           <span>{p.size || "—"}</span>
@@ -435,18 +436,18 @@ function OrdersScreen() {
                       ))}
                     </div>
                   ) : order.roster_text ? (
-                    <div className="admin-note-box" style={{ marginTop: 12 }}><strong>Roster text:</strong>{"\n"}{order.roster_text}</div>
+                    <div className={styles["admin-note-box"]} style={{ marginTop: 12 }}><strong>Roster text:</strong>{"\n"}{order.roster_text}</div>
                   ) : null}
 
-                  <div className="admin-inline-actions">
-                    <button className="admin-btn admin-btn-ghost admin-btn-sm" type="button" disabled={busy === order.id + "seen"} onClick={() => setStatus(order.id, "seen")}>Mark seen</button>
-                    <button className="admin-btn admin-btn-ghost admin-btn-sm" type="button" disabled={busy === order.id + "in_progress"} onClick={() => setStatus(order.id, "in_progress")}>In progress</button>
-                    <button className="admin-btn admin-btn-primary admin-btn-sm" type="button" disabled={busy === order.id + "completed"} onClick={() => setStatus(order.id, "completed")}>Completed</button>
+                  <div className={styles["admin-inline-actions"]}>
+                    <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} type="button" disabled={busy === order.id + "seen"} onClick={() => setStatus(order.id, "seen")}>Mark seen</button>
+                    <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} type="button" disabled={busy === order.id + "in_progress"} onClick={() => setStatus(order.id, "in_progress")}>In progress</button>
+                    <button className={`${styles["admin-btn"]} ${styles["admin-btn-primary"]} ${styles["admin-btn-sm"]}`} type="button" disabled={busy === order.id + "completed"} onClick={() => setStatus(order.id, "completed")}>Completed</button>
                   </div>
                 </article>
               ))}
-              {loading && orders.length === 0 ? <div className="admin-empty">Loading orders...</div> : null}
-              {!loading && orders.length === 0 ? <div className="admin-empty">No orders yet. New orders from any customer link will appear here.</div> : null}
+              {loading && orders.length === 0 ? <div className={styles["admin-empty"]}>Loading orders...</div> : null}
+              {!loading && orders.length === 0 ? <div className={styles["admin-empty"]}>No orders yet. New orders from any customer link will appear here.</div> : null}
             </div>
           </section>
         </div>
