@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import "./admin-bento.scss";
+import "../features/admin/Admin.module.scss";
 import "../features/admin/AdminLogin.module.scss";
 
 export const metadata: Metadata = {
