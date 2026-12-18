@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, ChevronRight, LockKeyhole, LogOut, Package, Shirt, UserRound, X } from "lucide-react";
+import { CheckCircle2, ChevronRight, LockKeyhole, LogOut, Package, Plus, Shirt, UserRound, X } from "lucide-react";
 import { parseRoster } from "@/lib/regularRoster";
 
 type Jersey = {
@@ -29,8 +29,7 @@ export default function CustomerPortal({ token }: { token: string }) {
   const [error, setError] = useState("");
   const [data, setData] = useState<PortalData | null>(null);
   const [selectedJerseyId, setSelectedJerseyId] = useState("");
-  const [halfSleeve, setHalfSleeve] = useState<number>(0);
-  const [fullSleeve, setFullSleeve] = useState<number>(0);
+  const [pieces, setPieces] = useState("");
   const [rosterText, setRosterText] = useState("");
   const [rows, setRows] = useState<PlayerRow[]>([{ ...EMPTY_PLAYER }]);
   const [note, setNote] = useState("");
@@ -42,7 +41,9 @@ export default function CustomerPortal({ token }: { token: string }) {
   );
 
   const parsedPreview = useMemo(() => parseRoster(rosterText), [rosterText]);
-  const totalPieces = (Number(halfSleeve) || 0) + (Number(fullSleeve) || 0);
+  const piecesCount = Math.max(0, Math.floor(Number(pieces) || 0));
+  const typedRowCount = rows.filter((r) => r.player_name.trim() || r.jersey_number.trim() || r.size.trim()).length;
+  const totalPieces = piecesCount || typedRowCount || parsedPreview.length;
 
   useEffect(() => {
     let mounted = true;
@@ -113,8 +114,8 @@ export default function CustomerPortal({ token }: { token: string }) {
     }
     const typedRows = rows.filter((r) => r.player_name.trim() || r.jersey_number.trim() || r.size.trim());
     const finalPlayers = typedRows.length > 0 ? typedRows : parsedPreview;
-    if (finalPlayers.length === 0 && totalPieces === 0) {
-      setError("Add roster rows or piece count.");
+    if (finalPlayers.length === 0 && piecesCount === 0) {
+      setError("Add players or total pieces.");
       return;
     }
     setError("");
@@ -126,8 +127,7 @@ export default function CustomerPortal({ token }: { token: string }) {
         body: JSON.stringify({
           token,
           jersey_id: selectedJersey.id,
-          half_sleeve_count: Number(halfSleeve) || 0,
-          full_sleeve_count: Number(fullSleeve) || 0,
+          pieces: piecesCount,
           roster_text: rosterText,
           customer_note: note,
           players: finalPlayers,
@@ -135,9 +135,8 @@ export default function CustomerPortal({ token }: { token: string }) {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Could not submit order.");
-      setSuccess({ pieces: json.order?.total_pieces || totalPieces || finalPlayers.length, jersey: selectedJersey.name });
-      setHalfSleeve(0);
-      setFullSleeve(0);
+      setSuccess({ pieces: json.order?.total_pieces || totalPieces, jersey: selectedJersey.name });
+      setPieces("");
       setRosterText("");
       setRows([{ ...EMPTY_PLAYER }]);
       setNote("");
@@ -266,23 +265,27 @@ export default function CustomerPortal({ token }: { token: string }) {
               <span className="portal-step">02</span>
               <div>
                 <h2>Pieces</h2>
-                <p>Half sleeve / full sleeve count.</p>
+                <p>Total jerseys needed. All jerseys are half sleeve.</p>
               </div>
             </div>
             <div className="portal-counts">
               <label className="portal-field">
-                <span>Half Sleeve</span>
-                <input className="portal-input" type="number" min={0} value={halfSleeve} onChange={(e) => setHalfSleeve(Math.max(0, Number(e.target.value || 0)))} />
+                <span>Total pieces</span>
+                <input
+                  className="portal-input"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  value={pieces}
+                  onChange={(e) => setPieces(e.target.value.replace(/\D/g, "").slice(0, 4))}
+                  placeholder="0"
+                />
               </label>
-              <label className="portal-field">
-                <span>Full Sleeve</span>
-                <input className="portal-input" type="number" min={0} value={fullSleeve} onChange={(e) => setFullSleeve(Math.max(0, Number(e.target.value || 0)))} />
-              </label>
-              <div className="portal-total">
+              <div className="portal-total" aria-live="polite">
                 <Package size={18} />
                 <div>
                   <strong>{totalPieces}</strong>
-                  <span>Total pieces</span>
+                  <span>{piecesCount || !totalPieces ? "Total pieces" : "From roster"}</span>
                 </div>
               </div>
             </div>
@@ -303,20 +306,20 @@ export default function CustomerPortal({ token }: { token: string }) {
               </div>
               {rows.map((row, index) => (
                 <div className="portal-roster-row" key={index}>
-                  <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" />
-                  <input className="portal-input" value={row.jersey_number} onChange={(e) => updateRow(index, "jersey_number", e.target.value)} placeholder="16" />
-                  <input className="portal-input" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" />
+                  <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" aria-label="Player name" />
+                  <input className="portal-input" inputMode="numeric" value={row.jersey_number} onChange={(e) => updateRow(index, "jersey_number", e.target.value)} placeholder="16" aria-label="Jersey number" />
+                  <input className="portal-input" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" aria-label="Size" />
                   <button type="button" className="portal-row-remove" onClick={() => removeRow(index)} aria-label="Remove row"><X size={14} /></button>
                 </div>
               ))}
             </div>
-            <button type="button" className="portal-btn portal-btn-ghost" onClick={addRow}>+ Add player</button>
+            <button type="button" className="portal-btn portal-btn-ghost portal-add-row" onClick={addRow}><Plus size={15} /> Add player</button>
 
             <label className="portal-field portal-field-full">
               <span>Or paste list</span>
               <textarea
                 className="portal-input portal-textarea"
-                rows={6}
+                rows={4}
                 value={rosterText}
                 onChange={(e) => setRosterText(e.target.value)}
                 placeholder={"GRANTH 16 38\nARJUN 7 36\n..."}
@@ -346,7 +349,7 @@ export default function CustomerPortal({ token }: { token: string }) {
             </div>
             <label className="portal-field portal-field-full">
               <span>Note (optional)</span>
-              <textarea className="portal-input portal-textarea" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Delivery date / special instruction..." />
+              <textarea className="portal-input portal-textarea" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Delivery date / special instruction..." />
             </label>
             {error ? <p className="portal-error">{error}</p> : null}
             <button type="submit" className="portal-btn portal-btn-primary portal-submit" disabled={submitting || !selectedJersey}>
