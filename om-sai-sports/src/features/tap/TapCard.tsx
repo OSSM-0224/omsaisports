@@ -13,6 +13,7 @@ import {
   NfcGlyph,
   WhatsAppGlyph,
 } from "./TapIcons";
+import styles from "./Tap.module.scss";
 
 const whatsappMessage =
   "Hi OM SAI SPORTS! I tapped your NFC card. I'd like to know more about custom jerseys.";
@@ -139,27 +140,27 @@ export default function TapCard() {
   }, []);
 
   return (
-    <div className="tap-page">
-      <div className="tap-bg" aria-hidden="true">
-        <span className="tap-bg__glow tap-bg__glow--a" />
-        <span className="tap-bg__glow tap-bg__glow--b" />
-        <span className="tap-bg__noise" />
-        <span className="tap-bg__word">TAP</span>
+    <div className={styles["tap-page"]}>
+      <div className={styles["tap-bg"]} aria-hidden="true">
+        <span className={`${styles["tap-bg__glow"]} ${styles["tap-bg__glow--a"]}`} />
+        <span className={`${styles["tap-bg__glow"]} ${styles["tap-bg__glow--b"]}`} />
+        <span className={styles["tap-bg__noise"]} />
+        <span className={styles["tap-bg__word"]}>TAP</span>
       </div>
 
-      <span className="tap-rail tap-rail--left" aria-hidden="true">
+      <span className={`${styles["tap-rail"]} ${styles["tap-rail--left"]}`} aria-hidden="true">
         Custom teamwear - Since 2000
       </span>
-      <span className="tap-rail tap-rail--right" aria-hidden="true">
+      <span className={`${styles["tap-rail"]} ${styles["tap-rail--right"]}`} aria-hidden="true">
         Navi Mumbai - India
       </span>
 
-      <main className="tap-stage">
-        <div className="tap-card-frame">
-          <article className="tap-card" ref={cardRef}>
-            <header className="tap-topbar">
-              <div className="tap-brand">
-                <span className="tap-brand__mark">
+      <main className={styles["tap-stage"]}>
+        <div className={styles["tap-card-frame"]}>
+          <article className={styles["tap-card"]} ref={cardRef}>
+            <header className={styles["tap-topbar"]}>
+              <div className={styles["tap-brand"]}>
+                <span className={styles["tap-brand__mark"]}>
                   <img
                     src="/brand/oss-shield-sm.webp"
                     alt=""
@@ -167,7 +168,7 @@ export default function TapCard() {
                     height={30}
                   />
                 </span>
-                <span className="tap-brand__text">
+                <span className={styles["tap-brand__text"]}>
                   <b>
                     OM SAI <em>SPORTS</em>
                   </b>
@@ -176,10 +177,10 @@ export default function TapCard() {
               </div>
             </header>
 
-            <section className="tap-hero">
-              <div className="tap-emblem" aria-hidden="true">
-                <span className="tap-emblem__orbit" />
-                <span className="tap-emblem__disc">
+            <section className={styles["tap-hero"]}>
+              <div className={styles["tap-emblem"]} aria-hidden="true">
+                <span className={styles["tap-emblem__orbit"]} />
+                <span className={styles["tap-emblem__disc"]}>
                   <img
                     src="/brand/oss-shield-sm.webp"
                     alt=""
@@ -187,20 +188,20 @@ export default function TapCard() {
                     height={55}
                   />
                 </span>
-                <span className="tap-emblem__signal">
+                <span className={styles["tap-emblem__signal"]}>
                   <NfcGlyph />
                 </span>
               </div>
 
-              <h1 className="tap-title">
+              <h1 className={styles["tap-title"]}>
                 OM SAI
                 <br />
                 <em>SPORTS</em>
               </h1>
-              <p className="tap-tagline">
+              <p className={styles["tap-tagline"]}>
                 Custom jerseys for teams that <strong>mean it.</strong>
               </p>
-              <div className="tap-chips" aria-label="Specialities">
+              <div className={styles["tap-chips"]} aria-label="Specialities">
                 <span>Team kits</span>
                 <span>School &amp; college</span>
                 <span>Tournaments</span>
@@ -208,38 +209,38 @@ export default function TapCard() {
             </section>
 
             <a
-              className="tap-primary"
+              className={styles["tap-primary"]}
               href={buildWhatsAppUrl(whatsappMessage)}
               target="_blank"
               rel="noreferrer noopener"
               onPointerDown={tapFeedback}
             >
               <span
-                className="tap-icon3d tap-icon3d--primary"
+                className={`${styles["tap-icon3d"]} ${styles["tap-icon3d--primary"]}`}
                 data-icon="whatsapp"
                 aria-hidden="true"
               >
                 <WhatsAppGlyph />
               </span>
-              <span className="tap-primary__copy">
+              <span className={styles["tap-primary__copy"]}>
                 <b>Chat on WhatsApp</b>
                 <small>Tap to start your jersey enquiry</small>
               </span>
-              <span className="tap-primary__arrow" aria-hidden="true">
+              <span className={styles["tap-primary__arrow"]} aria-hidden="true">
                 <ArrowGlyph />
               </span>
             </a>
 
-            <div className="tap-divider">
+            <div className={styles["tap-divider"]}>
               <span>Quick links</span>
               <i aria-hidden="true" />
             </div>
 
-            <nav className="tap-links" aria-label="Find OM SAI SPORTS">
+            <nav className={styles["tap-links"]} aria-label="Find OM SAI SPORTS">
               {actions.map((action, index) => (
                 <a
                   key={action.id}
-                  className="tap-action"
+                  className={styles["tap-action"]}
                   href={action.href}
                   target={action.external ? "_blank" : undefined}
                   rel={action.external ? "noreferrer noopener" : undefined}
@@ -252,31 +253,31 @@ export default function TapCard() {
                   }
                 >
                   <span
-                    className="tap-icon3d"
+                    className={styles["tap-icon3d"]}
                     data-icon={action.id}
                     aria-hidden="true"
                   >
                     {action.icon}
                   </span>
-                  <span className="tap-action__copy">
+                  <span className={styles["tap-action__copy"]}>
                     <b>{action.label}</b>
                     <small title={action.detail}>{action.detail}</small>
                   </span>
-                  <span className="tap-action__arrow" aria-hidden="true">
+                  <span className={styles["tap-action__arrow"]} aria-hidden="true">
                     <ArrowGlyph />
                   </span>
                 </a>
               ))}
             </nav>
 
-            <footer className="tap-footer">
+            <footer className={styles["tap-footer"]}>
               <span>Navi Mumbai · Since 2000</span>
               <span>{BRAND.phoneDisplay}</span>
             </footer>
           </article>
         </div>
 
-        <p className="tap-credit">
+        <p className={styles["tap-credit"]}>
           NFC digital card <span aria-hidden="true">/</span> OM SAI SPORTS
         </p>
       </main>
