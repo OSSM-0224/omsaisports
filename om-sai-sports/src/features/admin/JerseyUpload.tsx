@@ -24,6 +24,7 @@ import ThemeToggle from "../../components/theme/ThemeToggle";
 import AdminLoginScreen from "./AdminLoginScreen";
 import AdminJerseyPreview from "./AdminJerseyPreview";
 import AdminNav from "./AdminNav";
+import styles from "./Admin.module.scss";
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
 
@@ -270,20 +271,20 @@ export default function JerseyUpload() {
   }
 
   return (
-    <main className="admin-shell">
+    <main className={styles["admin-shell"]}>
       <ThemeToggle floating />
-      <div className="admin-shell-inner">
-        <div className="admin-topbar">
-          <a className="admin-brandmark" href="/" aria-label="OM SAI SPORTS home">
+      <div className={styles["admin-shell-inner"]}>
+        <div className={styles["admin-topbar"]}>
+          <a className={styles["admin-brandmark"]} href="/" aria-label="OM SAI SPORTS home">
             <img src="/brand/oss-shield-sm.webp" alt="" width="96" height="120" />
-            <span className="admin-brandmark-meta">
-              <span className="admin-brandmark-name">OM SAI SPORTS</span>
-              <span className="admin-brandmark-sub">Catalog control room</span>
+            <span className={styles["admin-brandmark-meta"]}>
+              <span className={styles["admin-brandmark-name"]}>OM SAI SPORTS</span>
+              <span className={styles["admin-brandmark-sub"]}>Catalog control room</span>
             </span>
           </a>
-          <div className="admin-topbar-actions">
+          <div className={styles["admin-topbar-actions"]}>
             <button
-              className="admin-btn admin-btn-ghost"
+              className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`}
               onClick={() => {
                 cancelEdit();
                 window.scrollTo({ top: 0, behavior: "smooth" });
@@ -294,7 +295,7 @@ export default function JerseyUpload() {
               New design
             </button>
             <button
-              className="admin-btn admin-btn-ghost"
+              className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`}
               type="button"
               onClick={async () => {
                 await fetch("/api/admin/session", { method: "DELETE" });
@@ -310,67 +311,67 @@ export default function JerseyUpload() {
         </div>
         <AdminNav />
 
-        <div className="admin-bento">
-          <section className="admin-tile admin-tile-hero" aria-labelledby="admin-hero-title">
+        <div className={styles["admin-bento"]}>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-hero"]}`} aria-labelledby="admin-hero-title">
             <div>
-              <p className="admin-eyebrow">OM SAI SPORTS / PRIVATE</p>
-              <h1 id="admin-hero-title" className="admin-hero-title">
+              <p className={styles["admin-eyebrow"]}>OM SAI SPORTS / PRIVATE</p>
+              <h1 id="admin-hero-title" className={styles["admin-hero-title"]}>
                 Jersey
                 <br />
                 <span>catalog.</span>
               </h1>
-              <p className="admin-hero-copy">
+              <p className={styles["admin-hero-copy"]}>
                 Upload new designs, tune collar and sleeve colors, and keep the 3D catalog ready for every order.
               </p>
             </div>
-            <div className="admin-hero-meta">
-              <span className="admin-meta-pill">
+            <div className={styles["admin-hero-meta"]}>
+              <span className={styles["admin-meta-pill"]}>
                 Signed in
                 <strong title={session.user.email || ""}>{session.user.email}</strong>
               </span>
-              <span className="admin-meta-pill">
+              <span className={styles["admin-meta-pill"]}>
                 Workspace
                 <strong>Jersey designs</strong>
               </span>
             </div>
           </section>
 
-          <section className="admin-tile admin-tile-stats" aria-label="Catalog summary">
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-stats"]}`} aria-label="Catalog summary">
             <div>
-              <p className="admin-stat-label">Published designs</p>
-              <p className="admin-stat-value">
+              <p className={styles["admin-stat-label"]}>Published designs</p>
+              <p className={styles["admin-stat-value"]}>
                 {String(items.length).padStart(2, "0")}
                 <sup>items</sup>
               </p>
             </div>
-            <div className="admin-stat-foot">
-              <div className="admin-stat-row">
+            <div className={styles["admin-stat-foot"]}>
+              <div className={styles["admin-stat-row"]}>
                 <span>Mode</span>
                 <span>{editingId ? "Editing" : "Ready"}</span>
               </div>
-              <div className="admin-stat-row">
+              <div className={styles["admin-stat-row"]}>
                 <span>Category</span>
                 <span>{form.category}</span>
               </div>
             </div>
           </section>
 
-          <form className="admin-bento-form" onSubmit={publish}>
-            <section className="admin-tile admin-tile-form" aria-labelledby="design-details-title">
-              <div className="admin-tile-head">
+          <form className={styles["admin-bento-form"]} onSubmit={publish}>
+            <section className={`${styles["admin-tile"]} ${styles["admin-tile-form"]}`} aria-labelledby="design-details-title">
+              <div className={styles["admin-tile-head"]}>
                 <div>
-                  <p className="admin-eyebrow">{editingId ? "Editing design" : "New design"}</p>
-                  <h2 id="design-details-title" className="admin-tile-title">Design details</h2>
-                  <p className="admin-tile-desc">Name the jersey, pick a category, and set the colors used in previews.</p>
+                  <p className={styles["admin-eyebrow"]}>{editingId ? "Editing design" : "New design"}</p>
+                  <h2 id="design-details-title" className={styles["admin-tile-title"]}>Design details</h2>
+                  <p className={styles["admin-tile-desc"]}>Name the jersey, pick a category, and set the colors used in previews.</p>
                 </div>
-                <span className="admin-tile-index">01 / DETAILS</span>
+                <span className={styles["admin-tile-index"]}>01 / DETAILS</span>
               </div>
 
-              <div className="admin-form-grid">
-                <label className="admin-field admin-field-full">
-                  <span className="admin-label">Jersey name</span>
+              <div className={styles["admin-form-grid"]}>
+                <label className={`${styles["admin-field"]} ${styles["admin-field-full"]}`}>
+                  <span className={styles["admin-label"]}>Jersey name</span>
                   <input
-                    className="admin-input"
+                    className={styles["admin-input"]}
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     placeholder="NHPS Sports Edition"
@@ -378,10 +379,10 @@ export default function JerseyUpload() {
                   />
                 </label>
 
-                <label className="admin-field">
-                  <span className="admin-label">Category</span>
+                <label className={styles["admin-field"]}>
+                  <span className={styles["admin-label"]}>Category</span>
                   <select
-                    className="admin-select"
+                    className={styles["admin-select"]}
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value as FormState["category"] })}
                   >
@@ -391,10 +392,10 @@ export default function JerseyUpload() {
                   </select>
                 </label>
 
-                <label className="admin-field">
-                  <span className="admin-label">Jersey model</span>
+                <label className={styles["admin-field"]}>
+                  <span className={styles["admin-label"]}>Jersey model</span>
                   <select
-                    className="admin-select"
+                    className={styles["admin-select"]}
                     value={form.model}
                     onChange={(e) => setForm({ ...form, model: e.target.value as FormState["model"] })}
                   >
@@ -403,25 +404,25 @@ export default function JerseyUpload() {
                   </select>
                 </label>
 
-                <div className="admin-field">
-                  <span className="admin-label">Status <span className="admin-label-hint">{editingId ? editingId : "New draft"}</span></span>
-                  <div className="admin-input" style={{ display: "flex", alignItems: "center", color: "var(--muted)" }}>
+                <div className={styles["admin-field"]}>
+                  <span className={styles["admin-label"]}>Status <span className={styles["admin-label-hint"]}>{editingId ? editingId : "New draft"}</span></span>
+                  <div className={styles["admin-input"]} style={{ display: "flex", alignItems: "center", color: "var(--muted)" }}>
                     {editingId ? "Updating existing design" : "Will publish as a new design"}
                   </div>
                 </div>
 
-                <label className="admin-field">
-                  <span className="admin-label"><Palette size={14} /> {form.model === "round" ? "Neck color" : "Collar color"}</span>
-                  <div className="admin-color-row">
+                <label className={styles["admin-field"]}>
+                  <span className={styles["admin-label"]}><Palette size={14} /> {form.model === "round" ? "Neck color" : "Collar color"}</span>
+                  <div className={styles["admin-color-row"]}>
                     <input
-                      className="admin-color-swatch"
+                      className={styles["admin-color-swatch"]}
                       type="color"
                       value={form.collarColor}
                       onChange={(e) => setForm({ ...form, collarColor: e.target.value })}
                       aria-label={form.model === "round" ? "Neck color picker" : "Collar color picker"}
                     />
                     <input
-                      className="admin-input"
+                      className={styles["admin-input"]}
                       value={form.collarColor}
                       onChange={(e) => setForm({ ...form, collarColor: e.target.value })}
                       placeholder="#ffffff"
@@ -429,18 +430,18 @@ export default function JerseyUpload() {
                   </div>
                 </label>
 
-                <label className="admin-field">
-                  <span className="admin-label"><Palette size={14} /> Sleeve color</span>
-                  <div className="admin-color-row">
+                <label className={styles["admin-field"]}>
+                  <span className={styles["admin-label"]}><Palette size={14} /> Sleeve color</span>
+                  <div className={styles["admin-color-row"]}>
                     <input
-                      className="admin-color-swatch"
+                      className={styles["admin-color-swatch"]}
                       type="color"
                       value={form.sleeveColor}
                       onChange={(e) => setForm({ ...form, sleeveColor: e.target.value })}
                       aria-label="Sleeve color picker"
                     />
                     <input
-                      className="admin-input"
+                      className={styles["admin-input"]}
                       value={form.sleeveColor}
                       onChange={(e) => setForm({ ...form, sleeveColor: e.target.value })}
                       placeholder="#ffffff"
@@ -449,32 +450,32 @@ export default function JerseyUpload() {
                 </label>
               </div>
 
-              <div className="admin-form-actions">
-                <button className="admin-btn admin-btn-primary" type="submit" disabled={busy !== null}>
+              <div className={styles["admin-form-actions"]}>
+                <button className={`${styles["admin-btn"]} ${styles["admin-btn-primary"]}`} type="submit" disabled={busy !== null}>
                   <Save size={16} />
                   {busy === "save" ? (editingId ? "Updating..." : "Publishing...") : (editingId ? "Update design" : "Publish design")}
                 </button>
                 {editingId && (
-                  <button type="button" className="admin-btn admin-btn-ghost" onClick={cancelEdit} disabled={busy !== null}>
+                  <button type="button" className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} onClick={cancelEdit} disabled={busy !== null}>
                     Cancel edit
                   </button>
                 )}
               </div>
-              <p className="admin-status" data-tone={tone} role="status" aria-live="polite">{msg}</p>
+              <p className={styles["admin-status"]} data-tone={tone} role="status" aria-live="polite">{msg}</p>
             </section>
 
-            <section className="admin-tile admin-tile-preview" aria-labelledby="preview-title">
-              <div className="admin-tile-head">
+            <section className={`${styles["admin-tile"]} ${styles["admin-tile-preview"]}`} aria-labelledby="preview-title">
+              <div className={styles["admin-tile-head"]}>
                 <div>
-                  <p className="admin-eyebrow">Live preview</p>
-                  <h2 id="preview-title" className="admin-tile-title">Composition</h2>
-                  <p className="admin-tile-desc">A quick check before the design goes live.</p>
+                  <p className={styles["admin-eyebrow"]}>Live preview</p>
+                  <h2 id="preview-title" className={styles["admin-tile-title"]}>Composition</h2>
+                  <p className={styles["admin-tile-desc"]}>A quick check before the design goes live.</p>
                 </div>
-                <span className="admin-tile-index">02 / PREVIEW</span>
+                <span className={styles["admin-tile-index"]}>02 / PREVIEW</span>
               </div>
 
-              <div className="admin-preview-stage">
-                <div className="admin-preview-frame">
+              <div className={styles["admin-preview-stage"]}>
+                <div className={styles["admin-preview-frame"]}>
                   {previewImage ? (
                     <AdminJerseyPreview
                       imageUrl={form.imageUrl || form.thumbUrl}
@@ -484,30 +485,30 @@ export default function JerseyUpload() {
                       title={form.title || "Jersey preview"}
                     />
                   ) : (
-                    <div className="admin-preview-empty">
+                    <div className={styles["admin-preview-empty"]}>
                       <Shirt size={28} />
                       <p>Upload a design image to see the 3D preview here.</p>
                     </div>
                   )}
                 </div>
-                <div className="admin-preview-meta">
-                  <div className="admin-preview-chip">
-                    <span className="admin-preview-chip-label">Model</span>
-                    <div className="admin-preview-chip-value">
+                <div className={styles["admin-preview-meta"]}>
+                  <div className={styles["admin-preview-chip"]}>
+                    <span className={styles["admin-preview-chip-label"]}>Model</span>
+                    <div className={styles["admin-preview-chip-value"]}>
                       <code>{form.model === "round" ? "Round neck" : "Collar neck"}</code>
                     </div>
                   </div>
-                  <div className="admin-preview-chip">
-                    <span className="admin-preview-chip-label">{form.model === "round" ? "Neck" : "Collar"}</span>
-                    <div className="admin-preview-chip-value">
-                      <span className="admin-color-dot" style={{ background: form.collarColor }} aria-hidden="true" />
+                  <div className={styles["admin-preview-chip"]}>
+                    <span className={styles["admin-preview-chip-label"]}>{form.model === "round" ? "Neck" : "Collar"}</span>
+                    <div className={styles["admin-preview-chip-value"]}>
+                      <span className={styles["admin-color-dot"]} style={{ background: form.collarColor }} aria-hidden="true" />
                       <code>{form.collarColor}</code>
                     </div>
                   </div>
-                  <div className="admin-preview-chip">
-                    <span className="admin-preview-chip-label">Sleeves</span>
-                    <div className="admin-preview-chip-value">
-                      <span className="admin-color-dot" style={{ background: form.sleeveColor }} aria-hidden="true" />
+                  <div className={styles["admin-preview-chip"]}>
+                    <span className={styles["admin-preview-chip-label"]}>Sleeves</span>
+                    <div className={styles["admin-preview-chip-value"]}>
+                      <span className={styles["admin-color-dot"]} style={{ background: form.sleeveColor }} aria-hidden="true" />
                       <code>{form.sleeveColor}</code>
                     </div>
                   </div>
@@ -515,28 +516,28 @@ export default function JerseyUpload() {
               </div>
             </section>
 
-            <section className="admin-tile admin-tile-upload" aria-labelledby="thumb-upload-title">
-              <div className="admin-tile-head">
+            <section className={`${styles["admin-tile"]} ${styles["admin-tile-upload"]}`} aria-labelledby="thumb-upload-title">
+              <div className={styles["admin-tile-head"]}>
                 <div>
-                  <p className="admin-eyebrow">Asset</p>
-                  <h2 id="thumb-upload-title" className="admin-tile-title">Thumbnail image</h2>
-                  <p className="admin-tile-desc">Used on design cards across the site.</p>
+                  <p className={styles["admin-eyebrow"]}>Asset</p>
+                  <h2 id="thumb-upload-title" className={styles["admin-tile-title"]}>Thumbnail image</h2>
+                  <p className={styles["admin-tile-desc"]}>Used on design cards across the site.</p>
                 </div>
-                <span className="admin-tile-index">03 / THUMB</span>
+                <span className={styles["admin-tile-index"]}>03 / THUMB</span>
               </div>
 
-              <label className={`admin-dropzone ${busy === "thumb" ? "is-busy" : ""}`}>
-                <div className="admin-drop-icon">
+              <label className={`${styles["admin-dropzone"]} ${busy === "thumb" ? "is-busy" : ""}`}>
+                <div className={styles["admin-drop-icon"]}>
                   <ImageIcon size={20} />
                 </div>
-                <p className="admin-drop-title">{busy === "thumb" ? "Uploading thumbnail..." : "Choose thumbnail"}</p>
-                <p className="admin-drop-copy">JPG, PNG or WebP. Square or portrait works best.</p>
+                <p className={styles["admin-drop-title"]}>{busy === "thumb" ? "Uploading thumbnail..." : "Choose thumbnail"}</p>
+                <p className={styles["admin-drop-copy"]}>JPG, PNG or WebP. Square or portrait works best.</p>
                 {form.thumbUrl && (
-                  <div className="admin-drop-preview">
+                  <div className={styles["admin-drop-preview"]}>
                     <img src={form.thumbUrl} alt="Thumbnail preview" />
                   </div>
                 )}
-                <div className="admin-drop-file">
+                <div className={styles["admin-drop-file"]}>
                   <ArrowUpRight size={14} />
                   <span>{thumbName ? <><strong>Selected:</strong> {thumbName}</> : (form.thumbUrl ? "Thumbnail ready" : "No file selected")}</span>
                 </div>
@@ -544,28 +545,28 @@ export default function JerseyUpload() {
               </label>
             </section>
 
-            <section className="admin-tile admin-tile-upload" aria-labelledby="design-upload-title">
-              <div className="admin-tile-head">
+            <section className={`${styles["admin-tile"]} ${styles["admin-tile-upload"]}`} aria-labelledby="design-upload-title">
+              <div className={styles["admin-tile-head"]}>
                 <div>
-                  <p className="admin-eyebrow">Asset</p>
-                  <h2 id="design-upload-title" className="admin-tile-title">Design image</h2>
-                  <p className="admin-tile-desc">The main artwork used in the 3D viewer and detail page.</p>
+                  <p className={styles["admin-eyebrow"]}>Asset</p>
+                  <h2 id="design-upload-title" className={styles["admin-tile-title"]}>Design image</h2>
+                  <p className={styles["admin-tile-desc"]}>The main artwork used in the 3D viewer and detail page.</p>
                 </div>
-                <span className="admin-tile-index">04 / DESIGN</span>
+                <span className={styles["admin-tile-index"]}>04 / DESIGN</span>
               </div>
 
-              <label className={`admin-dropzone ${busy === "image" ? "is-busy" : ""}`}>
-                <div className="admin-drop-icon">
+              <label className={`${styles["admin-dropzone"]} ${busy === "image" ? "is-busy" : ""}`}>
+                <div className={styles["admin-drop-icon"]}>
                   <Upload size={20} />
                 </div>
-                <p className="admin-drop-title">{busy === "image" ? "Uploading design..." : "Choose design image"}</p>
-                <p className="admin-drop-copy">High quality JPG, PNG or WebP. This is the main jersey artwork.</p>
+                <p className={styles["admin-drop-title"]}>{busy === "image" ? "Uploading design..." : "Choose design image"}</p>
+                <p className={styles["admin-drop-copy"]}>High quality JPG, PNG or WebP. This is the main jersey artwork.</p>
                 {form.imageUrl && (
-                  <div className="admin-drop-preview">
+                  <div className={styles["admin-drop-preview"]}>
                     <img src={form.imageUrl} alt="Design preview" />
                   </div>
                 )}
-                <div className="admin-drop-file">
+                <div className={styles["admin-drop-file"]}>
                   <ArrowUpRight size={14} />
                   <span>{imageName ? <><strong>Selected:</strong> {imageName}</> : (form.imageUrl ? "Design image ready" : "No file selected")}</span>
                 </div>
@@ -574,55 +575,55 @@ export default function JerseyUpload() {
             </section>
           </form>
 
-          <section className="admin-tile admin-tile-library" aria-labelledby="library-title">
-            <div className="admin-library-head">
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-library"]}`} aria-labelledby="library-title">
+            <div className={styles["admin-library-head"]}>
               <div>
-                <p className="admin-eyebrow">Library</p>
-                <h2 id="library-title" className="admin-tile-title">Published jersey designs</h2>
-                <p className="admin-tile-desc">Every design here appears in the public catalog and 3D viewer.</p>
+                <p className={styles["admin-eyebrow"]}>Library</p>
+                <h2 id="library-title" className={styles["admin-tile-title"]}>Published jersey designs</h2>
+                <p className={styles["admin-tile-desc"]}>Every design here appears in the public catalog and 3D viewer.</p>
               </div>
-              <span className="admin-library-count">{String(items.length).padStart(2, "0")} total</span>
+              <span className={styles["admin-library-count"]}>{String(items.length).padStart(2, "0")} total</span>
             </div>
 
             {items.length === 0 ? (
-              <div className="admin-empty">
+              <div className={styles["admin-empty"]}>
                 <strong>No designs yet</strong>
                 Upload your first jersey design using the form above. It will show up here once published.
               </div>
             ) : (
-              <div className="admin-list" role="list">
+              <div className={styles["admin-list"]} role="list">
                 {items.map((d) => (
                   <article
                     key={d.id}
-                    className={`admin-list-item ${editingId === d.id ? "is-editing" : ""}`}
+                    className={`${styles["admin-list-item"]} ${editingId === d.id ? "is-editing" : ""}`}
                     role="listitem"
                   >
                     <img
-                      className="admin-list-thumb"
+                      className={styles["admin-list-thumb"]}
                       src={d.thumb || d.image || "/hero-poster.svg"}
                       alt={d.title}
                       loading="lazy"
                     />
-                    <div className="admin-list-body">
-                      <p className="admin-list-title" title={d.title}>{d.title}</p>
-                      <div className="admin-list-meta">
+                    <div className={styles["admin-list-body"]}>
+                      <p className={styles["admin-list-title"]} title={d.title}>{d.title}</p>
+                      <div className={styles["admin-list-meta"]}>
                         <span>{d.id}</span>
                         <span>{d.category}</span>
                         <span>{d.model === "round" ? "round neck" : "collar neck"}</span>
                         <span>
-                          <span className="admin-color-dot" style={{ background: d.collarColor || d.accent || "#888" }} aria-hidden="true" />
+                          <span className={styles["admin-color-dot"]} style={{ background: d.collarColor || d.accent || "#888" }} aria-hidden="true" />
                           {d.model === "round" ? "neck" : "collar"} {d.collarColor || "-"}
                         </span>
                         <span>
-                          <span className="admin-color-dot" style={{ background: d.sleeveColor || "#888" }} aria-hidden="true" />
+                          <span className={styles["admin-color-dot"]} style={{ background: d.sleeveColor || "#888" }} aria-hidden="true" />
                           sleeves {d.sleeveColor || "-"}
                         </span>
                       </div>
                     </div>
-                    <div className="admin-list-actions">
+                    <div className={styles["admin-list-actions"]}>
                       <button
                         type="button"
-                        className="admin-icon-btn"
+                        className={styles["admin-icon-btn"]}
                         onClick={() => startEdit(d)}
                         aria-label={`Edit ${d.title}`}
                         title="Edit"
@@ -631,7 +632,7 @@ export default function JerseyUpload() {
                       </button>
                       <button
                         type="button"
-                        className="admin-icon-btn admin-icon-btn-danger"
+                        className={`${styles["admin-icon-btn"]} ${styles["admin-icon-btn-danger"]}`}
                         onClick={() => remove(d.id)}
                         aria-label={`Delete ${d.title}`}
                         title="Delete"
