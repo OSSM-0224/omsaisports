@@ -1,30 +1,59 @@
 import * as webpush from "web-push";
 import { getSupabaseServer } from "./supabaseServer";
 
-const publicKey = process.env.NEXT_PUBLIC_WEB_PUSH_PUBLIC_KEY;
-const privateKey = process.env.WEB_PUSH_PRIVATE_KEY;
-const subject = process.env.WEB_PUSH_SUBJECT || "mailto:omsaisports1975@gmail.com";
+function getVapidConfig() {
+  return {
+    publicKey: process.env.WEB_PUSH_PUBLIC_KEY || process.env.NEXT_PUBLIC_WEB_PUSH_PUBLIC_KEY || "",
+    privateKey: process.env.WEB_PUSH_PRIVATE_KEY || "",
+    subject: process.env.WEB_PUSH_SUBJECT || "mailto:omsaisports1975@gmail.com",
+  };
+}
 
-let configured = false;
+let configuredSignature = "";
+
 function ensureConfigured() {
-  if (configured) return true;
+  const { publicKey, privateKey, subject } = getVapidConfig();
   if (!publicKey || !privateKey) return false;
-  webpush.setVapidDetails(subject, publicKey, privateKey);
-  configured = true;
+  const signature = `${subject}|${publicKey}|${privateKey}`;
+  if (configuredSignature !== signature) {
+    webpush.setVapidDetails(subject, publicKey, privateKey);
+    configuredSignature = signature;
+  }
   return true;
 }
 
 export function isPushConfigured() {
+  const { publicKey, privateKey } = getVapidConfig();
   return Boolean(publicKey && privateKey);
 }
 
+export function getPushPublicKey() {
+  return getVapidConfig().publicKey;
+}
+
+function isValidSubscription(value: unknown): value is webpush.PushSubscription {
+  const sub = value as {
+    endpoint?: unknown;
+    keys?: { p256dh?: unknown; auth?: unknown };
+  } | null;
+  return Boolean(
+    sub &&
+      typeof sub.endpoint === "string" &&
+      sub.endpoint.startsWith("https://") &&
+      sub.keys &&
+      typeof sub.keys.p256dh === "string" &&
+      sub.keys.p256dh &&
+      typeof sub.keys.auth === "string" &&
+      sub.keys.auth,
+  );
+}
+
 export async function savePushSubscription(subscription: unknown) {
+  if (!isValidSubscription(subscription)) throw new Error("Invalid push subscription.");
   const db = getSupabaseServer();
-  const sub = subscription as { endpoint?: string };
-  if (!sub?.endpoint) throw new Error("Invalid subscription.");
   const { error } = await db.from("admin_push_subscriptions").upsert(
     {
-      endpoint: sub.endpoint,
+      endpoint: subscription.endpoint,
       subscription,
       last_seen: new Date().toISOString(),
     },
@@ -39,42 +68,83 @@ export async function removePushSubscription(endpoint: string) {
   if (error) throw new Error(error.message);
 }
 
+export async function getPushStatus() {
+  const db = getSupabaseServer();
+  const { count, error } = await db
+    .from("admin_push_subscriptions")
+    .select("id", { count: "exact", head: true });
+  if (error) throw new Error(error.message);
+  return {
+    configured: isPushConfigured(),
+    publicKey: getPushPublicKey(),
+    subscriptions: count ?? 0,
+  };
+}
+
+async function sendPushToAll(payload: Record<string, unknown>) {
+  if (!ensureConfigured()) {
+    return { configured: false, total: 0, sent: 0, failed: 0 };
+  }
+  const db = getSupabaseServer();
+  const { data, error } = await db.from("admin_push_subscriptions").select("endpoint,subscription");
+  if (error) throw new Error(error.message);
+  const subs = (data as { endpoint: string; subscription: unknown }[] | null) ?? [];
+  const body = JSON.stringify(payload);
+  let sent = 0;
+  let failed = 0;
+
+  await Promise.all(
+    subs.map(async (row) => {
+      if (!isValidSubscription(row.subscription)) {
+        failed += 1;
+        await db.from("admin_push_subscriptions").delete().eq("endpoint", row.endpoint);
+        return;
+      }
+      try {
+        await webpush.sendNotification(row.subscription, body, {
+          TTL: 60 * 60 * 12,
+          urgency: "high",
+          timeout: 10000,
+        });
+        sent += 1;
+      } catch (err: any) {
+        failed += 1;
+        const status = err?.statusCode;
+        if (status === 404 || status === 410) {
+          await db.from("admin_push_subscriptions").delete().eq("endpoint", row.endpoint);
+        } else {
+          console.warn("[push] send failed", status, err?.body || err?.message || err);
+        }
+      }
+    }),
+  );
+
+  return { configured: true, total: subs.length, sent, failed };
+}
+
 export async function sendNewOrderPush(payload: {
   customerName: string;
   jerseyName: string;
   totalPieces: number;
   orderId: string;
 }) {
-  if (!ensureConfigured()) return { sent: 0, skipped: true };
-  const db = getSupabaseServer();
-  const { data, error } = await db.from("admin_push_subscriptions").select("endpoint,subscription");
-  if (error) throw new Error(error.message);
-  const subs = (data as { endpoint: string; subscription: webpush.PushSubscription }[] | null) ?? [];
-  if (subs.length === 0) return { sent: 0, skipped: false };
-
-  const body = JSON.stringify({
+  return sendPushToAll({
     title: "New jersey order",
     body: `${payload.customerName} ne ${payload.jerseyName} ka order bheja${payload.totalPieces ? ` — ${payload.totalPieces} pieces` : ""}.`,
     url: "/admin/regular-orders",
+    icon: "/apple-touch-icon.png",
+    badge: "/favicon.png",
     orderId: payload.orderId,
   });
+}
 
-  let sent = 0;
-  await Promise.all(
-    subs.map(async (row) => {
-      try {
-        await webpush.sendNotification(row.subscription, body);
-        sent += 1;
-      } catch (err: any) {
-        const status = err?.statusCode;
-        if (status === 404 || status === 410) {
-          await db.from("admin_push_subscriptions").delete().eq("endpoint", row.endpoint);
-        } else {
-          console.warn("[push] send failed", status, err?.message || err);
-        }
-      }
-    }),
-  );
-
-  return { sent, skipped: false };
+export async function sendTestPush() {
+  return sendPushToAll({
+    title: "OM SAI SPORTS Admin",
+    body: "Test notification — new order alerts are working on this device.",
+    url: "/admin/regular-orders",
+    icon: "/apple-touch-icon.png",
+    badge: "/favicon.png",
+    tag: "omsai-test-alert",
+  });
 }
