@@ -8,14 +8,12 @@ import { BRAND } from "@/lib/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
 import "../styles/globals.scss";
-import "../styles.scss";
-import "../night-atelier.scss";
-import "../topstitch.scss";
+import "../sections/UnderConstruction.module.scss";
 import "../components/DesignShowcase.module.scss";
 import "../components/DesignCard.module.scss";
 import "../components/design-viewer/viewer.scss";
 import "../features/design/DesignDetail.module.scss";
-import "../features/tap/tap.scss";
+import "../features/tap/Tap.module.scss";
 import "../components/Navbar.module.scss";
 import "../components/theme/ThemeToggle.module.scss";
 import "../components/Preloader.module.scss";
