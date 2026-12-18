@@ -279,16 +279,3 @@
   color: var(--accent);
 }
 
-/* Under construction */
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-meta,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-kicker,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-lede,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-diagram-foot,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-orders-head,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-num,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-state,:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-footnote{
-  color: var(--muted);
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order:hover{
-  background: rgba(22, 20, 18, 0.03);
-}
-
-:is(html[data-theme="light"], .stitch-overlay[data-theme="light"]) .uc-order-track{
-  border-top-color: rgba(22, 20, 18, 0.22);
-}
-
