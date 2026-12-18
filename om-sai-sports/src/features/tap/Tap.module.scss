@@ -1,0 +1,901 @@
+﻿/* ============================================================
+   OM SAI SPORTS - NFC tap card
+   A self-contained link-in-bio page for the physical NFC card.
+   ============================================================ */
+
+.tap-page {
+  --tap-bg: #080706;
+  --tap-ink: #f7f1e9;
+  --tap-muted: #b2a89f;
+  --tap-dim: #93897f;
+  --tap-line: rgba(247, 241, 233, 0.1);
+  --tap-orange: #ff5a00;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(22px, 5vw, 52px) 16px;
+  overflow: hidden;
+  color: var(--tap-ink);
+  background:
+    radial-gradient(120% 90% at 82% -8%, rgba(255, 90, 0, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 4% 104%, rgba(132, 54, 0, 0.12), transparent 62%),
+    var(--tap-bg);
+  color-scheme: dark;
+  font-family: "Outfit", "DM Sans", sans-serif;
+}
+
+.tap-page ::selection {
+  color: #fff;
+  background: rgba(255, 90, 0, 0.32);
+}
+
+.tap-page a:focus-visible {
+  outline: 2px solid var(--tap-orange);
+  outline-offset: 3px;
+}
+
+.tap-page img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Background ---------- */
+
+.tap-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tap-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+.tap-bg__glow--a {
+  top: -28vw;
+  right: -18vw;
+  width: 62vw;
+  height: 62vw;
+  min-width: 420px;
+  min-height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 90, 0, 0.18) 0%,
+    rgba(255, 90, 0, 0.05) 42%,
+    transparent 72%
+  );
+  animation: tap-drift-a 20s ease-in-out infinite alternate;
+}
+
+.tap-bg__glow--b {
+  bottom: -30vw;
+  left: -20vw;
+  width: 58vw;
+  height: 58vw;
+  min-width: 380px;
+  min-height: 380px;
+  background: radial-gradient(
+    circle,
+    rgba(133, 53, 0, 0.2) 0%,
+    rgba(133, 53, 0, 0.04) 48%,
+    transparent 74%
+  );
+  animation: tap-drift-b 26s ease-in-out infinite alternate;
+}
+
+.tap-bg__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.tap-bg__word {
+  position: absolute;
+  left: 50%;
+  bottom: -15vw;
+  transform: translateX(-50%);
+  color: transparent;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(14rem, 40vw, 34rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.12em;
+  white-space: nowrap;
+  opacity: 0.55;
+  -webkit-text-stroke: 1px rgba(247, 241, 233, 0.05);
+  user-select: none;
+}
+
+/* ---------- Side rails ---------- */
+
+.tap-rail {
+  position: fixed;
+  top: 50%;
+  z-index: 2;
+  color: rgba(247, 241, 233, 0.28);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tap-rail--left {
+  left: 26px;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+.tap-rail--right {
+  right: 26px;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+/* ---------- Stage + card shell ---------- */
+
+.tap-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(460px, 100%);
+  gap: 16px;
+}
+
+.tap-card-frame {
+  width: 100%;
+  perspective: 1600px;
+  animation: tap-frame-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.tap-card {
+  position: relative;
+  border: 1px solid rgba(247, 241, 233, 0.12);
+  border-radius: 28px;
+  padding: clamp(16px, 4.4vw, 22px);
+  padding-bottom: clamp(16px, 4vw, 20px);
+  overflow: hidden;
+  /* No transform at rest: a standing 3D transform rasterises the text on a
+     blurred GPU layer. It is only added while the pointer actively tilts. */
+  transform: none;
+  transform-origin: 50% 30%;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(72% 42% at 82% 0%, rgba(255, 90, 0, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), transparent 28%),
+    linear-gradient(160deg, #171412, #0e0d0c 58%, #100e0c);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.42),
+    0 30px 80px rgba(0, 0, 0, 0.62);
+}
+
+.tap-card:global(.is-tilting) {
+  transform: perspective(1600px) rotateX(var(--tap-rx, 0deg))
+    rotateY(var(--tap-ry, 0deg));
+  will-change: transform;
+}
+
+.tap-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Top bar ---------- */
+
+.tap-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 1px 0 15px;
+}
+
+.tap-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tap-brand__mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085),
+    rgba(255, 255, 255, 0.015)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tap-brand__mark img {
+  width: 22px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.tap-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1;
+}
+
+.tap-brand__text b {
+  color: var(--tap-ink);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.tap-brand__text em {
+  color: var(--tap-orange);
+  font-style: normal;
+}
+
+.tap-brand__text small {
+  margin-top: 5px;
+  color: var(--tap-dim);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+.tap-hero {
+  padding: 6px 0 20px;
+  text-align: center;
+}
+
+.tap-emblem {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+}
+
+.tap-emblem__orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(247, 241, 233, 0.12);
+  border-radius: 50%;
+}
+
+.tap-emblem__disc {
+  position: absolute;
+  inset: 15px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: radial-gradient(80% 80% at 35% 24%, #2a2520, #12100e 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.tap-emblem__disc img {
+  width: 40px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.tap-emblem__signal {
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 90, 0, 0.35);
+  border-radius: 50%;
+  background: #171310;
+  color: var(--tap-orange);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.tap-emblem__signal svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tap-title {
+  margin: 0;
+  color: var(--tap-ink);
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.25rem, 8.8vw, 3rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tap-title em {
+  display: block;
+  color: var(--tap-orange);
+  font-style: normal;
+}
+
+.tap-tagline {
+  max-width: 28ch;
+  margin: 10px auto 0;
+  color: var(--tap-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tap-tagline strong {
+  color: #f4ede4;
+  font-weight: 500;
+}
+
+.tap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.tap-chips span {
+  padding: 6px 9px;
+  border: 1px solid rgba(247, 241, 233, 0.09);
+  border-radius: 99px;
+  background: rgba(247, 241, 233, 0.02);
+  color: #a89e95;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- WhatsApp CTA ---------- */
+
+.tap-primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ff7a1c 0%, #ff5a00 46%, #d94300 100%);
+  color: #170b04;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+    0 14px 30px rgba(255, 90, 0, 0.2),
+    0 2px 0 rgba(138, 40, 0, 0.5);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.tap-primary::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -42%;
+  width: 30%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.26),
+    transparent
+  );
+  transform: rotate(20deg);
+  animation: tap-cta-sheen 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tap-primary:hover {
+  filter: saturate(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+    0 18px 36px rgba(255, 90, 0, 0.26),
+    0 2px 0 rgba(138, 40, 0, 0.5);
+}
+
+.tap-primary:active {
+  transform: translateY(1px) scale(0.99);
+  transition-duration: 0.08s;
+}
+
+.tap-primary__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  text-align: left;
+}
+
+.tap-primary__copy b {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tap-primary__copy small {
+  color: rgba(23, 11, 4, 0.78);
+  font-size: 0.71rem;
+  line-height: 1.3;
+}
+
+.tap-primary__arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(23, 11, 4, 0.2);
+  border-radius: 50%;
+  background: rgba(23, 11, 4, 0.1);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease;
+}
+
+.tap-primary__arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tap-primary:hover .tap-primary__arrow {
+  transform: translate(1px, -1px);
+  background: rgba(23, 11, 4, 0.18);
+}
+
+/* ---------- Icon tiles ----------
+   One honest surface for every service. The colour only appears on
+   hover/focus, so the list reads as a set instead of a rainbow. */
+
+.tap-icon3d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      120% 120% at 30% 8%,
+      color-mix(in srgb, var(--icon-color) 13%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.015) 55%,
+      rgba(0, 0, 0, 0.14)
+    );
+  color: #efe7dd;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tap-icon3d > svg {
+  position: relative;
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.tap-icon3d--primary {
+  --icon-color: var(--tap-orange);
+  width: 52px;
+  height: 52px;
+  border-color: rgba(23, 11, 4, 0.2);
+  border-radius: 50%;
+  background: rgba(23, 11, 4, 0.14);
+  color: #180c05;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.tap-primary:hover .tap-icon3d--primary {
+  transform: none;
+}
+
+/* ---------- Divider + link list ---------- */
+
+.tap-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 10px;
+  color: #948a81;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tap-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 241, 233, 0.12),
+    rgba(247, 241, 233, 0.02)
+  );
+}
+
+.tap-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tap-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 12px;
+  border: 1px solid rgba(247, 241, 233, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.026);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition:
+    transform 0.12s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  animation: tap-link-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(340ms + var(--i, 0) * 65ms);
+}
+
+.tap-action:hover,
+.tap-action:focus-visible {
+  border-color: color-mix(
+    in srgb,
+    var(--icon-color) 32%,
+    rgba(247, 241, 233, 0.12)
+  );
+  background: color-mix(
+    in srgb,
+    var(--icon-color) 6%,
+    rgba(255, 255, 255, 0.026)
+  );
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.tap-action:active {
+  transform: scale(0.994);
+  transition-duration: 0.08s;
+}
+
+.tap-action:hover .tap-icon3d,
+.tap-action:focus-visible .tap-icon3d {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--icon-color) 42%, transparent);
+  color: var(--icon-color);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tap-action:active .tap-icon3d {
+  transform: translateY(0) scale(0.97);
+}
+
+.tap-action__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+}
+
+.tap-action__copy b {
+  color: var(--tap-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tap-action__copy small {
+  overflow: hidden;
+  color: var(--tap-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tap-action__arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(247, 241, 233, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--tap-muted);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tap-action__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tap-action:hover .tap-action__arrow,
+.tap-action:focus-visible .tap-action__arrow {
+  border-color: var(--icon-color);
+  background: var(--icon-color);
+  color: #0b0a09;
+  transform: translate(1px, -1px);
+}
+
+/* ---------- Footer + credit ---------- */
+
+.tap-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 0 2px;
+  border-top: 1px solid rgba(247, 241, 233, 0.08);
+  color: #8d837a;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.tap-footer span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: #9c928a;
+  white-space: nowrap;
+}
+
+.tap-credit {
+  margin: 0;
+  color: #80766d;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tap-credit span {
+  margin: 0 5px;
+  color: var(--tap-orange);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes tap-frame-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes tap-link-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes tap-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4vw, 4vw, 0) scale(1.08);
+  }
+}
+
+@keyframes tap-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(4vw, -3vw, 0) scale(1);
+  }
+}
+
+@keyframes tap-cta-sheen {
+  0%,
+  58% {
+    transform: translateX(-160%) rotate(20deg);
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.6;
+  }
+  84%,
+  100% {
+    transform: translateX(520%) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .tap-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .tap-page {
+    padding: 18px 13px 26px;
+  }
+
+  .tap-card {
+    border-radius: 24px;
+  }
+
+  .tap-title {
+    font-size: clamp(2.15rem, 10.4vw, 2.8rem);
+  }
+
+  .tap-tagline {
+    font-size: 0.86rem;
+  }
+
+  .tap-credit {
+    font-size: 0.55rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .tap-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .tap-card {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .tap-brand__text b {
+    font-size: 0.76rem;
+  }
+
+  .tap-icon3d,
+  .tap-icon3d--primary {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tap-icon3d {
+    border-radius: 14px;
+  }
+
+  .tap-icon3d > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .tap-action {
+    gap: 12px;
+    padding-right: 10px;
+  }
+
+  .tap-primary {
+    gap: 12px;
+    padding-right: 10px;
+  }
+
+  .tap-primary__copy b {
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .tap-primary__copy small {
+    font-size: 0.68rem;
+  }
+
+  .tap-action__copy b {
+    font-size: 0.9rem;
+  }
+
+  .tap-action__copy small {
+    font-size: 0.68rem;
+  }
+
+  .tap-action__arrow {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-card {
+    transform: none !important;
+  }
+
+  .tap-primary::after {
+    display: none;
+  }
+
+  .tap-page *,
+  .tap-page *::before,
+  .tap-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
