@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from "next";
 import "./admin-bento.scss";
-import "./admin-login.scss";
+import "../features/admin/AdminLogin.module.scss";
 
 export const metadata: Metadata = {
   title: {
