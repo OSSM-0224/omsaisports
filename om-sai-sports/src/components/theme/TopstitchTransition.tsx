@@ -136,10 +136,29 @@ function collectStyles() {
   let css = "";
   const links: string[] = [];
 
+  const serializeRule = (rule: CSSRule, baseHref: string) => {
+    // Inlined rules lose their stylesheet's URL (next/font uses ../media/...),
+    // so resolve relative url() references against the source sheet first.
+    return rule.cssText.replace(
+      /url\((['"]?)([^'")]+)\1\)/g,
+      (match, quote: string, raw: string) => {
+        if (/^(?:data:|https?:|\/\/|\/|#)/i.test(raw)) return match;
+        try {
+          return `url(${quote}${new URL(raw, baseHref).href}${quote})`;
+        } catch {
+          return match;
+        }
+      },
+    );
+  };
+
   for (const sheet of Array.from(document.styleSheets)) {
+    const baseHref = sheet.href ?? document.baseURI;
     try {
       const rules = sheet.cssRules;
-      for (const rule of Array.from(rules)) css += `${rule.cssText}\n`;
+      for (const rule of Array.from(rules)) {
+        css += `${serializeRule(rule, baseHref)}\n`;
+      }
     } catch {
       const owner = sheet.ownerNode;
       const href =
@@ -172,8 +191,11 @@ function buildFrameDocument(
   const bodyClass = document.body.className
     ? ` class="${document.body.className}"`
     : "";
+  const htmlClass = document.documentElement.className
+    ? ` class="${document.documentElement.className}"`
+    : "";
 
-  return `<!doctype html><html data-theme="${theme}"><head>${head}</head><body${bodyClass}>${clone.outerHTML}</body></html>`;
+  return `<!doctype html><html data-theme="${theme}"${htmlClass}><head>${head}</head><body${bodyClass}>${clone.outerHTML}</body></html>`;
 }
 
 export default function TopstitchTransition() {
