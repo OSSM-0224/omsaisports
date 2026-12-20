@@ -96,7 +96,7 @@ export default function Footer() {
       accent={palette.accent}
       wordTop={palette.wordTop}
       wordFoot={palette.wordFoot}
-      fontSans="'Space Grotesk', 'DM Sans', ui-sans-serif, system-ui, sans-serif"
+      fontSans="var(--font-space-grotesk), 'Space Grotesk', 'DM Sans', ui-sans-serif, system-ui, sans-serif"
       wordWeight={700}
     />
   );
