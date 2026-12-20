@@ -185,7 +185,7 @@
     0 30px 80px rgba(0, 0, 0, 0.62);
 }
 
-.tap-card.is-tilting {
+.tap-card:global(.is-tilting) {
   transform: perspective(1600px) rotateX(var(--tap-rx, 0deg))
     rotateY(var(--tap-ry, 0deg));
   will-change: transform;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import styles from "./AdminLogin.module.scss";
 
 type Props = {
   onSubmit: (e: FormEvent<HTMLFormElement>) => void | Promise<void>;
@@ -29,17 +30,17 @@ export default function AdminLoginScreen({
   const ready = email.length > 0 && password.length > 0;
 
   return (
-    <main className="oss-login">
-      <div className="oss-login-shell">
-        <div className="oss-login-bento">
-          <section className="oss-tile oss-tile-preview" aria-label="Live jersey preview">
-            <div className="oss-tile-head">
-              <p className="oss-login-kicker">Live print preview</p>
-              <span className="oss-tile-index">01 / PREVIEW</span>
+    <main className={styles["oss-login"]}>
+      <div className={styles["oss-login-shell"]}>
+        <div className={styles["oss-login-bento"]}>
+          <section className={`${styles["oss-tile"]} ${styles["oss-tile-preview"]}`} aria-label="Live jersey preview">
+            <div className={styles["oss-tile-head"]}>
+              <p className={styles["oss-login-kicker"]}>Live print preview</p>
+              <span className={styles["oss-tile-index"]}>01 / PREVIEW</span>
             </div>
 
-            <div className="oss-preview-center">
-              <div className={`oss-login-jersey ${ready ? "is-ready" : ""}`}>
+            <div className={styles["oss-preview-center"]}>
+              <div className={`${styles["oss-login-jersey"]} ${ready ? "is-ready" : ""}`}>
                 <svg viewBox="0 0 320 390" role="img" aria-label="Jersey preview">
                   <defs>
                     <pattern id="ossMesh" width="6" height="6" patternUnits="userSpaceOnUse">
@@ -76,49 +77,49 @@ export default function AdminLoginScreen({
                   <path d="M112 18 Q160 62 208 18" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" />
                   <path d="M112 18 Q160 62 208 18" fill="none" stroke="#111" strokeWidth="3" strokeLinecap="round" />
 
-                  <text x="160" y="112" textAnchor="middle" className="oss-login-jname" style={{ fontSize: nameSize }}>
+                  <text x="160" y="112" textAnchor="middle" className={styles["oss-login-jname"]} style={{ fontSize: nameSize }}>
                     {name}
                   </text>
-                  <text x="160" y="270" textAnchor="middle" className="oss-login-jnum">
+                  <text x="160" y="270" textAnchor="middle" className={styles["oss-login-jnum"]}>
                     {number}
                   </text>
-                  <text x="160" y="342" textAnchor="middle" className="oss-login-jfoot">
+                  <text x="160" y="342" textAnchor="middle" className={styles["oss-login-jfoot"]}>
                     OM SAI SPORTS
                   </text>
                 </svg>
-                <span className="oss-login-jersey-shadow" />
+                <span className={styles["oss-login-jersey-shadow"]} />
               </div>
             </div>
 
-            <div className="oss-preview-foot">
-              <p className="oss-login-caption">
+            <div className={styles["oss-preview-foot"]}>
+              <p className={styles["oss-login-caption"]}>
                 Type your email and password. The jersey prints it live.
               </p>
-              <div className="oss-preview-meta">
-                <span className="oss-meta-chip"><small>Name</small><strong>{name}</strong></span>
-                <span className="oss-meta-chip"><small>Number</small><strong>{number}</strong></span>
+              <div className={styles["oss-preview-meta"]}>
+                <span className={styles["oss-meta-chip"]}><small>Name</small><strong>{name}</strong></span>
+                <span className={styles["oss-meta-chip"]}><small>Number</small><strong>{number}</strong></span>
               </div>
             </div>
           </section>
 
-          <section className="oss-tile oss-tile-brand">
-            <div className="oss-login-card-top">
-              <a className="oss-login-logo" href="/" aria-label="OM SAI SPORTS home">
+          <section className={`${styles["oss-tile"]} ${styles["oss-tile-brand"]}`}>
+            <div className={styles["oss-login-card-top"]}>
+              <a className={styles["oss-login-logo"]} href="/" aria-label="OM SAI SPORTS home">
                 <img src="/brand/oss-logo-full.webp" alt="OM SAI SPORTS" width="1200" height="715" />
               </a>
-              <span className="oss-login-badge">Staff only</span>
+              <span className={styles["oss-login-badge"]}>Staff only</span>
             </div>
           </section>
 
-          <section className="oss-tile oss-tile-form">
-            <div className="oss-tile-head">
-              <p className="oss-login-kicker">Sign in</p>
-              <span className="oss-tile-index">02 / ACCESS</span>
+          <section className={`${styles["oss-tile"]} ${styles["oss-tile-form"]}`}>
+            <div className={styles["oss-tile-head"]}>
+              <p className={styles["oss-login-kicker"]}>Sign in</p>
+              <span className={styles["oss-tile-index"]}>02 / ACCESS</span>
             </div>
 
-            <form className="oss-login-form" onSubmit={onSubmit}>
-              <label className="oss-login-field">
-                <span className="oss-login-label">
+            <form className={styles["oss-login-form"]} onSubmit={onSubmit}>
+              <label className={styles["oss-login-field"]}>
+                <span className={styles["oss-login-label"]}>
                   <i>01</i> Player name (email)
                 </span>
                 <input
@@ -132,11 +133,11 @@ export default function AdminLoginScreen({
                 />
               </label>
 
-              <label className="oss-login-field">
-                <span className="oss-login-label">
+              <label className={styles["oss-login-field"]}>
+                <span className={styles["oss-login-label"]}>
                   <i>02</i> Jersey number (password)
                 </span>
-                <div className="oss-login-passrow">
+                <div className={styles["oss-login-passrow"]}>
                   <input
                     name="password"
                     type={showPass ? "text" : "password"}
@@ -148,7 +149,7 @@ export default function AdminLoginScreen({
                   />
                   <button
                     type="button"
-                    className="oss-login-eye"
+                    className={styles["oss-login-eye"]}
                     onClick={() => setShowPass((s) => !s)}
                     aria-pressed={showPass}
                   >
@@ -157,7 +158,7 @@ export default function AdminLoginScreen({
                 </div>
               </label>
 
-              <button className="oss-login-submit" disabled={disabled} type="submit">
+              <button className={styles["oss-login-submit"]} disabled={disabled} type="submit">
                 <span>Kick off</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -165,17 +166,17 @@ export default function AdminLoginScreen({
               </button>
             </form>
 
-            <p className="oss-login-status" data-tone={tone} role="status" aria-live="polite">
+            <p className={styles["oss-login-status"]} data-tone={tone} role="status" aria-live="polite">
               {message}
             </p>
           </section>
 
-          <section className="oss-tile oss-tile-meta">
-            <div className="oss-meta-left">
-              <span className="oss-meta-mark">OSS</span>
-              <p className="oss-meta-note">Private catalog workspace for OM SAI SPORTS.</p>
+          <section className={`${styles["oss-tile"]} ${styles["oss-tile-meta"]}`}>
+            <div className={styles["oss-meta-left"]}>
+              <span className={styles["oss-meta-mark"]}>OSS</span>
+              <p className={styles["oss-meta-note"]}>Private catalog workspace for OM SAI SPORTS.</p>
             </div>
-            <button type="button" className="oss-login-back" onClick={onBack}>
+            <button type="button" className={styles["oss-login-back"]} onClick={onBack}>
               &larr; Back to website
             </button>
           </section>

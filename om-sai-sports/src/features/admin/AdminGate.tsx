@@ -5,6 +5,7 @@ import type { Session } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import AdminLoginScreen from "./AdminLoginScreen";
+import styles from "./Admin.module.scss";
 
 export default function AdminGate({ children }: { children: (session: Session) => React.ReactNode }) {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function AdminGate({ children }: { children: (session: Session) =
   }
 
   if (!ready) {
-    return <main className="admin-shell"><div className="admin-shell-inner"><div className="admin-empty">Loading...</div></div></main>;
+    return <main className={styles["admin-shell"]}><div className={styles["admin-shell-inner"]}><div className={styles["admin-empty"]}>Loading...</div></div></main>;
   }
 
   if (!session) {

@@ -1,3 +1,5 @@
+import styles from "./UnderConstruction.module.scss";
+
 const workOrder = [
   { id: "designs", number: "01", name: "Designs", state: "On the machine", progress: 72 },
   { id: "clients", number: "02", name: "Clients", state: "Cutting", progress: 46 },
@@ -8,9 +10,9 @@ const workOrder = [
 
 function StitchDiagram() {
   return (
-    <div className="uc-diagram">
+    <div className={styles["uc-diagram"]}>
       <svg
-        className="uc-diagram-art"
+        className={styles["uc-diagram-art"]}
         viewBox="0 0 420 300"
         fill="none"
         aria-hidden="true"
@@ -27,7 +29,7 @@ function StitchDiagram() {
 
         {/* The live seam across the chest. */}
         <path
-          className="uc-seam-live"
+          className={styles["uc-seam-live"]}
           d="M117 112 H303"
           stroke="var(--accent)"
           strokeWidth="2.5"
@@ -60,7 +62,7 @@ function StitchDiagram() {
           SEAM 01 / IN PROGRESS
         </text>
       </svg>
-      <div className="uc-diagram-foot">
+      <div className={styles["uc-diagram-foot"]}>
         <span>THREAD / VERMILION 05</span>
         <span>MACHINE / 01</span>
       </div>
@@ -70,21 +72,21 @@ function StitchDiagram() {
 
 export default function UnderConstruction() {
   return (
-    <section className="uc-section" aria-labelledby="uc-title">
-      <div className="uc-meta">
+    <section className={styles["uc-section"]} aria-labelledby="uc-title">
+      <div className={styles["uc-meta"]}>
         <span>OM SAI SPORTS / ATELIER NOTE 001</span>
-        <span className="uc-status"><i aria-hidden="true" /> Under construction</span>
+        <span className={styles["uc-status"]}><i aria-hidden="true" /> Under construction</span>
       </div>
 
-      <div className="uc-top">
+      <div className={styles["uc-top"]}>
         <div className="uc-copy">
-          <p className="uc-kicker">Work in progress — 2026</p>
-          <h2 id="uc-title" className="uc-title">
+          <p className={styles["uc-kicker"]}>Work in progress — 2026</p>
+          <h2 id="uc-title" className={styles["uc-title"]}>
             Yeh hissa abhi<br />
             <em>STITCHING</em><br />
             kar rahe hai.
           </h2>
-          <p className="uc-lede">
+          <p className={styles["uc-lede"]}>
             <strong>Under construction.</strong> Designs, story, clients aur contact — sab kuch
             abhi silai machine ke niche hai. Har hafte naya drop aa raha hai. Bas thread thoda aur.
           </p>
@@ -92,26 +94,26 @@ export default function UnderConstruction() {
         <StitchDiagram />
       </div>
 
-      <div className="uc-orders">
-        <div className="uc-orders-head">
+      <div className={styles["uc-orders"]}>
+        <div className={styles["uc-orders-head"]}>
           <span>Cutting list</span>
           <span>05 pending</span>
         </div>
-        <ol className="uc-order-list">
+        <ol className={styles["uc-order-list"]}>
           {workOrder.map((item) => (
-            <li key={item.id} id={item.id} className="uc-order">
-              <span className="uc-order-num">{item.number}</span>
-              <span className="uc-order-name">{item.name}</span>
-              <span className="uc-order-track" aria-hidden="true">
+            <li key={item.id} id={item.id} className={styles["uc-order"]}>
+              <span className={styles["uc-order-num"]}>{item.number}</span>
+              <span className={styles["uc-order-name"]}>{item.name}</span>
+              <span className={styles["uc-order-track"]} aria-hidden="true">
                 <i style={{ width: `${item.progress}%` }} />
               </span>
-              <span className="uc-order-state">{item.state}</span>
+              <span className={styles["uc-order-state"]}>{item.state}</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <div className="uc-footnote">
+      <div className={styles["uc-footnote"]}>
         <span>Cut → stitch → press → ship</span>
         <span>Updated every Friday.</span>
       </div>

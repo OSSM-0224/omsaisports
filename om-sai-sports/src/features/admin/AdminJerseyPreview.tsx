@@ -6,6 +6,7 @@ import { OrbitControls } from "@react-three/drei";
 import TemplateJersey from "../../components/TemplateJersey";
 import type { JerseyDesign } from "../../lib/designs";
 import type { SpinState } from "../../lib/spin";
+import styles from "./Admin.module.scss";
 
 type Props = {
   imageUrl?: string;
@@ -69,7 +70,7 @@ function AdminJerseyPreview({
 
   if (!imageUrl) {
     return (
-      <div className="admin-preview-empty" aria-label="No preview image">
+      <div className={styles["admin-preview-empty"]} aria-label="No preview image">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M16 6l2 1 3 5-3 2-1-1v7H7v-7l-1 1-3-2 3-5 2-1 2 1h6l2-1Z"
@@ -84,7 +85,7 @@ function AdminJerseyPreview({
   }
 
   return (
-    <div className="admin-preview-canvas" aria-label="3D jersey preview">
+    <div className={styles["admin-preview-canvas"]} aria-label="3D jersey preview">
       <Canvas
         camera={{ position: [0, 0.25, 7.2], fov: 32, near: 0.1, far: 30 }}
         dpr={[1, 1.25]}

@@ -8,6 +8,7 @@ import { uploadImageToCloudinary } from "@/lib/cloudinary";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import styles from "./Admin.module.scss";
 
 type Jersey = { id: string; customer_id: string; name: string; image_url: string; model: "collar" | "round"; notes: string };
 type Customer = {
@@ -187,137 +188,137 @@ function CustomersScreen() {
   }
 
   return (
-    <main className="admin-shell">
-      <div className="admin-shell-inner">
-        <header className="admin-topbar">
-          <div className="admin-brandmark">
-            <div className="admin-brandmark-meta">
-              <span className="admin-eyebrow">Om Sai Sports</span>
+    <main className={styles["admin-shell"]}>
+      <div className={styles["admin-shell-inner"]}>
+        <header className={styles["admin-topbar"]}>
+          <div className={styles["admin-brandmark"]}>
+            <div className={styles["admin-brandmark-meta"]}>
+              <span className={styles["admin-eyebrow"]}>Om Sai Sports</span>
               <p className="admin-brand-sub">Regular customer portal</p>
             </div>
           </div>
-          <div className="admin-topbar-actions">
-            <Link className="admin-btn admin-btn-ghost" href="/">Website</Link>
-            <button className="admin-btn admin-btn-ghost" onClick={logout}><LogOut size={16} /> Logout</button>
+          <div className={styles["admin-topbar-actions"]}>
+            <Link className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} href="/">Website</Link>
+            <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} onClick={logout}><LogOut size={16} /> Logout</button>
           </div>
         </header>
 
         <AdminNav />
 
-        <div className="admin-bento">
-          <section className="admin-tile admin-tile-hero">
+        <div className={styles["admin-bento"]}>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-hero"]}`}>
             <div>
-              <span className="admin-eyebrow">Regular customers</span>
-              <h1 className="admin-hero-title">Customers & Permanent Jerseys</h1>
-              <p className="admin-hero-copy">Add a customer once, assign permanent jerseys, and share the permanent link + 4-digit PIN.</p>
+              <span className={styles["admin-eyebrow"]}>Regular customers</span>
+              <h1 className={styles["admin-hero-title"]}>Customers & Permanent Jerseys</h1>
+              <p className={styles["admin-hero-copy"]}>Add a customer once, assign permanent jerseys, and share the permanent link + 4-digit PIN.</p>
             </div>
-            <div className="admin-hero-meta">
-              <div className="admin-meta-pill"><strong>{customers.length}</strong> customers</div>
+            <div className={styles["admin-hero-meta"]}>
+              <div className={styles["admin-meta-pill"]}><strong>{customers.length}</strong> customers</div>
             </div>
           </section>
 
-          <section className="admin-tile admin-tile-stats">
-            <div className="admin-stat">
-              <span className="admin-stat-label">Portal</span>
-              <span className="admin-stat-value">Permanent link + PIN</span>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-stats"]}`}>
+            <div className={styles["admin-stat"]}>
+              <span className={styles["admin-stat-label"]}>Portal</span>
+              <span className={styles["admin-stat-value"]}>Permanent link + PIN</span>
               <span className="admin-stat-note">No balance. No order history shown to customer.</span>
             </div>
           </section>
 
-          <section className="admin-tile admin-tile-form" style={{ gridColumn: "span 12" }}>
-            <div className="admin-tile-head">
-              <div><span className="admin-eyebrow">Add customer</span><h2 className="admin-tile-title">New regular customer</h2></div>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-form"]}`} style={{ gridColumn: "span 12" }}>
+            <div className={styles["admin-tile-head"]}>
+              <div><span className={styles["admin-eyebrow"]}>Add customer</span><h2 className={styles["admin-tile-title"]}>New regular customer</h2></div>
             </div>
-            <form className="admin-form-grid" onSubmit={createCustomer}>
-              <label className="admin-field"><span className="admin-label">Customer name</span><input className="admin-input" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Kazim Sir / Kickstart Academy" required /></label>
-              <label className="admin-field"><span className="admin-label">Phone (optional)</span><input className="admin-input" value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} placeholder="WhatsApp number" /></label>
-              <label className="admin-field"><span className="admin-label">4-digit PIN</span><input className="admin-input" value={draft.pin} onChange={(e) => setDraft({ ...draft, pin: e.target.value.replace(/\D/g, "").slice(0, 4) })} placeholder="1234" inputMode="numeric" maxLength={4} required /></label>
-              <label className="admin-field admin-field-full"><span className="admin-label">Note (optional)</span><input className="admin-input" value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} placeholder="Kickstart Academy + Apeejay School orders" /></label>
-              <div className="admin-form-actions admin-field-full">
-                <button className="admin-btn admin-btn-primary" type="submit" disabled={busy === "create"}><UserPlus size={16} /> {busy === "create" ? "Creating..." : "Create customer"}</button>
-                {msg ? <p className="admin-status" data-tone="neutral">{msg}</p> : null}
+            <form className={styles["admin-form-grid"]} onSubmit={createCustomer}>
+              <label className={styles["admin-field"]}><span className={styles["admin-label"]}>Customer name</span><input className={styles["admin-input"]} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Kazim Sir / Kickstart Academy" required /></label>
+              <label className={styles["admin-field"]}><span className={styles["admin-label"]}>Phone (optional)</span><input className={styles["admin-input"]} value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} placeholder="WhatsApp number" /></label>
+              <label className={styles["admin-field"]}><span className={styles["admin-label"]}>4-digit PIN</span><input className={styles["admin-input"]} value={draft.pin} onChange={(e) => setDraft({ ...draft, pin: e.target.value.replace(/\D/g, "").slice(0, 4) })} placeholder="1234" inputMode="numeric" maxLength={4} required /></label>
+              <label className={`${styles["admin-field"]} ${styles["admin-field-full"]}`}><span className={styles["admin-label"]}>Note (optional)</span><input className={styles["admin-input"]} value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} placeholder="Kickstart Academy + Apeejay School orders" /></label>
+              <div className={`${styles["admin-form-actions"]} ${styles["admin-field-full"]}`}>
+                <button className={`${styles["admin-btn"]} ${styles["admin-btn-primary"]}`} type="submit" disabled={busy === "create"}><UserPlus size={16} /> {busy === "create" ? "Creating..." : "Create customer"}</button>
+                {msg ? <p className={styles["admin-status"]} data-tone="neutral">{msg}</p> : null}
               </div>
             </form>
           </section>
 
-          <section className="admin-tile admin-tile-library" style={{ gridColumn: "span 12" }}>
-            <div className="admin-tile-head">
-              <div><span className="admin-eyebrow">Saved customers</span><h2 className="admin-tile-title">Manage access & jerseys</h2></div>
-              <button className="admin-btn admin-btn-ghost" onClick={load} disabled={loading}>{loading ? "Loading..." : "Refresh"}</button>
+          <section className={`${styles["admin-tile"]} ${styles["admin-tile-library"]}`} style={{ gridColumn: "span 12" }}>
+            <div className={styles["admin-tile-head"]}>
+              <div><span className={styles["admin-eyebrow"]}>Saved customers</span><h2 className={styles["admin-tile-title"]}>Manage access & jerseys</h2></div>
+              <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]}`} onClick={load} disabled={loading}>{loading ? "Loading..." : "Refresh"}</button>
             </div>
 
-            <div className="admin-list">
+            <div className={styles["admin-list"]}>
               {customers.map((customer) => {
                 const link = typeof window !== "undefined" ? `${window.location.origin}/order/${customer.portal_token}` : `/order/${customer.portal_token}`;
                 const jd = jerseyDraft(customer.id);
                 return (
-                  <article className="admin-card" key={customer.id}>
-                    <div className="admin-card-head">
+                  <article className={styles["admin-card"]} key={customer.id}>
+                    <div className={styles["admin-card-head"]}>
                       <div>
-                        <h3 className="admin-card-title">{customer.name}</h3>
-                        <p className="admin-card-sub">{customer.phone || "No phone"} {customer.notes ? `• ${customer.notes}` : ""}</p>
+                        <h3 className={styles["admin-card-title"]}>{customer.name}</h3>
+                        <p className={styles["admin-card-sub"]}>{customer.phone || "No phone"} {customer.notes ? `• ${customer.notes}` : ""}</p>
                       </div>
-                      <span className={`admin-badge ${customer.is_active ? "is-done" : ""}`}>{customer.is_active ? "Active" : "Disabled"}</span>
+                      <span className={`${styles["admin-badge"]} ${customer.is_active ? "is-done" : ""}`}>{customer.is_active ? "Active" : "Disabled"}</span>
                     </div>
 
-                    <div className="admin-kv">
-                      <div><span>Permanent link</span><a className="admin-link" href={link} target="_blank" rel="noreferrer">{link}</a></div>
+                    <div className={styles["admin-kv"]}>
+                      <div><span>Permanent link</span><a className={styles["admin-link"]} href={link} target="_blank" rel="noreferrer">{link}</a></div>
                       <div><span>Balance (admin only)</span><strong>₹{Number(customer.balance?.amount || 0).toLocaleString("en-IN")}</strong></div>
                     </div>
 
-                    <div className="admin-inline-actions">
-                      <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => copyLink(customer.portal_token)}><Copy size={14} /> Copy link</button>
-                      <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => toggleActive(customer)} disabled={busy === `active-${customer.id}`}>{customer.is_active ? "Disable" : "Enable"}</button>
-                      <button className="admin-btn admin-btn-danger admin-btn-sm" onClick={() => removeCustomer(customer.id)} disabled={busy === `del-${customer.id}`}><Trash2 size={14} /> Delete</button>
+                    <div className={styles["admin-inline-actions"]}>
+                      <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} onClick={() => copyLink(customer.portal_token)}><Copy size={14} /> Copy link</button>
+                      <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} onClick={() => toggleActive(customer)} disabled={busy === `active-${customer.id}`}>{customer.is_active ? "Disable" : "Enable"}</button>
+                      <button className={`${styles["admin-btn"]} ${styles["admin-btn-danger"]} ${styles["admin-btn-sm"]}`} onClick={() => removeCustomer(customer.id)} disabled={busy === `del-${customer.id}`}><Trash2 size={14} /> Delete</button>
                     </div>
 
-                    <div className="admin-inline-actions" style={{ alignItems: "end" }}>
-                      <label className="admin-field" style={{ minWidth: 180 }}>
-                        <span className="admin-label">Reset PIN</span>
-                        <input className="admin-input" value={pinDrafts[customer.id] || ""} onChange={(e) => setPinDrafts((p) => ({ ...p, [customer.id]: e.target.value.replace(/\D/g, "").slice(0, 4) }))} placeholder="New 4-digit PIN" inputMode="numeric" maxLength={4} />
+                    <div className={styles["admin-inline-actions"]} style={{ alignItems: "end" }}>
+                      <label className={styles["admin-field"]} style={{ minWidth: 180 }}>
+                        <span className={styles["admin-label"]}>Reset PIN</span>
+                        <input className={styles["admin-input"]} value={pinDrafts[customer.id] || ""} onChange={(e) => setPinDrafts((p) => ({ ...p, [customer.id]: e.target.value.replace(/\D/g, "").slice(0, 4) }))} placeholder="New 4-digit PIN" inputMode="numeric" maxLength={4} />
                       </label>
-                      <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => savePin(customer.id)} disabled={busy === `pin-${customer.id}`}><KeyRound size={14} /> Save PIN</button>
+                      <button className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} onClick={() => savePin(customer.id)} disabled={busy === `pin-${customer.id}`}><KeyRound size={14} /> Save PIN</button>
                     </div>
 
                     <div style={{ marginTop: 18 }}>
-                      <div className="admin-tile-head" style={{ marginBottom: 12 }}>
-                        <div><span className="admin-eyebrow">Permanent jerseys</span><h4 className="admin-tile-title" style={{ fontSize: 18 }}>Saved jerseys</h4></div>
+                      <div className={styles["admin-tile-head"]} style={{ marginBottom: 12 }}>
+                        <div><span className={styles["admin-eyebrow"]}>Permanent jerseys</span><h4 className={styles["admin-tile-title"]} style={{ fontSize: 18 }}>Saved jerseys</h4></div>
                       </div>
-                      <div className="admin-jersey-grid">
+                      <div className={styles["admin-jersey-grid"]}>
                         {customer.jerseys.map((jersey) => (
-                          <div className="admin-jersey-card" key={jersey.id}>
+                          <div className={styles["admin-jersey-card"]} key={jersey.id}>
                             {jersey.image_url ? <img src={jersey.image_url} alt={jersey.name} /> : <div style={{ aspectRatio: "4/5", display: "grid", placeItems: "center", color: "var(--muted)" }}><Shirt /></div>}
-                            <div className="admin-jersey-card-body">
+                            <div className={styles["admin-jersey-card-body"]}>
                               <strong>{jersey.name}</strong>
                               <p>{jersey.model === "round" ? "Round neck" : "Collar"}</p>
-                              <button className="admin-btn admin-btn-danger admin-btn-sm" style={{ marginTop: 10 }} onClick={() => removeJersey(jersey.id)} disabled={busy === `del-jersey-${jersey.id}`}>Remove</button>
+                              <button className={`${styles["admin-btn"]} ${styles["admin-btn-danger"]} ${styles["admin-btn-sm"]}`} style={{ marginTop: 10 }} onClick={() => removeJersey(jersey.id)} disabled={busy === `del-jersey-${jersey.id}`}>Remove</button>
                             </div>
                           </div>
                         ))}
                       </div>
 
-                      <div className="admin-card" style={{ marginTop: 14 }}>
-                        <div className="admin-card-head"><div><h4 className="admin-card-title" style={{ fontSize: 16 }}>Add jersey for {customer.name}</h4><p className="admin-card-sub">Example: Kickstart Academy, Apeejay School.</p></div></div>
-                        <div className="admin-form-grid">
-                          <label className="admin-field"><span className="admin-label">Jersey name</span><input className="admin-input" value={jd.name} onChange={(e) => setJerseyDraft(customer.id, { name: e.target.value })} placeholder="Kickstart Academy" /></label>
-                          <label className="admin-field"><span className="admin-label">Model</span>
-                            <select className="admin-input" value={jd.model} onChange={(e) => setJerseyDraft(customer.id, { model: e.target.value === "round" ? "round" : "collar" })}>
+                      <div className={styles["admin-card"]} style={{ marginTop: 14 }}>
+                        <div className={styles["admin-card-head"]}><div><h4 className={styles["admin-card-title"]} style={{ fontSize: 16 }}>Add jersey for {customer.name}</h4><p className={styles["admin-card-sub"]}>Example: Kickstart Academy, Apeejay School.</p></div></div>
+                        <div className={styles["admin-form-grid"]}>
+                          <label className={styles["admin-field"]}><span className={styles["admin-label"]}>Jersey name</span><input className={styles["admin-input"]} value={jd.name} onChange={(e) => setJerseyDraft(customer.id, { name: e.target.value })} placeholder="Kickstart Academy" /></label>
+                          <label className={styles["admin-field"]}><span className={styles["admin-label"]}>Model</span>
+                            <select className={styles["admin-input"]} value={jd.model} onChange={(e) => setJerseyDraft(customer.id, { model: e.target.value === "round" ? "round" : "collar" })}>
                               <option value="collar">Collar</option>
                               <option value="round">Round</option>
                             </select>
                           </label>
-                          <label className="admin-field admin-field-full"><span className="admin-label">Jersey image</span>
+                          <label className={`${styles["admin-field"]} ${styles["admin-field-full"]}`}><span className={styles["admin-label"]}>Jersey image</span>
                             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                              <input className="admin-input" value={jd.image_url} onChange={(e) => setJerseyDraft(customer.id, { image_url: e.target.value })} placeholder="Paste image URL or upload" style={{ flex: 1, minWidth: 220 }} />
-                              <label className="admin-btn admin-btn-ghost admin-btn-sm" style={{ cursor: "pointer" }}>
+                              <input className={styles["admin-input"]} value={jd.image_url} onChange={(e) => setJerseyDraft(customer.id, { image_url: e.target.value })} placeholder="Paste image URL or upload" style={{ flex: 1, minWidth: 220 }} />
+                              <label className={`${styles["admin-btn"]} ${styles["admin-btn-ghost"]} ${styles["admin-btn-sm"]}`} style={{ cursor: "pointer" }}>
                                 {busy === `upload-${customer.id}` ? "Uploading..." : "Upload"}
                                 <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadJerseyImage(customer.id, f); e.currentTarget.value = ""; }} />
                               </label>
                             </div>
                           </label>
-                          <label className="admin-field admin-field-full"><span className="admin-label">Note</span><input className="admin-input" value={jd.notes} onChange={(e) => setJerseyDraft(customer.id, { notes: e.target.value })} placeholder="Optional" /></label>
-                          <div className="admin-form-actions admin-field-full">
-                            <button className="admin-btn admin-btn-primary admin-btn-sm" type="button" onClick={() => addJersey(customer.id)} disabled={busy === `jersey-${customer.id}`}><Plus size={14} /> {busy === `jersey-${customer.id}` ? "Saving..." : "Add jersey"}</button>
+                          <label className={`${styles["admin-field"]} ${styles["admin-field-full"]}`}><span className={styles["admin-label"]}>Note</span><input className={styles["admin-input"]} value={jd.notes} onChange={(e) => setJerseyDraft(customer.id, { notes: e.target.value })} placeholder="Optional" /></label>
+                          <div className={`${styles["admin-form-actions"]} ${styles["admin-field-full"]}`}>
+                            <button className={`${styles["admin-btn"]} ${styles["admin-btn-primary"]} ${styles["admin-btn-sm"]}`} type="button" onClick={() => addJersey(customer.id)} disabled={busy === `jersey-${customer.id}`}><Plus size={14} /> {busy === `jersey-${customer.id}` ? "Saving..." : "Add jersey"}</button>
                           </div>
                         </div>
                       </div>
@@ -325,7 +326,7 @@ function CustomersScreen() {
                   </article>
                 );
               })}
-              {!loading && customers.length === 0 ? <div className="admin-empty">No regular customers yet.</div> : null}
+              {!loading && customers.length === 0 ? <div className={styles["admin-empty"]}>No regular customers yet.</div> : null}
             </div>
           </section>
         </div>
