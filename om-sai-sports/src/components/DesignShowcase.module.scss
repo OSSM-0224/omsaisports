@@ -1,4 +1,5 @@
 @use "../styles/mixins" as m;
+@use "../styles/tokens" as t;
 
 .ds-skeleton-card {
   @include m.light-module {
@@ -118,7 +119,7 @@
   --ds-surface: var(--surface, #121112);
   --ds-bg: var(--bg, #0c0c0d);
   --ds-accent: var(--accent, #ff5a00);
-  --ds-display: "Outfit", sans-serif;
+  --ds-display: #{t.$font-outfit};
   --ds-mono: "IBM Plex Mono", ui-monospace, monospace;
   min-height: 100svh;
   overflow-x: clip;

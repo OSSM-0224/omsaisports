@@ -111,9 +111,9 @@ export default function Hero() {
             darkBackground="#0C0C0D"
             textColor={theme === "dark" ? "#F7F1E9" : "#16120F"}
             accentColor={theme === "dark" ? "#FF5A00" : "#E14B00"}
-            headingFont="'Outfit', sans-serif"
-            accentFont="'Outfit', sans-serif"
-            bodyFont="'Outfit', 'DM Sans', sans-serif"
+            headingFont="var(--font-outfit), 'Outfit', sans-serif"
+            accentFont="var(--font-outfit), 'Outfit', sans-serif"
+            bodyFont="var(--font-outfit), 'Outfit', 'DM Sans', sans-serif"
             loadFonts={false}
             showNav={false}
             showContent={false}

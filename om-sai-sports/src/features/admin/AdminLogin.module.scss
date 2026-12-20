@@ -1,3 +1,5 @@
+@use "../../styles/tokens" as t;
+
 /* OM SAI SPORTS - admin login bento. Scoped under .oss-login */
 .oss-login {
   --oss-accent: #ff6a13;
@@ -116,8 +118,7 @@
   user-select: none;
 }
 
-.oss-login-kicker,
-.oss-login-eyebrow {
+.oss-login-kicker {
   margin: 0;
   font-size: 11px;
   font-weight: 700;
@@ -142,7 +143,7 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 1;
 }
-.oss-login-jersey.is-ready {
+.oss-login-jersey:global(.is-ready) {
   transform: scale(1.03) rotate(-1.5deg);
 }
 .oss-login-jersey svg {
@@ -228,7 +229,7 @@
   color: var(--oss-muted);
 }
 .oss-meta-chip strong {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: t.$font-space-grotesk-dm;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -282,26 +283,6 @@
   color: var(--oss-accent);
   border-radius: 999px;
   background: rgba(255, 106, 19, 0.06);
-}
-.oss-login-title {
-  margin: 12px 0 14px;
-  font-size: clamp(40px, 4.8vw, 72px);
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  max-width: 8ch;
-}
-.oss-login-title span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--oss-accent);
-}
-.oss-login-copy {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--oss-muted);
-  max-width: 38ch;
 }
 
 /* ---------- form tile ---------- */
@@ -471,7 +452,7 @@
   min-width: 0;
 }
 .oss-meta-mark {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: t.$font-space-grotesk-dm;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -509,7 +490,6 @@
   .oss-tile-preview { grid-column: span 6; }
   .oss-tile-brand,
   .oss-tile-form { grid-column: span 6; }
-  .oss-login-title { max-width: 100%; font-size: clamp(38px, 5vw, 60px); }
 }
 
 @media (max-width: 860px) {
@@ -537,7 +517,6 @@
   .oss-tile-brand,
   .oss-tile-form { padding: 20px; }
   .oss-tile-meta { padding: 16px 18px; }
-  .oss-login-title { font-size: clamp(38px, 11vw, 56px); }
   .oss-login-card-top { margin-bottom: 22px; }
   .oss-preview-meta { grid-template-columns: 1fr; }
   .oss-login-caption { max-width: none; }

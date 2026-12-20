@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import TopstitchTransition from "@/components/theme/TopstitchTransition";
 import HashScroll from "@/components/HashScroll";

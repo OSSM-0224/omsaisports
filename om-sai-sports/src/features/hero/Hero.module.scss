@@ -1,4 +1,5 @@
 @use "../../styles/mixins" as m;
+@use "../../styles/tokens" as t;
 
 .hero {
   min-height:100svh;padding:145px 5vw 88px;display:grid;grid-template-columns:48% 52%;align-items:center;position:relative;overflow:hidden
@@ -225,7 +226,7 @@
   margin: 0;
   padding-inline: clamp(6px, 1.2vw, 18px);
   box-sizing: border-box;
-  font-family: "Anton", sans-serif;
+  font-family: t.$font-anton;
   font-size: var(--hero-word-size);
   font-weight: 400;
   line-height: 0.95;
@@ -384,7 +385,7 @@
 .hero .heroBottomTitle {
   display: block;
   margin: 0 0 10px;
-  font-family: "Outfit", sans-serif;
+  font-family: t.$font-outfit;
   font-size: clamp(1.4rem, 2.4vw, 2.2rem);
   font-weight: 800;
   line-height: 1.05;
@@ -395,7 +396,7 @@
 .heroBottomSub {
   max-width: 46ch;
   margin: 0;
-  font-family: "Outfit", "DM Sans", sans-serif;
+  font-family: t.$font-outfit-dm;
   font-size: clamp(0.85rem, 0.95vw, 0.98rem);
   line-height: 1.55;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
@@ -411,7 +412,7 @@
   align-items: center;
   gap: 14px;
   min-height: 48px;
-  font-family: "Outfit", "DM Sans", sans-serif;
+  font-family: t.$font-outfit-dm;
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1;

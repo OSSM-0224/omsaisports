@@ -1,4 +1,5 @@
 @use "../styles/mixins" as m;
+@use "../styles/tokens" as t;
 
 :global(.site-head) {
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:40;display:flex;justify-content:center;padding:0 12px;pointer-events:none
@@ -28,7 +29,7 @@
   display:flex;flex-direction:column;min-width:0;line-height:1
 }
 :global(.brand-name) {
-  font:700 1rem/1 "Outfit";letter-spacing:-.02em;white-space:nowrap
+  font:700 1rem/1 #{t.$font-outfit};letter-spacing:-.02em;white-space:nowrap
 }
 :global(.brand-name) em {
   font-style:normal;color:var(--accent)
@@ -109,7 +110,7 @@
   display:flex;align-items:center;justify-content:space-between;gap:22px;padding:26px 4vw 0;transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1)
 }
 .menuBrand {
-  display:flex;align-items:center;gap:10px;color:var(--bg);font:700 1rem "Outfit";letter-spacing:-.06em
+  display:flex;align-items:center;gap:10px;color:var(--bg);font:700 1rem #{t.$font-outfit};letter-spacing:-.06em
 }
 .menuBrand :global(.brand-mark) {
   width:auto;height:28px
@@ -166,7 +167,7 @@
   align-self:center;font-size:.58rem;font-weight:700;letter-spacing:.14em;color:currentColor;opacity:.5
 }
 .menuItemLabel {
-  display:inline-grid;width:max-content;max-width:100%;font:800 clamp(2.6rem,5.4vw,5.15rem)/.92 "Outfit";letter-spacing:-.04em;hyphens:auto
+  display:inline-grid;width:max-content;max-width:100%;font:800 clamp(2.6rem,5.4vw,5.15rem)/.92 #{t.$font-outfit};letter-spacing:-.04em;hyphens:auto
 }
 .menuItemLabel::after {
   content:attr(data-text);grid-area:1/1;height:0;overflow:hidden;visibility:hidden;font-weight:700;pointer-events:none
@@ -214,7 +215,7 @@
   padding:16px 9px 4px
 }
 .menuPreviewCopy b {
-  display:block;font:700 1rem "Outfit";letter-spacing:-.04em
+  display:block;font:700 1rem #{t.$font-outfit};letter-spacing:-.04em
 }
 .menuPreviewCopy p {
   margin:6px 0 0;font-size:.76rem;line-height:1.55;color:#a9a29b;hyphens:auto

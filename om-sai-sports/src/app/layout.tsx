@@ -2,20 +2,19 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "./providers";
+import { fontVariables } from "./fonts";
 import Preloader from "@/components/Preloader";
 import PwaRegister from "@/components/PwaRegister";
 import { BRAND } from "@/lib/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
 import "../styles/globals.scss";
-import "../styles.scss";
-import "../night-atelier.scss";
-import "../topstitch.scss";
+import "../sections/UnderConstruction.module.scss";
 import "../components/DesignShowcase.module.scss";
 import "../components/DesignCard.module.scss";
 import "../components/design-viewer/viewer.scss";
 import "../features/design/DesignDetail.module.scss";
-import "../features/tap/tap.scss";
+import "../features/tap/Tap.module.scss";
 import "../components/Navbar.module.scss";
 import "../components/theme/ThemeToggle.module.scss";
 import "../components/Preloader.module.scss";
@@ -127,18 +126,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="stylesheet" href="/cursor/cursor.css" />
       </head>
       <body suppressHydrationWarning>
