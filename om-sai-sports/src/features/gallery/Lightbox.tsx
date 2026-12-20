@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect} from "react";
-import {AnimatePresence,motion} from "framer-motion";
+import {AnimatePresence,motion} from "motion/react";
 import {X,ChevronLeft,ChevronRight,ExternalLink,Copy} from "lucide-react";
 import type {Design} from "../../types";
 export default function Lightbox({designs,index,onClose,onMove}:{designs:Design[];index:number|null;onClose:()=>void;onMove:(n:number)=>void}){
