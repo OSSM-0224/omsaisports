@@ -73,7 +73,7 @@ p{line-height:1.7;color:var(--muted)}
 /* From styles.scss — typography/motion polish */
 a{text-underline-offset:.2em}
 sup{line-height:0;position:relative;vertical-align:baseline;top:-.5em}
-.button,.text-link{text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.button{text-box-trim:trim-both;text-box-edge:cap alphabetic}
 .button{min-height:46px;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,background .18s ease,color .18s ease}
 .button:hover{transform:translateY(-2px)}
 .button:active{transform:translateY(1px) scale(.97,.93);transition-duration:.08s}
