@@ -48,3 +48,14 @@ $channel-keys: (bg, surface, ink, accent, muted);
   --fg: var(--ink);
   --thread: var(--accent);
 }
+
+// Font stacks. The family variables are emitted by next/font (src/app/fonts.ts);
+// the named families stay as fallbacks when a variable is unavailable.
+$font-anton: var(--font-anton), "Anton", sans-serif;
+$font-dm-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+$font-outfit: var(--font-outfit), "Outfit", sans-serif;
+$font-outfit-dm: var(--font-outfit), "Outfit", "DM Sans", sans-serif;
+$font-space-grotesk: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+$font-space-grotesk-dm: var(--font-space-grotesk), "Space Grotesk", "DM Sans", sans-serif;
+$font-space-grotesk-outfit: var(--font-space-grotesk), "Space Grotesk", "Outfit", sans-serif;
+$font-plex-outfit: "IBM Plex Mono", var(--font-outfit), "Outfit", monospace;
