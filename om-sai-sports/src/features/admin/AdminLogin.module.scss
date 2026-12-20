@@ -1,3 +1,5 @@
+@use "../../styles/tokens" as t;
+
 /* OM SAI SPORTS - admin login bento. Scoped under .oss-login */
 .oss-login {
   --oss-accent: #ff6a13;
@@ -227,7 +229,7 @@
   color: var(--oss-muted);
 }
 .oss-meta-chip strong {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: t.$font-space-grotesk-dm;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -450,7 +452,7 @@
   min-width: 0;
 }
 .oss-meta-mark {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: t.$font-space-grotesk-dm;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.16em;
