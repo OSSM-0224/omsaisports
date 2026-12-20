@@ -145,7 +145,7 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
 ]
 
 const SANS =
-  '"DM Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  'var(--font-dm-sans), "DM Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 
 const ICONS: Record<SocialIcon, React.ReactNode> = {
   x: (
