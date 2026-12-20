@@ -58,7 +58,7 @@ function StitchDiagram() {
 
         <circle cx="88" cy="88" r="3" fill="var(--accent)" />
         <circle cx="332" cy="222" r="3" fill="var(--ink)" />
-        <text x="103" y="278" fill="var(--muted)" fontFamily="'Space Grotesk', sans-serif" fontSize="9" letterSpacing="2.2">
+        <text x="103" y="278" fill="var(--muted)" style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif" }} fontSize="9" letterSpacing="2.2">
           SEAM 01 / IN PROGRESS
         </text>
       </svg>
