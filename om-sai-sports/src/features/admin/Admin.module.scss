@@ -1,4 +1,5 @@
 @use "../../styles/mixins" as m;
+@use "../../styles/tokens" as t;
 
 /* Legacy .admin-list cascade retained from the global sheets. */
 .admin-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -90,7 +91,7 @@
 }
 
 .admin-brandmark-name {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -196,7 +197,7 @@
 }
 
 .admin-hero-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: clamp(2rem, 4.2vw, 3.6rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -255,7 +256,7 @@
 }
 
 .admin-stat-value {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: clamp(2.8rem, 5vw, 4.2rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -310,7 +311,7 @@
 }
 
 .admin-tile-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: 1.35rem;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -382,7 +383,7 @@
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   color: var(--ink);
   font-size: 0.84rem;
-  font-family: "DM Sans", sans-serif;
+  font-family: t.$font-dm-sans;
   outline: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
@@ -452,7 +453,7 @@
   padding: 0 20px;
   border-radius: 12px;
   border: 1px solid transparent;
-  font-family: "DM Sans", sans-serif;
+  font-family: t.$font-dm-sans;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -711,7 +712,7 @@
 }
 
 .admin-drop-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -840,7 +841,7 @@
 
 .admin-list-title {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -915,7 +916,7 @@
 .admin-empty strong {
   display: block;
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: t.$font-space-grotesk;
   font-size: 1rem;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
