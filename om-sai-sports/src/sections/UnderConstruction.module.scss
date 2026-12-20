@@ -1,4 +1,5 @@
 @use "../styles/mixins" as m;
+@use "../styles/tokens" as t;
 
 .uc-section {
   position: relative;
@@ -15,7 +16,7 @@
 .uc-kicker,
 .uc-order-num,
 .uc-order-state {
-  font-family: "Outfit", "DM Sans", sans-serif;
+  font-family: t.$font-outfit-dm;
 }
 .uc-meta {
   display: flex;
@@ -148,7 +149,7 @@
   font-variant-numeric: tabular-nums;
 }
 .uc-order-name {
-  font-family: "Outfit", "DM Sans", sans-serif;
+  font-family: t.$font-outfit-dm;
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   font-weight: 600;
   letter-spacing: -0.03em;
