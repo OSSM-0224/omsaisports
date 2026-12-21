@@ -1,0 +1,22 @@
+🚀 Proud to share my latest project: **OM SAI SPORTS** — a custom jersey design studio for Navi Mumbai.
+
+Built as a server-rendered showcase with a searchable jersey archive, full-screen 3D jersey viewer, per-design SEO pages, NFC contact card and a Supabase-backed admin panel.
+
+🔑 Key highlights:
+• Next.js 16 (App Router) + React 19 + TypeScript
+• GSAP stitch transitions and Framer Motion
+• Three.js / React Three Fiber 3D viewer with GLB jersey models
+• Dynamic OG images and JSON-LD for SEO
+• Cloudinary-powered admin with CRUD and live preview
+• Respects prefers-reduced-motion and data saver modes
+• Fully responsive — works from desktop to mobile
+
+💡 This is a design portfolio, not a store: every design ends in a prefilled WhatsApp inquiry. No cart, checkout or payment flow — just pure design exploration.
+
+🛠 Tech stack: Next.js 16, React 19, Tailwind CSS, GSAP, Framer Motion, Three.js, React Three Fiber, Supabase, Cloudinary, lucide-react.
+
+A huge thanks to the ecosystem and to everyone who contributed designs or feedback. Would love to hear your thoughts on custom sports apparel digital experiences!
+
+🔗 Check it out: github.com/your-org/omsaisports
+
+#NextJS #React #ThreeJS #GSAP #FramerMotion #TailwindCSS #Supabase #Cloudinary #WebDevelopment #DesignPortfolio #SportsTech #NaviMumbai #CustomJerseys #OpenSource

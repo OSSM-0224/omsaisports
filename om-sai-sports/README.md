@@ -6,20 +6,20 @@ This is a design portfolio, not a store. There is no cart, checkout, pricing or 
 
 ![BVPT jersey 3D preview](./public/preview-bvpt1-model.png)
 
-## Highlights
+## 🎯 Highlights
 
-- **Server-rendered showcase** - home, jersey archive and per-design pages are rendered on the server for SEO.
-- **Hero** - liquid-sculpture hero with an optional Cloudinary video, a WebGL silk-fabric shader fallback, a local poster for first paint, scroll choreography and a once-per-session preloader.
-- **Topstitch theme** - light/dark themes with a GSAP stitch transition (four techniques), persisted in `localStorage` and using the CSS tokens in `src/topstitch.css`.
-- **Jersey archive** (`/designs`) - collection filters (Sports, Schools, Festival, Corporate), festival and school sub-filters, search, and a deep-linkable detail view (`?d=<design-id>`).
-- **Full-screen 3D stage** - lazy-loaded React Three Fiber viewer with GLB jersey models, generated textures, camera presets, hotspots, orbit/zoom, spin, auto-rotate, keyboard controls and a theme-aware palette. Falls back to the design image when WebGL is unavailable.
-- **Design pages** (`/design/[id]`) - SSG + ISR (60 s), per-design metadata, dynamic OG images (`/api/og/design`), CreativeWork and Breadcrumb JSON-LD, related designs and WhatsApp inquiries prefilled with the Design ID.
-- **NFC tap page** (`/tap`) - mobile-first digital business card with WhatsApp, email, Instagram, website and archive actions.
-- **Admin** (`/admin/jersey-upload`) - Supabase Auth login, jersey design CRUD, Cloudinary image uploads, live jersey preview, edit/delete and theme toggle.
-- **Demo-ready** - the public site reads `public/designs/manifest.json` when Supabase is not configured or has no rows.
-- **Resilient motion** - respects `prefers-reduced-motion`, data saver, slow connections and missing WebGL.
+- **Server-rendered showcase** — home, jersey archive and per-design pages are rendered on the server for SEO.
+- **Hero** — liquid-sculpture hero with an optional Cloudinary video, a WebGL silk-fabric shader fallback, a local poster for first paint, scroll choreography and a once-per-session preloader.
+- **Topstitch theme** — light/dark themes with a GSAP stitch transition (four techniques), persisted in `localStorage` and using the CSS tokens in `src/topstitch.css`.
+- **Jersey archive** (`/designs`) — collection filters (Sports, Schools, Festival, Corporate), festival and school sub-filters, search, and a deep-linkable detail view (`?d=<design-id>`).
+- **Full-screen 3D stage** — lazy-loaded React Three Fiber viewer with GLB jersey models, generated textures, camera presets, hotspots, orbit/zoom, spin, auto-rotate, keyboard controls and a theme-aware palette. Falls back to the design image when WebGL is unavailable.
+- **Design pages** (`/design/[id]`) — SSG + ISR (60 s), per-design metadata, dynamic OG images (`/api/og/design`), CreativeWork and Breadcrumb JSON-LD, related designs and WhatsApp inquiries prefilled with the Design ID.
+- **NFC tap page** (`/tap`) — mobile-first digital business card with WhatsApp, email, Instagram, website and archive actions.
+- **Admin** (`/admin/jersey-upload`) — Supabase Auth login, jersey design CRUD, Cloudinary image uploads, live jersey preview, edit/delete and theme toggle.
+- **Demo-ready** — the public site reads `public/designs/manifest.json` when Supabase is not configured or has no rows.
+- **Resilient motion** — respects `prefers-reduced-motion`, data saver, slow connections and missing WebGL.
 
-## Tech stack
+## 🛠 Tech stack
 
 | Area         | Choice                                                       |
 | ------------ | ------------------------------------------------------------ |
@@ -33,12 +33,12 @@ This is a design portfolio, not a store. There is no cart, checkout, pricing or 
 | Icons        | lucide-react                                                 |
 | Content tool | Python 3 + Pillow (`scripts/prepare-designs.py`)             |
 
-## Requirements
+## 📋 Requirements
 
 - Node.js **20.9+** and npm.
 - Python 3 with **Pillow** only if you want to run the design preparation script.
 
-## Getting started
+## 🚀 Getting started
 
 ```bash
 cd om-sai-sports
@@ -64,7 +64,7 @@ Type-check without emitting:
 npm run typecheck
 ```
 
-## Environment variables
+## 🌐 Environment variables
 
 Copy `.env.example` to `.env` and fill in what you need. Everything is optional for local browsing - without Supabase or Cloudinary the public site runs from the local manifest in read-only demo mode.
 
@@ -81,7 +81,7 @@ Copy `.env.example` to `.env` and fill in what you need. Everything is optional 
 
 Brand fallbacks live in `src/lib/config.ts` if an environment value is missing.
 
-## Routes
+## 📦 Routes
 
 | Route                     | Rendering                                     |
 | ------------------------- | --------------------------------------------- |
@@ -98,7 +98,7 @@ Brand fallbacks live in `src/lib/config.ts` if an environment value is missing.
 | `/sitemap.xml`            | Generated sitemap                             |
 | `/robots.txt`             | Generated crawl rules                         |
 
-## Content and design pipeline
+## 📂 Content and design pipeline
 
 The shipped catalogue is `public/designs/manifest.json`. The archive merges Supabase rows (when configured) with this manifest, so local or unpublished designs still appear.
 
@@ -132,7 +132,7 @@ You can also publish designs from `/admin/jersey-upload`, which writes to the `j
 
 Runtime jersey models live in `public/models/` (GLB). They are large (tens of MB), loaded lazily only when the stage opens, and are cached by the browser. Keep them compressed before publishing.
 
-## Admin and authentication
+## 🛠 Admin and authentication
 
 1. Configure Supabase and create the admin user (see below).
 2. Open `/admin/jersey-upload`.
@@ -157,7 +157,7 @@ Public visitors can read designs. Never expose a Supabase service-role key in th
 
 Optional hero background data lives in `site_settings` (`hero_video_url`, `hero_poster_url`, `hero_use_video`). There is no hero settings UI in the current admin, so edit the row directly in the Supabase table editor. When the table is missing, video is off, or the URL is empty, the hero uses its built-in shader and `/hero-poster.svg`.
 
-## Cloudinary setup
+## 🌈 Cloudinary setup
 
 1. Create a Cloudinary account.
 2. Create an **unsigned** upload preset that allows images with sensible format and size limits.
@@ -166,7 +166,7 @@ Optional hero background data lives in `site_settings` (`hero_video_url`, `hero_
 
 The unsigned preset is public by design. Restrict allowed formats, size and folder in Cloudinary. For stronger production security, proxy uploads through a serverless function that signs requests.
 
-## SEO
+## � SEO
 
 - `src/app/layout.tsx` defines global metadata, Open Graph/Twitter cards, icons, theme colours and LocalBusiness JSON-LD.
 - `/designs` and `/design/[id]` export their own metadata, canonical URLs, keywords and social images.
@@ -174,13 +174,13 @@ The unsigned preset is public by design. Restrict allowed formats, size and fold
 - `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt` (`/admin` is disallowed).
 - Set `NEXT_PUBLIC_SITE_URL` so canonical, Open Graph and sitemap URLs are absolute.
 
-## Deployment
+## 🚀 Deployment
 
 - **Vercel:** import the repository, let Next.js be auto-detected, keep `npm run build` and no output directory override. Add the `NEXT_PUBLIC_*` variables.
 - **Other Node hosts:** run `npm run build`, then `npm run start`. No SPA rewrite or static `dist/` output is needed.
 - Large GLB models and hero video should be served with compression/caching; check your host's file-size limits if the models stay in `public/models/`.
 
-## Notes before production
+## ⚠️ Notes before production
 
 - Replace remaining demo/seed content and confirm phone, email, WhatsApp number and factory address in `src/lib/config.ts` and `.env`.
 - Disable Supabase public signups and restrict `jersey_designs` RLS to the admin account.
