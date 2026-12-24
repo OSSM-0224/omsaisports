@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**.supabase.co" },
     ],
   },
+  outputFileTracingIncludes: {
+    "/api/admin/invoices/**": [
+      "./public/fonts/Barlow-*.ttf",
+      "./public/brand/oss-logo-full.png",
+      "./public/brand/oss-shield.png",
+    ],
+  },
 };
 
 export default nextConfig;

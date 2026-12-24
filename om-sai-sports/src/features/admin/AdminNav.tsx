@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, Shirt, Users, Wallet } from "lucide-react";
+import { ClipboardList, ReceiptText, Shirt, Users, Wallet } from "lucide-react";
 
 const items = [
   { href: "/admin/jersey-upload", label: "Designs", icon: Shirt },
   { href: "/admin/regular-customers", label: "Customers", icon: Users },
   { href: "/admin/regular-orders", label: "Orders", icon: ClipboardList },
   { href: "/admin/regular-balances", label: "Balance", icon: Wallet },
+  { href: "/admin/invoices", label: "Invoices", icon: ReceiptText },
 ];
 
 export default function AdminNav() {

@@ -17,7 +17,10 @@ export function middleware(request: NextRequest) {
   // so middleware must not bounce them back to the login URL when the UI cookie has expired.
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/jersey-upload";
-  const isSelfGatedPage = pathname.startsWith("/admin/regular-");
+  const isSelfGatedPage =
+    pathname.startsWith("/admin/regular-") ||
+    pathname === "/admin/invoices" ||
+    pathname.startsWith("/admin/invoices/");
   if (!isAdminRoute || isLoginPage || isSelfGatedPage) return NextResponse.next();
 
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
