@@ -330,7 +330,7 @@ function drawContinuationHeader(pdf: jsPDF, doc: InvoiceDocument, logo: string):
   return 90;
 }
 
-function drawItemRow(pdf: jsPDF, item: InvoiceItem, index: number, y: number): number {
+function drawItemRow(pdf: jsPDF, item: InvoiceItem, index: number, y: number, hideQtyPer = false): number {
   useFont(pdf, FONT_REGULAR, 9.2);
   const descLines = safeLines(pdf, item.description, DESC_COL_W - 16);
   const lineH = 11.4;
@@ -372,19 +372,23 @@ function drawItemRow(pdf: jsPDF, item: InvoiceItem, index: number, y: number): n
 
   const centerBaseline = y + rowH / 2 + 3.2;
 
-  // Quantity
-  useFont(pdf, FONT_MEDIUM, 9.2);
-  setText(pdf, INK);
-  pdf.text(String(item.qty), colTextX(pdf, 3, ""), centerBaseline, { align: "right" });
+  // Quantity (skipped for flat charges like transportation)
+  if (!hideQtyPer) {
+    useFont(pdf, FONT_MEDIUM, 9.2);
+    setText(pdf, INK);
+    pdf.text(String(item.qty), colTextX(pdf, 3, ""), centerBaseline, { align: "right" });
+  }
 
   // Rate
   useFont(pdf, FONT_REGULAR, 9.2);
   pdf.text(formatRate(item.rate), colTextX(pdf, 4, ""), centerBaseline, { align: "right" });
 
-  // Per
-  useFont(pdf, FONT_REGULAR, 8.8);
-  setText(pdf, BODY);
-  pdf.text(item.per || "1", colTextX(pdf, 5, ""), centerBaseline, { align: "center" });
+  // Per (skipped for flat charges like transportation)
+  if (!hideQtyPer) {
+    useFont(pdf, FONT_REGULAR, 8.8);
+    setText(pdf, BODY);
+    pdf.text(item.per || "1", colTextX(pdf, 5, ""), centerBaseline, { align: "center" });
+  }
 
   // Amount
   useFont(pdf, FONT_SEMI, 9.4);
@@ -552,7 +556,10 @@ export async function buildInvoicePdf(doc: InvoiceDocument): Promise<Uint8Array>
     doc.transport?.enabled && Number.isFinite(doc.transport.amount) && doc.transport.amount > 0
       ? doc.transport.amount
       : 0;
-  const rows: { item: InvoiceItem; index: number }[] = doc.items.map((item, index) => ({ item, index }));
+  const rows: { item: InvoiceItem; index: number; hideQtyPer?: boolean }[] = doc.items.map((item, index) => ({
+    item,
+    index,
+  }));
   if (transportAmount > 0) {
     rows.push({
       item: {
@@ -565,10 +572,12 @@ export async function buildInvoicePdf(doc: InvoiceDocument): Promise<Uint8Array>
         per: "1",
       },
       index: doc.items.length,
+      // Flat charge: no quantity and no "per" — only rate and amount make sense.
+      hideQtyPer: true,
     });
   }
 
-  for (const { item, index } of rows) {
+  for (const { item, index, hideQtyPer } of rows) {
     useFont(pdf, FONT_REGULAR, 9.2);
     const descLines = safeLines(pdf, item.description, DESC_COL_W - 16);
     const rowH = Math.max(34, descLines.length * 11.4 + 16);
@@ -583,7 +592,7 @@ export async function buildInvoicePdf(doc: InvoiceDocument): Promise<Uint8Array>
       y = tableTop + 26;
     }
 
-    const drawnH = drawItemRow(pdf, item, index, y);
+    const drawnH = drawItemRow(pdf, item, index, y, hideQtyPer);
     y += drawnH;
   }
 

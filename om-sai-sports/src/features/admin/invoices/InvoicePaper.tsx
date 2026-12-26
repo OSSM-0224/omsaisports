@@ -157,9 +157,9 @@ export default function InvoicePaper({ doc }: Props) {
                       <span>Transportation</span>
                     </td>
                     <td className="ip-center"></td>
-                    <td className="ip-right ip-strong">1</td>
+                    <td className="ip-right"></td>
                     <td className="ip-right">{formatRate(transportAmount)}</td>
-                    <td className="ip-center">1</td>
+                    <td className="ip-center"></td>
                     <td className="ip-right ip-strong">{formatAmount(transportAmount)}</td>
                   </tr>
                 ) : null}
