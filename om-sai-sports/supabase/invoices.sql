@@ -18,10 +18,15 @@ create table if not exists public.invoices (
   buyer_name text not null,
   buyer_address text not null default '',
   items jsonb not null default '[]'::jsonb,
+  transport jsonb not null default '{}'::jsonb,
   total numeric(14, 2) not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Transportation charge ({ "enabled": bool, "amount": number }) for older installs.
+alter table public.invoices
+  add column if not exists transport jsonb not null default '{}'::jsonb;
 
 create index if not exists invoices_created_at_idx on public.invoices (created_at desc);
 
@@ -76,7 +81,8 @@ create or replace function public.create_invoice(
   p_buyer_address text,
   p_items jsonb,
   p_total numeric,
-  p_rates jsonb default '{}'::jsonb
+  p_rates jsonb default '{}'::jsonb,
+  p_transport jsonb default '{}'::jsonb
 ) returns public.invoices
 language plpgsql
 security definer
@@ -97,14 +103,15 @@ begin
    where id = 1
   returning last_number into v_number;
 
-  insert into public.invoices (number, date, buyer_name, buyer_address, items, total)
+  insert into public.invoices (number, date, buyer_name, buyer_address, items, total, transport)
   values (
     lpad(v_number::text, greatest(4, length(v_number::text)), '0'),
     p_date,
     p_buyer_name,
     coalesce(p_buyer_address, ''),
     coalesce(p_items, '[]'::jsonb),
-    round(coalesce(p_total, 0), 2)
+    round(coalesce(p_total, 0), 2),
+    coalesce(p_transport, '{}'::jsonb)
   )
   returning * into v_row;
 
@@ -135,9 +142,9 @@ begin
 end;
 $$;
 
-revoke all on function public.create_invoice(text, text, text, jsonb, numeric, jsonb) from public, anon, authenticated;
+revoke all on function public.create_invoice(text, text, text, jsonb, numeric, jsonb, jsonb) from public, anon, authenticated;
 revoke all on function public.merge_invoice_rates(jsonb) from public, anon, authenticated;
-grant execute on function public.create_invoice(text, text, text, jsonb, numeric, jsonb) to service_role;
+grant execute on function public.create_invoice(text, text, text, jsonb, numeric, jsonb, jsonb) to service_role;
 grant execute on function public.merge_invoice_rates(jsonb) to service_role;
 
 -- Force PostgREST to pick up the new tables and functions immediately.
