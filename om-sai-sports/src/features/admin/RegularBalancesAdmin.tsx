@@ -6,9 +6,12 @@ import { LogOut, Save } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
+import Pagination, { usePagination } from "@/components/Pagination";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
 type BalanceRow = { customer_id: string; name: string; phone: string; amount: number; note: string };
+
+const BALANCES_PAGE_SIZE = 10;
 
 export default function RegularBalancesAdmin() {
   return <AdminGate>{() => <BalancesScreen />}</AdminGate>;
@@ -19,6 +22,7 @@ function BalancesScreen() {
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  const pager = usePagination(rows.length, BALANCES_PAGE_SIZE);
 
   async function load() {
     setLoading(true);
@@ -99,7 +103,7 @@ function BalancesScreen() {
             {msg ? <p className="admin-status" data-tone="neutral" style={{ marginBottom: 12 }}>{msg}</p> : null}
 
             <div className="admin-stack">
-              {rows.map((row) => (
+              {rows.slice(pager.start, pager.end).map((row) => (
                 <div className="admin-balance-row" key={row.customer_id}>
                   <div>
                     <div className="admin-balance-name">{row.name}</div>
@@ -120,6 +124,16 @@ function BalancesScreen() {
               ))}
               {!loading && rows.length === 0 ? <div className="admin-empty">No customers yet. Add customers first.</div> : null}
             </div>
+
+            <Pagination
+              page={pager.page}
+              pageCount={pager.pageCount}
+              onChange={pager.setPage}
+              total={rows.length}
+              from={rows.length === 0 ? 0 : pager.start + 1}
+              to={pager.end}
+              label="customers"
+            />
           </section>
         </div>
       </div>

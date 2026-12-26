@@ -7,7 +7,11 @@ import { supabase } from "@/lib/supabase";
 import { uploadImageToCloudinary } from "@/lib/cloudinary";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
+import Pagination, { usePagination } from "@/components/Pagination";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+
+// Customer cards are tall (jersey grid + forms), so keep pages small.
+const CUSTOMERS_PAGE_SIZE = 5;
 
 type Jersey = { id: string; customer_id: string; name: string; image_url: string; model: "collar" | "round"; notes: string };
 type Customer = {
@@ -31,6 +35,7 @@ function CustomersScreen() {
   const [busy, setBusy] = useState<string | null>(null);
   const [jerseyDrafts, setJerseyDrafts] = useState<Record<string, { name: string; model: "collar" | "round"; image_url: string; notes: string }>>({});
   const [pinDrafts, setPinDrafts] = useState<Record<string, string>>({});
+  const pager = usePagination(customers.length, CUSTOMERS_PAGE_SIZE);
 
   async function load() {
     setLoading(true);
@@ -247,7 +252,7 @@ function CustomersScreen() {
             </div>
 
             <div className="admin-list">
-              {customers.map((customer) => {
+              {customers.slice(pager.start, pager.end).map((customer) => {
                 const link = typeof window !== "undefined" ? `${window.location.origin}/order/${customer.portal_token}` : `/order/${customer.portal_token}`;
                 const jd = jerseyDraft(customer.id);
                 return (
@@ -327,6 +332,16 @@ function CustomersScreen() {
               })}
               {!loading && customers.length === 0 ? <div className="admin-empty">No regular customers yet.</div> : null}
             </div>
+
+            <Pagination
+              page={pager.page}
+              pageCount={pager.pageCount}
+              onChange={pager.setPage}
+              total={customers.length}
+              from={customers.length === 0 ? 0 : pager.start + 1}
+              to={pager.end}
+              label="customers"
+            />
           </section>
         </div>
       </div>

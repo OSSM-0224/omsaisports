@@ -20,12 +20,15 @@ import { isSupabaseConfigured, supabase } from "../../lib/supabase";
 import { uploadImageToCloudinary } from "../../lib/cloudinary";
 import type { JerseyDesign } from "../../lib/designs";
 import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
+import Pagination, { usePagination } from "../../components/Pagination";
 import ThemeToggle from "../../components/theme/ThemeToggle";
 import AdminLoginScreen from "./AdminLoginScreen";
 import AdminJerseyPreview from "./AdminJerseyPreview";
 import AdminNav from "./AdminNav";
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
+
+const LIBRARY_PAGE_SIZE = 10;
 
 type FormState = {
   title: string;
@@ -80,6 +83,7 @@ export default function JerseyUpload() {
   const [thumbName, setThumbName] = useState("");
   const [imageName, setImageName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const library = usePagination(items.length, LIBRARY_PAGE_SIZE);
 
   function startEdit(design: JerseyDesign) {
     setEditingId(design.id);
@@ -591,7 +595,7 @@ export default function JerseyUpload() {
               </div>
             ) : (
               <div className="admin-list" role="list">
-                {items.map((d) => (
+                {items.slice(library.start, library.end).map((d) => (
                   <article
                     key={d.id}
                     className={`admin-list-item ${editingId === d.id ? "is-editing" : ""}`}
@@ -643,6 +647,16 @@ export default function JerseyUpload() {
                 ))}
               </div>
             )}
+
+            <Pagination
+              page={library.page}
+              pageCount={library.pageCount}
+              onChange={library.setPage}
+              total={items.length}
+              from={items.length === 0 ? 0 : library.start + 1}
+              to={library.end}
+              label="designs"
+            />
           </section>
         </div>
       </div>

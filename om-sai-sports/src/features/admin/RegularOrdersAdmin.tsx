@@ -6,7 +6,10 @@ import { Bell, BellRing, LogOut, RefreshCw, Shirt } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
+import Pagination, { usePagination } from "@/components/Pagination";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+
+const ORDERS_PAGE_SIZE = 10;
 
 type Order = {
   id: string;
@@ -84,6 +87,7 @@ function OrdersScreen() {
   const knownIdsRef = useRef<Set<string>>(new Set());
   const initializedRef = useRef(false);
   const deviceSubscribedRef = useRef(false);
+  const pager = usePagination(orders.length, ORDERS_PAGE_SIZE);
 
   function setMessage(tone: MsgTone, text: string) {
     setMsgTone(tone);
@@ -398,7 +402,7 @@ function OrdersScreen() {
               </div>
             ) : null}
             <div className="admin-list">
-              {orders.map((order) => (
+              {orders.slice(pager.start, pager.end).map((order) => (
                 <article className="admin-card" key={order.id}>
                   <div className="admin-card-head">
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -448,6 +452,16 @@ function OrdersScreen() {
               {loading && orders.length === 0 ? <div className="admin-empty">Loading orders...</div> : null}
               {!loading && orders.length === 0 ? <div className="admin-empty">No orders yet. New orders from any customer link will appear here.</div> : null}
             </div>
+
+            <Pagination
+              page={pager.page}
+              pageCount={pager.pageCount}
+              onChange={pager.setPage}
+              total={orders.length}
+              from={orders.length === 0 ? 0 : pager.start + 1}
+              to={pager.end}
+              label="orders"
+            />
           </section>
         </div>
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { getDesigns, type JerseyDesign } from "../lib/designs";
 import DesignCard, { type DesignCardDesign } from "./DesignCard";
+import Pagination, { usePagination } from "./Pagination";
 import ThemeToggle from "./theme/ThemeToggle";
 import styles from "./DesignShowcase.module.scss";
 
@@ -208,7 +209,6 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     initialDesigns && initialDesigns.length > 0 ? "ready" : "loading",
   );
   const [error, setError] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeItem, setActiveItem] = useState<JerseyDesign | null>(null);
   const [activeCollection, setActiveCollection] = useState<CollectionKey>("all");
   const [activeFestival, setActiveFestival] = useState<FestivalKey>("all");
@@ -234,7 +234,6 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     getDesigns()
       .then((next) => {
         setDesigns(next);
-        setVisibleCount((count) => (silent ? count : PAGE_SIZE));
         setStatus("ready");
       })
       .catch((reason: unknown) => {
@@ -321,12 +320,29 @@ export default function DesignShowcase({ initialDesigns }: Props) {
     return list;
   }, [designs, activeCollection, activeFestival, activeSchool]);
 
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [activeCollection, activeFestival, activeSchool]);
+  // Pagination over the filtered archive: one page of cards in the DOM at a
+  // time keeps the gallery light and the scroll at 60fps.
+  const pager = usePagination(filteredDesigns.length, PAGE_SIZE);
+  const { setPage } = pager;
 
-  const visibleDesigns = useMemo(() => filteredDesigns.slice(0, visibleCount), [filteredDesigns, visibleCount]);
-  const remaining = filteredDesigns.length - visibleDesigns.length;
+  useEffect(() => {
+    setPage(1);
+  }, [activeCollection, activeFestival, activeSchool, setPage]);
+
+  const visibleDesigns = useMemo(
+    () => filteredDesigns.slice(pager.start, pager.end),
+    [filteredDesigns, pager.start, pager.end],
+  );
+
+  const goToPage = useCallback(
+    (next: number) => {
+      setPage(next);
+      const gallery = document.getElementById("ds-archive");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gallery?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    },
+    [setPage],
+  );
   const activeIndex = useMemo(
     () => (activeItem ? designs.findIndex((design) => design.id === activeItem.id) : -1),
     [activeItem, designs],
@@ -500,7 +516,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                           : "Sports jerseys"}
                 </p>
                 <p className={`${styles["ds-gallery-meta"]}`}>
-                  {formatCount(visibleDesigns.length)} of {formatCount(filteredDesigns.length)}
+                  {formatCount(filteredDesigns.length)} {filteredDesigns.length === 1 ? "design" : "designs"}
                 </p>
               </div>
               <div className={`${styles["ds-gallery-grid"]}`}>
@@ -515,7 +531,7 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                     }}
                   >
                     <DesignCard
-                      design={toCardDesign(design, index)}
+                      design={toCardDesign(design, pager.start + index)}
                       onOpen={() => openDesign(design, openerRef.current)}
                       eager={index < 4}
                     />
@@ -523,18 +539,15 @@ export default function DesignShowcase({ initialDesigns }: Props) {
                 ))}
               </div>
 
-              {remaining > 0 ? (
-                <div className={`${styles["ds-load-more"]}`}>
-                  <button
-                    type="button"
-                    className="button button-outline"
-                    onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, filteredDesigns.length))}
-                  >
-                    Show more
-                    <span>{formatCount(remaining)} more</span>
-                  </button>
-                </div>
-              ) : null}
+              <Pagination
+                page={pager.page}
+                pageCount={pager.pageCount}
+                onChange={goToPage}
+                total={filteredDesigns.length}
+                from={filteredDesigns.length === 0 ? 0 : pager.start + 1}
+                to={pager.end}
+                label="designs"
+              />
             </section>
 
             <section className={`${styles["ds-order-band"]}`}>
