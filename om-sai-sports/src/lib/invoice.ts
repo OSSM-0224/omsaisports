@@ -152,6 +152,11 @@ export type InvoiceItem = {
   custom?: boolean;
 };
 
+export type InvoiceTransport = {
+  enabled: boolean;
+  amount: number;
+};
+
 export type InvoiceDocument = {
   id: string;
   number: string;
@@ -159,6 +164,7 @@ export type InvoiceDocument = {
   buyerName: string;
   buyerAddress: string;
   items: InvoiceItem[];
+  transport?: InvoiceTransport;
   createdAt: string;
   updatedAt: string;
 };
@@ -167,7 +173,7 @@ export type InvoiceDraft = InvoiceDocument & {
   savedId: string | null;
 };
 
-export type InvoiceValidationCode = "buyer" | "no-items" | "qty" | "rate" | "description" | "total";
+export type InvoiceValidationCode = "buyer" | "no-items" | "qty" | "rate" | "description" | "transport" | "total";
 
 export type InvoiceValidationIssue = {
   code: InvoiceValidationCode;
@@ -216,6 +222,7 @@ export function createEmptyDraft(number: string, date = todayInvoiceDate()): Inv
     buyerName: "",
     buyerAddress: "",
     items: [],
+    transport: { enabled: false, amount: 0 },
     createdAt: now,
     updatedAt: now,
     savedId: null,
@@ -230,6 +237,7 @@ export function draftToRecord(draft: InvoiceDraft): InvoiceDocument {
     buyerName: draft.buyerName,
     buyerAddress: draft.buyerAddress,
     items: draft.items.map((item) => ({ ...item })),
+    transport: { enabled: draft.transport?.enabled === true, amount: draft.transport?.amount ?? 0 },
     createdAt: draft.createdAt,
     updatedAt: new Date().toISOString(),
   };
@@ -266,8 +274,17 @@ export function computeLineAmount(qty: number, rate: number): number {
   return Math.round(q * r * 100) / 100;
 }
 
-export function computeTotal(items: InvoiceItem[]): number {
-  const total = items.reduce((sum, item) => sum + computeLineAmount(item.qty, item.rate), 0);
+export function computeTransportAmount(transport?: InvoiceTransport | null): number {
+  if (!transport?.enabled) return 0;
+  const amount = Number(transport.amount);
+  if (!Number.isFinite(amount) || amount <= 0) return 0;
+  return Math.round(Math.min(amount, MAX_INVOICE_RATE) * 100) / 100;
+}
+
+export function computeTotal(items: InvoiceItem[], transport?: InvoiceTransport | null): number {
+  const total =
+    items.reduce((sum, item) => sum + computeLineAmount(item.qty, item.rate), 0) +
+    computeTransportAmount(transport);
   return Math.round(total * 100) / 100;
 }
 
@@ -375,7 +392,9 @@ export function amountInWords(amount: number): string {
   return `${indianWords(rupees)} And ${indianWords(paise)} Paise Only`;
 }
 
-export function validateInvoice(doc: Pick<InvoiceDocument, "buyerName" | "items">): InvoiceValidationIssue | null {
+export function validateInvoice(
+  doc: Pick<InvoiceDocument, "buyerName" | "items" | "transport">,
+): InvoiceValidationIssue | null {
   if (!doc.buyerName.trim()) {
     return { code: "buyer", message: "Enter the buyer's name first." };
   }
@@ -402,7 +421,17 @@ export function validateInvoice(doc: Pick<InvoiceDocument, "buyerName" | "items"
     }
   }
 
-  const total = computeTotal(doc.items);
+  if (doc.transport?.enabled) {
+    const amount = doc.transport.amount;
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return { code: "transport", message: "Set the transportation charge amount or turn it off." };
+    }
+    if (amount > MAX_INVOICE_RATE) {
+      return { code: "transport", message: "Transportation charge is too large." };
+    }
+  }
+
+  const total = computeTotal(doc.items, doc.transport);
   if (!Number.isFinite(total) || total > 999999999999) {
     return { code: "total", message: "This invoice total is too large to print." };
   }
@@ -493,6 +522,14 @@ function sanitizeItem(raw: unknown): InvoiceItem | null {
   };
 }
 
+export function sanitizeTransport(raw: unknown): InvoiceTransport {
+  const row = asRecord(raw);
+  if (!row) return { enabled: false, amount: 0 };
+  const enabled = row.enabled === true;
+  const amount = clampNumber(row.amount, 0, MAX_INVOICE_RATE, 0);
+  return { enabled, amount: Math.round(amount * 100) / 100 };
+}
+
 export function sanitizeInvoiceItems(raw: unknown): InvoiceItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.map(sanitizeItem).filter((item): item is InvoiceItem => item !== null);
@@ -515,6 +552,7 @@ export function sanitizeInvoiceDocument(raw: unknown): InvoiceDocument | null {
     buyerName: cleanString(row.buyerName, 160),
     buyerAddress: cleanString(row.buyerAddress, 180),
     items,
+    transport: sanitizeTransport(row.transport),
     createdAt: cleanString(row.createdAt, 40) || now,
     updatedAt: cleanString(row.updatedAt, 40) || now,
   };
