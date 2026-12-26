@@ -15,6 +15,7 @@ import {
   ReceiptText,
   RotateCcw,
   Save,
+  Truck,
   UserRound,
   X,
 } from "lucide-react";
@@ -70,7 +71,9 @@ class ApiError extends Error {
   }
 }
 
-function snapshot(doc: Pick<InvoiceDocument, "number" | "date" | "buyerName" | "buyerAddress" | "items">): string {
+function snapshot(
+  doc: Pick<InvoiceDocument, "number" | "date" | "buyerName" | "buyerAddress" | "items" | "transport">,
+): string {
   return JSON.stringify({
     number: doc.number,
     date: doc.date,
@@ -86,6 +89,9 @@ function snapshot(doc: Pick<InvoiceDocument, "number" | "date" | "buyerName" | "
       per: item.per,
       custom: item.custom === true,
     })),
+    transport: doc.transport?.enabled
+      ? { enabled: true, amount: doc.transport.amount }
+      : { enabled: false, amount: 0 },
   });
 }
 
@@ -175,7 +181,9 @@ function InvoiceDesk() {
   const locked = busy === "save" || busy === "pdf";
   const busyPdfId = busy?.startsWith("pdf:") ? busy.slice(4) : null;
   const busyDeleteId = busy?.startsWith("delete:") ? busy.slice(7) : null;
-  const total = draft ? computeTotal(draft.items) : 0;
+  const total = draft ? computeTotal(draft.items, draft.transport) : 0;
+  const transportOn = draft?.transport?.enabled === true;
+  const transportAmount = draft?.transport?.amount ?? 0;
 
   function clearErrorNotice() {
     setNotice((prev) => (prev && prev.tone === "error" ? null : prev));
@@ -214,6 +222,7 @@ function InvoiceDesk() {
         buyerName: current.buyerName,
         buyerAddress: current.buyerAddress,
         items: current.items,
+        transport: current.transport ?? { enabled: false, amount: 0 },
       }),
     });
     const payload = (await res.json().catch(() => ({}))) as {
@@ -399,6 +408,25 @@ function InvoiceDesk() {
     if (item && !item.custom && item.productId !== "custom" && rate > 0) {
       setRateBook((prev) => ({ ...prev, [item.productId]: rate }));
     }
+  }
+
+  function toggleTransport() {
+    if (locked) return;
+    setDraft((prev) => {
+      if (!prev) return prev;
+      const current = prev.transport ?? { enabled: false, amount: 0 };
+      return { ...prev, transport: { ...current, enabled: !current.enabled } };
+    });
+    clearErrorNotice();
+  }
+
+  function changeTransportAmount(raw: string) {
+    const parsed = raw === "" ? 0 : Number(raw);
+    const amount = Number.isFinite(parsed)
+      ? Math.min(MAX_INVOICE_RATE, Math.max(0, Math.round(parsed * 100) / 100))
+      : 0;
+    setDraft((prev) => (prev ? { ...prev, transport: { enabled: true, amount } } : prev));
+    clearErrorNotice();
   }
 
   const canSave = !!draft && !locked && (!draft.savedId || dirty);
@@ -822,6 +850,60 @@ function InvoiceDesk() {
                             })}
                           </ul>
                         )}
+                      </section>
+
+                      <section className="invoice-block invoice-block--extras" aria-labelledby="invoice-extras-heading">
+                        <div className="invoice-block-head">
+                          <h2 id="invoice-extras-heading">Extras</h2>
+                          <span className="admin-label-hint">
+                            {transportOn ? "Added to the total and printed on the invoice" : "Off — hidden from the invoice and PDF"}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className={`invoice-product-btn invoice-transport-btn ${transportOn ? "is-added" : ""}`}
+                          onClick={toggleTransport}
+                          aria-pressed={transportOn}
+                        >
+                          <span className="invoice-product-glyph">
+                            <Truck size={17} aria-hidden="true" />
+                          </span>
+                          <span className="invoice-product-text">
+                            <strong>Transportation charges</strong>
+                            <span>
+                              {transportOn
+                                ? "Tap again to remove it from this invoice"
+                                : "Tap to add transportation as its own line"}
+                            </span>
+                          </span>
+                          <span className={`invoice-switch ${transportOn ? "is-on" : ""}`} aria-hidden="true">
+                            <i />
+                          </span>
+                        </button>
+                        {transportOn ? (
+                          <div className="invoice-transport-amount">
+                            <label className={`invoice-rate ${transportAmount <= 0 ? "is-missing" : ""}`}>
+                              <span aria-hidden="true">₹</span>
+                              <input
+                                type="number"
+                                inputMode="decimal"
+                                min={1}
+                                max={MAX_INVOICE_RATE}
+                                step="any"
+                                value={transportAmount > 0 ? transportAmount : ""}
+                                placeholder="Amount"
+                                onChange={(event) => changeTransportAmount(event.target.value)}
+                                aria-label="Transportation charge amount"
+                                aria-invalid={transportAmount <= 0}
+                                autoFocus
+                              />
+                            </label>
+                            {transportAmount <= 0 ? <span className="invoice-rate-hint">Set amount</span> : null}
+                            <span className={`invoice-item-amount ${transportAmount <= 0 ? "is-zero" : ""}`}>
+                              {formatAmount(transportAmount)}
+                            </span>
+                          </div>
+                        ) : null}
                       </section>
                     </fieldset>
 
