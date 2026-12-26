@@ -54,6 +54,7 @@ type Props = {
   apiRef: MutableRefObject<StageApi | null>;
   onInteracted: () => void;
   onLoaded: () => void;
+  enableZoom?: boolean;
   fallback: ReactNode;
 };
 
@@ -126,6 +127,7 @@ function Scene({
   apiRef,
   onInteracted,
   onLoaded,
+  enableZoom = true,
   compact,
 }: SceneProps) {
   const { camera, invalidate, size } = useThree();
@@ -406,6 +408,7 @@ function Scene({
         enableDamping
         dampingFactor={0.055}
         enablePan={false}
+        enableZoom={enableZoom}
         minPolarAngle={STAGE_CONFIG.camera.minPolarAngle}
         maxPolarAngle={STAGE_CONFIG.camera.maxPolarAngle}
         minDistance={STAGE_CONFIG.camera.minDistance}
