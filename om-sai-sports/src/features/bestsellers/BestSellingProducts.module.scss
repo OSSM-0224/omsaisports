@@ -1,0 +1,817 @@
+@use "../../styles/mixins" as m;
+
+/* ── Our best selling products: magazine cover ─────────────────────── */
+
+.section {
+  position: relative;
+  padding-block: clamp(56px, 6vw, 88px) clamp(48px, 5.5vw, 80px);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: clip;
+  scroll-margin-top: 96px;
+}
+
+.wrap {
+  width: min(1280px, calc(100% - 2 * clamp(16px, 4vw, 48px)));
+  margin-inline: auto;
+}
+
+/* ── Section header (matches the rest of the page) ─────────────────── */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(18px, 4vw, 56px);
+  margin-bottom: clamp(26px, 3.2vw, 42px);
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.heading {
+  max-width: 16ch;
+  margin: 0;
+  font: 800 clamp(2.2rem, 4.8vw, 4.35rem) / 0.95 "Outfit", sans-serif;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.heading em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 48ch;
+  margin: clamp(12px, 1.4vw, 18px) 0 0;
+  color: var(--muted);
+  font-size: clamp(0.88rem, 0.82rem + 0.25vw, 0.98rem);
+  line-height: 1.65;
+}
+
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.headLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── The cover panel ───────────────────────────────────────────────── */
+
+.cover {
+  --cover-pad: clamp(16px, 2.2vw, 28px);
+
+  position: relative;
+  padding: var(--cover-pad);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  overflow: clip;
+}
+
+/* Masthead block — re-keyed per product, so its reveal replays. */
+.mastheadWrap {
+  margin-top: clamp(14px, 1.8vw, 24px);
+}
+
+/* Giant outlined masthead word — decorative only. */
+.masthead {
+  margin: 0;
+  font: 400 clamp(3.2rem, 10.5vw, 9rem) / 0.84 "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 34%, transparent);
+  user-select: none;
+  pointer-events: none;
+  animation: bsMastIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .masthead {
+    color: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+}
+
+/* Jersey stripe band under the masthead. The march replays on switch. */
+.stripeBar {
+  display: block;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--accent) 0 16px,
+    transparent 16px 30px,
+    color-mix(in srgb, var(--ink) 24%, transparent) 30px 46px,
+    transparent 46px 60px
+  );
+  animation: bsStripeMarch 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.coverBody {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  grid-template-areas:
+    "copy stage"
+    "rail rail";
+  gap: clamp(14px, 1.8vw, 22px);
+  align-items: stretch;
+  margin-top: clamp(16px, 2vw, 26px);
+}
+
+/* ── Color-blocked copy panel ──────────────────────────────────────── */
+
+.copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: left;
+}
+
+/* Re-keyed per product: children stagger in on every switch. */
+.copySwap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.copySwap > * {
+  animation: bsCopyIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.copySwap > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.copySwap > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.copySwap > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.tag {
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  font: 600 0.6rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.productName {
+  margin: 0;
+  font: 400 clamp(2.1rem, 2.9vw, 3.3rem) / 0.95 "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  color: var(--accent-ink);
+  text-wrap: balance;
+}
+
+.hint {
+  max-width: 30ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--accent-ink) 78%, transparent);
+  font-size: clamp(0.86rem, 0.82rem + 0.16vw, 0.95rem);
+  line-height: 1.62;
+}
+
+/* Inverted pill: dark on orange, pinned to the bottom of the panel. */
+.orderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orderBtn:hover {
+  background: color-mix(in srgb, var(--accent-ink) 80%, var(--accent));
+}
+
+.orderBtn:active {
+  transform: scale(0.985);
+}
+
+.copyFoot {
+  margin: 0;
+  font: 500 0.58rem / 1.4 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent-ink) 62%, transparent);
+}
+
+/* Dark jersey stripes closing the bottom of the orange panel. */
+.copyStripes {
+  display: block;
+  height: 8px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    -55deg,
+    color-mix(in srgb, var(--accent-ink) 82%, transparent) 0 13px,
+    transparent 13px 26px
+  );
+}
+
+/* ── Featured stage: cutout, contain, never cropped ────────────────── */
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-block-size: clamp(360px, 38vw, 520px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-2);
+  overflow: clip;
+}
+
+/* Corner chips — kept at the extreme corners so they never sit on the
+   cutout's print. */
+.stageTag {
+  position: absolute;
+  top: clamp(12px, 1.6vw, 18px);
+  left: clamp(12px, 1.6vw, 18px);
+  z-index: 3;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.58rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.stageCorner {
+  position: absolute;
+  bottom: clamp(12px, 1.6vw, 18px);
+  left: clamp(12px, 1.6vw, 18px);
+  z-index: 3;
+  font: 500 0.55rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Sleeve-style stripe strip running down the stage's right edge. */
+.stageStripes {
+  position: absolute;
+  inset-block: clamp(16px, 2.4vw, 30px);
+  right: clamp(9px, 1.2vw, 15px);
+  z-index: 2;
+  width: 8px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 60%, transparent) 0 22px,
+    transparent 22px 40px
+  );
+  pointer-events: none;
+}
+
+/* Re-keyed per product so the swap animation replays. */
+.stageSwap {
+  position: absolute;
+  inset: 0;
+  animation: bsCoverIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stageMedia {
+  position: absolute;
+  /* Right inset leaves room for the stripe strip; the cutout is
+     object-fit: contain inside this box, so nothing is ever cropped. */
+  inset: clamp(16px, 2.4vw, 30px) clamp(28px, 3.4vw, 44px) clamp(16px, 2.4vw, 30px) clamp(16px, 2.4vw, 30px);
+}
+
+.stageMedia img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Products without a photo: outlined type over a stripe band. The band
+   shows through the letterforms because the word is outline-only. */
+.stageType {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.stageType::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 68px;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    -55deg,
+    color-mix(in srgb, var(--accent) 26%, transparent) 0 18px,
+    transparent 18px 34px
+  );
+}
+
+.stageWord {
+  position: relative;
+  z-index: 1;
+  font: 400 clamp(2.8rem, 6.4vw, 5.6rem) / 0.9 "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 42%, transparent);
+  user-select: none;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .stageWord {
+    color: color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+}
+
+.stageNote {
+  position: relative;
+  z-index: 1;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 0.58rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Thumbnail rail ────────────────────────────────────────────────── */
+
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.railHint {
+  margin: 0 2px;
+  color: var(--muted);
+  font: 500 0.58rem / 1.3 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.railTrack {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.railTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 74px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  background-color: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.tab:active {
+  transform: scale(0.995);
+}
+
+.tabThumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+/* Dormant cutouts sit back in grayscale; they come alive on hover or
+   when the product is the active cover. */
+.tabThumb img {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+  opacity: 0.65;
+  filter: grayscale(0.8);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.tab:hover .tabThumb img,
+.tab[aria-pressed="true"] .tabThumb img {
+  opacity: 1;
+  filter: none;
+}
+
+.tabGlyph {
+  font: 400 1.2rem / 1 "Anton", sans-serif;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  user-select: none;
+}
+
+.tab[aria-pressed="true"] .tabGlyph {
+  color: var(--accent);
+}
+
+.tabName {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+  font: 600 clamp(0.68rem, 0.64rem + 0.14vw, 0.78rem) / 1.25 "Outfit", sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  hyphens: auto;
+  transition: color 0.25s ease;
+}
+
+.tab[aria-pressed="true"] .tabName {
+  color: var(--accent);
+}
+
+/* ── Name ticker along the cover's bottom edge ─────────────────────── */
+
+.marquee {
+  margin: clamp(16px, 2vw, 24px) calc(-1 * var(--cover-pad)) calc(-1 * var(--cover-pad));
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: bsMarquee 36s linear infinite;
+}
+
+.marqueeGroup {
+  display: flex;
+  align-items: center;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-right: 18px;
+  font: 400 1.15rem / 1 "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.marqueeItem i {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* ── Footer note ───────────────────────────────────────────────────── */
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 500 0.66rem / 1.55 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.noteDot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* ── Focus: always visible (dark ring inside the orange panel) ─────── */
+
+.headLink:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.orderBtn:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+/* ── Hover (fine pointers only) ────────────────────────────────────── */
+
+@include m.hover-fine {
+  .tab:not([aria-pressed="true"]):hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  }
+
+  .marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+
+/* Tablet: keep the color block beside the stage; rail stays a row. */
+@include m.down(1099px) {
+  .coverBody {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  }
+
+  .stage {
+    min-block-size: clamp(320px, 44vw, 460px);
+  }
+
+  .productName {
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  }
+}
+
+/* Phones (360px): stacked cover — stage first, then copy, then rail. */
+@include m.down(699px) {
+  .section {
+    padding-block: 48px 44px;
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .heading {
+    max-width: 13ch;
+    font-size: clamp(2.05rem, 10.4vw, 2.9rem);
+  }
+
+  .lede {
+    margin-top: 10px;
+    font-size: 0.86rem;
+  }
+
+  .headLink {
+    justify-self: start;
+  }
+
+  .cover {
+    --cover-pad: 14px;
+    padding: var(--cover-pad);
+    border-radius: 20px;
+  }
+
+  .coverBody {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "copy"
+      "rail";
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .stage {
+    min-block-size: 0;
+    aspect-ratio: 10 / 9;
+  }
+
+  .stageMedia {
+    inset: 14px 26px 14px 14px;
+  }
+
+  .stageTag {
+    top: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    font-size: 0.54rem;
+  }
+
+  .stageCorner {
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.52rem;
+  }
+
+  .copy {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .productName {
+    font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+  }
+
+  .hint {
+    max-width: none;
+  }
+
+  .orderBtn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 18px;
+    font-size: 0.8rem;
+  }
+
+  /* Rail becomes a swipeable strip; tabs keep a comfortable width. */
+  .railTrack {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    width: min(60vw, 216px);
+  }
+
+  .marqueeItem {
+    font-size: 0.95rem;
+  }
+
+  .note {
+    align-items: flex-start;
+    margin-top: 16px;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .noteDot {
+    margin-top: 5px;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .headLink,
+  .orderBtn,
+  .tab,
+  .tabThumb img,
+  .tabName {
+    transition: none;
+  }
+
+  .masthead,
+  .stripeBar,
+  .copySwap > *,
+  .stageSwap,
+  .marqueeTrack {
+    animation: none;
+  }
+
+  @include m.hover-fine {
+    .tab:not([aria-pressed="true"]):hover {
+      transform: none;
+    }
+  }
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────── */
+
+@keyframes bsMastIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bsStripeMarch {
+  from {
+    background-position: -140px 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes bsCopyIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bsCoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bsMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
