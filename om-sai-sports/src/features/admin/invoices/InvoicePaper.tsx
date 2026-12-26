@@ -14,8 +14,12 @@ type Props = {
 };
 
 export default function InvoicePaper({ doc }: Props) {
-  const total = computeTotal(doc.items);
+  const total = computeTotal(doc.items, doc.transport);
   const hasBuyer = doc.buyerName.trim().length > 0;
+  const transportAmount =
+    doc.transport?.enabled && Number.isFinite(doc.transport.amount) && doc.transport.amount > 0
+      ? doc.transport.amount
+      : 0;
 
   return (
     <div className="invoice-paper-frame">
@@ -122,29 +126,44 @@ export default function InvoicePaper({ doc }: Props) {
             </tr>
           </thead>
           <tbody>
-            {doc.items.length === 0 ? (
+            {doc.items.length === 0 && transportAmount <= 0 ? (
               <tr className="ip-empty-row">
                 <td colSpan={7}>Tap product buttons to add line items</td>
               </tr>
             ) : (
-              doc.items.map((item, index) => {
-                const amount = computeLineAmount(item.qty, item.rate);
-                return (
-                  <tr key={item.id}>
-                    <td className="ip-center ip-sr-cell">{index + 1}</td>
+              <>
+                {doc.items.map((item, index) => {
+                  const amount = computeLineAmount(item.qty, item.rate);
+                  return (
+                    <tr key={item.id}>
+                      <td className="ip-center ip-sr-cell">{index + 1}</td>
+                      <td className="ip-desc-cell">
+                        <span className={item.description.trim() ? "" : "is-placeholder"}>
+                          {item.description.trim() || "Item description"}
+                        </span>
+                      </td>
+                      <td className="ip-center">{item.hsn}</td>
+                      <td className="ip-right ip-strong">{item.qty > 0 ? item.qty : 0}</td>
+                      <td className="ip-right">{item.rate > 0 ? formatRate(item.rate) : "—"}</td>
+                      <td className="ip-center">{item.per || "1"}</td>
+                      <td className="ip-right ip-strong">{formatAmount(amount)}</td>
+                    </tr>
+                  );
+                })}
+                {transportAmount > 0 ? (
+                  <tr>
+                    <td className="ip-center ip-sr-cell">{doc.items.length + 1}</td>
                     <td className="ip-desc-cell">
-                      <span className={item.description.trim() ? "" : "is-placeholder"}>
-                        {item.description.trim() || "Item description"}
-                      </span>
+                      <span>Transportation</span>
                     </td>
-                    <td className="ip-center">{item.hsn}</td>
-                    <td className="ip-right ip-strong">{item.qty > 0 ? item.qty : 0}</td>
-                    <td className="ip-right">{item.rate > 0 ? formatRate(item.rate) : "—"}</td>
-                    <td className="ip-center">{item.per || "1"}</td>
-                    <td className="ip-right ip-strong">{formatAmount(amount)}</td>
+                    <td className="ip-center"></td>
+                    <td className="ip-right ip-strong">1</td>
+                    <td className="ip-right">{formatRate(transportAmount)}</td>
+                    <td className="ip-center">1</td>
+                    <td className="ip-right ip-strong">{formatAmount(transportAmount)}</td>
                   </tr>
-                );
-              })
+                ) : null}
+              </>
             )}
           </tbody>
           <tfoot>
