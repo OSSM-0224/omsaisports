@@ -2,16 +2,21 @@
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/features/hero/Hero";
-import UnderConstruction from "@/sections/UnderConstruction";
+import BestSellers from "@/features/bestsellers/BestSellers";
 import Footer from "@/sections/Footer";
+import type { JerseyDesign } from "@/lib/designs";
 
-export default function HomeView() {
+type HomeViewProps = {
+  initialDesigns?: JerseyDesign[];
+};
+
+export default function HomeView({ initialDesigns }: HomeViewProps) {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <UnderConstruction />
+        <BestSellers initialDesigns={initialDesigns} />
       </main>
       <Footer />
     </>
