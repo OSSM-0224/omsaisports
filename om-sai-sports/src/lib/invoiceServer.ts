@@ -9,9 +9,11 @@ import {
   parseInvoiceNumber,
   sanitizeInvoiceItems,
   sanitizeRateBook,
+  sanitizeTransport,
   todayInvoiceDate,
   type InvoiceDocument,
   type InvoiceItem,
+  type InvoiceTransport,
 } from "./invoice";
 
 const DEFAULT_LAST_NUMBER = 221;
@@ -39,6 +41,7 @@ type InvoiceRow = {
   buyer_name: string;
   buyer_address: string | null;
   items: unknown;
+  transport: unknown;
   total: number | string | null;
   created_at: string;
   updated_at: string;
@@ -73,6 +76,7 @@ function rethrowDb(error: DbError): never | void {
   const text = `${message} ${error.details ?? ""}`;
   const schemaIssue =
     code === "42P01" ||
+    code === "42703" ||
     code === "42883" ||
     code === "PGRST202" ||
     code === "PGRST204" ||
@@ -97,6 +101,7 @@ function rowToInvoice(row: InvoiceRow): InvoiceDocument {
     buyerName: row.buyer_name ?? "",
     buyerAddress: row.buyer_address ?? "",
     items: sanitizeInvoiceItems(row.items),
+    transport: sanitizeTransport(row.transport),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -151,6 +156,7 @@ type ParsedPayload = {
   buyerName: string;
   buyerAddress: string;
   items: InvoiceItem[];
+  transport: InvoiceTransport;
   total: number;
   date: string;
 };
@@ -208,7 +214,12 @@ function parsePayload(input: unknown, options: { withDate?: boolean } = {}): Par
     });
   }
 
-  const total = computeTotal(items);
+  const transport = sanitizeTransport(row.transport);
+  if (transport.enabled && transport.amount <= 0) {
+    throw new InvoiceServiceError("Set the transportation charge amount or turn it off.", 400);
+  }
+
+  const total = computeTotal(items, transport);
   if (!Number.isFinite(total) || total <= 0 || total > 999999999999) {
     throw new InvoiceServiceError("This invoice total is too large to print.", 400);
   }
@@ -225,7 +236,7 @@ function parsePayload(input: unknown, options: { withDate?: boolean } = {}): Par
     }
   }
 
-  return { buyerName, buyerAddress, items, total, date };
+  return { buyerName, buyerAddress, items, transport, total, date };
 }
 
 export async function getInvoiceSettings(): Promise<InvoiceSettings> {
@@ -292,6 +303,7 @@ export async function createInvoice(
     p_items: payload.items,
     p_total: payload.total,
     p_rates: ratesFromItems(payload.items),
+    p_transport: payload.transport,
   });
   rethrowDb(error);
 
@@ -316,6 +328,7 @@ export async function updateInvoice(
       buyer_name: payload.buyerName,
       buyer_address: payload.buyerAddress,
       items: payload.items,
+      transport: payload.transport,
       total: payload.total,
       updated_at: new Date().toISOString(),
     })
@@ -360,6 +373,7 @@ export function invoiceForPdf(input: unknown): InvoiceDocument {
     buyerName: payload.buyerName,
     buyerAddress: payload.buyerAddress,
     items: payload.items,
+    transport: payload.transport,
     createdAt: String(row.createdAt ?? "").trim().slice(0, 40) || now,
     updatedAt: now,
   };
