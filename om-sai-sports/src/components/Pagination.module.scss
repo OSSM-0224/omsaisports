@@ -1,0 +1,127 @@
+// Shared pagination, themed from the global tokens emitted in _tokens.scss
+// (--ink / --muted / --line / --accent / --accent-ink) with dark fallbacks so
+// it also reads correctly inside the admin shell before a theme is applied.
+// Only transform/opacity-friendly properties transition, so page changes stay
+// on the compositor and never drop frames.
+
+.pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.summary {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #a9a29b);
+
+  b {
+    color: var(--ink, #f7f1e9);
+    font-weight: 700;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line, rgba(247, 241, 233, 0.14));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink, #f7f1e9);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--accent, #ff5a00);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent, #ff5a00);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.pageBtn {
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.isActive {
+  background: var(--accent, #ff5a00);
+  border-color: var(--accent, #ff5a00);
+  color: var(--accent-ink, #0c0c0d);
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent, #ff5a00);
+  }
+}
+
+.navBtn {
+  padding: 0 13px;
+}
+
+.gap {
+  min-width: 22px;
+  text-align: center;
+  color: var(--muted, #a9a29b);
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .navLabel {
+    display: none;
+  }
+
+  .navBtn {
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
