@@ -80,17 +80,7 @@ const menuItems: MenuItem[] = [
     image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=80",
     alt: "Cricket stadium under floodlights"
   },
-  {
-    label: "Journal",
-    hash: "#journal",
-    number: "05",
-    tag: "THE WORKSHOP",
-    title: "Fresh off the press.",
-    copy: "New drops, work in progress and small notes from the workshop floor. See what we have been making lately.",
-    color: "#FFB37A",
-    image: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=900&q=80",
-    alt: "Sports equipment and training detail"
-  },
+
   {
     label: "Contact",
     hash: "#contact",
