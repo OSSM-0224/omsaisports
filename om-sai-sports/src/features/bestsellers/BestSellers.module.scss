@@ -1,0 +1,1030 @@
+@use "../../styles/mixins" as m;
+
+/* ── Shared shell ────────────────────────────────────────────────── */
+
+.section {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: clip;
+  scroll-margin-top: 96px;
+}
+
+.jerseysSection {
+  padding-block: clamp(56px, 6vw, 88px) clamp(84px, 9vw, 132px);
+}
+
+.wrap {
+  width: min(1280px, calc(100% - 2 * clamp(16px, 4vw, 48px)));
+  margin-inline: auto;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(18px, 4vw, 56px);
+  margin-bottom: clamp(26px, 3.2vw, 42px);
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.heading {
+  max-width: 16ch;
+  margin: 0;
+  font: 800 clamp(2.2rem, 4.8vw, 4.35rem) / 0.95 "Outfit", sans-serif;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.heading em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 48ch;
+  margin: clamp(12px, 1.4vw, 18px) 0 0;
+  color: var(--muted);
+  font-size: clamp(0.88rem, 0.82rem + 0.25vw, 0.98rem);
+  line-height: 1.65;
+}
+
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.headLink svg {
+  flex: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.headLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.headLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 500 0.66rem / 1.55 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.noteDot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.stitch {
+  margin: 0 0 clamp(40px, 5vw, 64px);
+  border: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+/* ── Best selling jersey in 2026: 3D stage + detail panel ───────── */
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(10px, 1.1vw, 14px);
+  align-items: stretch;
+}
+
+/* Left: the 3D stage */
+.stageCard {
+  position: relative;
+  min-block-size: clamp(430px, 38vw, 560px);
+  height: 100%;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      56% 48% at 50% 46%,
+      color-mix(in oklab, var(--jc, #ff5a00) 26%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      84% 64% at 50% 106%,
+      color-mix(in oklab, var(--jc2, #f4efe6) 12%, transparent),
+      transparent 70%
+    ),
+    color-mix(in oklab, var(--surface) 86%, var(--bg));
+  isolation: isolate;
+}
+
+.stageGhost {
+  position: absolute;
+  left: clamp(8px, 1.4vw, 20px);
+  bottom: clamp(-14px, -0.8vw, -4px);
+  z-index: 0;
+  color: color-mix(in srgb, var(--ink) 6%, transparent);
+  font: 400 clamp(5.5rem, 13vw, 10rem) / 0.78 "Anton", sans-serif;
+  letter-spacing: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stagePoster,
+.stageCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stagePoster {
+  z-index: 1;
+  padding: clamp(30px, 4vw, 62px) clamp(24px, 5vw, 84px);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stagePoster[data-hidden="true"] {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.stageCanvas {
+  z-index: 2;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.6s ease;
+}
+
+.stageCanvas[data-ready="true"] {
+  opacity: 1;
+}
+
+.stageCanvas:active {
+  cursor: grabbing;
+}
+
+.stageCanvas :global(canvas) {
+  display: block;
+  /* Let vertical swipes scroll the page on phones; sideways drags rotate. */
+  touch-action: pan-y !important;
+}
+
+.stageTop,
+.stageBottom {
+  position: absolute;
+  z-index: 4;
+  left: clamp(14px, 1.6vw, 20px);
+  right: clamp(14px, 1.6vw, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.stageTop {
+  top: clamp(14px, 1.6vw, 20px);
+}
+
+.stageBottom {
+  bottom: clamp(14px, 1.6vw, 20px);
+}
+
+.stageLive,
+.stageCount,
+.stageHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 56%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  font: 500 0.6rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stageLive i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.stageCount {
+  padding: 8px 11px;
+  color: var(--muted);
+}
+
+.stageHint {
+  color: var(--muted);
+}
+
+.stageHint svg {
+  flex: none;
+  color: var(--ink);
+}
+
+.stageSpinner {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: bsSpin 0.8s linear infinite;
+}
+
+.stageReset {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 56%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.stageReset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Right: details + picker */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.1vw, 14px);
+  min-width: 0;
+}
+
+.detailsCard {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2vw, 28px);
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background-color: var(--surface);
+  background-image: radial-gradient(
+    95% 80% at 100% 0%,
+    color-mix(in oklab, var(--jc, #ff5a00) 16%, transparent),
+    transparent 62%
+  );
+}
+
+.detailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.detailBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 0.6rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.detailBadge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.detailCount {
+  color: var(--muted);
+  font: 500 0.62rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.detailTitle {
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  color: var(--ink);
+  font: 800 clamp(1.75rem, 2.9vw, 2.85rem) / 0.98 "Outfit", sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: clamp(10px, 1.2vw, 14px) 0 0;
+  color: var(--muted);
+  font: 500 0.62rem / 1.5 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.detailMeta i {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.detailCopy {
+  max-width: 44ch;
+  margin: clamp(12px, 1.4vw, 16px) 0 0;
+  color: var(--muted);
+  font-size: clamp(0.84rem, 0.8rem + 0.16vw, 0.94rem);
+  line-height: 1.62;
+}
+
+.detailChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: clamp(14px, 1.6vw, 18px);
+}
+
+.detailChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.detailSwatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 3px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.detailSwatches i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.detailFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding-top: clamp(18px, 2vw, 26px);
+}
+
+.orderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orderBtn svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orderBtn:active {
+  transform: scale(0.985);
+}
+
+.ghostLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.ghostLink svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@include m.hover-fine {
+  .stageReset:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: rotate(-28deg);
+  }
+
+  .orderBtn:hover {
+    background: var(--accent-hover);
+  }
+
+  .orderBtn:hover svg,
+  .ghostLink:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .ghostLink:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.orderBtn:focus-visible,
+.ghostLink:focus-visible,
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pickerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 2px 0;
+  color: var(--muted);
+  font: 500 0.6rem / 1.3 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pickList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pickList li {
+  display: grid;
+  min-width: 0;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 0.9vw, 12px);
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pickNum {
+  color: var(--muted);
+  font: 500 0.6rem / 1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  transition: color 0.25s ease;
+}
+
+.pickThumb {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      76% 76% at 50% 42%,
+      color-mix(in oklab, var(--jc, #ff5a00) 28%, transparent),
+      transparent 74%
+    ),
+    color-mix(in oklab, var(--surface) 76%, var(--bg));
+}
+
+.pickThumb img {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.28));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pickBody {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pickTitle {
+  overflow: hidden;
+  color: var(--ink);
+  font: 600 clamp(0.86rem, 0.8rem + 0.2vw, 0.96rem) / 1.2 "Outfit", sans-serif;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pickMeta {
+  overflow: hidden;
+  color: var(--muted);
+  font: 500 0.56rem / 1.25 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pickGo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.pickGo svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pick[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  background-color: color-mix(in oklab, var(--accent) 7%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 13px;
+}
+
+.pick[aria-pressed="true"] .pickNum {
+  color: var(--accent);
+}
+
+.pick[aria-pressed="true"] .pickGo {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pickLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pick:active {
+  transform: scale(0.995);
+}
+
+@include m.hover-fine {
+  .pick:not([aria-pressed="true"]):hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+    background-color: var(--surface-2);
+  }
+
+  .pick:hover .pickThumb img {
+    transform: scale(1.08);
+  }
+
+  .pick:not([aria-pressed="true"]):hover .pickGo {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+    color: var(--ink);
+  }
+
+  .pick:not([aria-pressed="true"]):hover .pickGo svg {
+    transform: translate(1px, -1px);
+  }
+}
+
+.jerseysNote {
+  max-width: 78ch;
+  margin-top: clamp(18px, 2vw, 26px);
+}
+
+/* ── Loading skeletons ──────────────────────────────────────────── */
+
+.skeletonStage {
+  background: var(--surface-2);
+}
+
+.skeletonStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--ink) 6%, transparent) 44%,
+    transparent 68%
+  );
+  background-size: 220% 100%;
+  animation: bsShimmer 1.8s linear infinite;
+}
+
+.skeletonDetails {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.skeletonLine {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.skeletonLineSm {
+  width: 34%;
+  height: 9px;
+}
+
+.skeletonTitle {
+  width: 72%;
+  height: 34px;
+  margin-top: 8px;
+  border-radius: 10px;
+}
+
+.skeletonLineShorter {
+  width: 58%;
+}
+
+.skeletonPicks {
+  display: grid;
+  gap: 8px;
+}
+
+.skeletonPick {
+  display: block;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+@keyframes bsShimmer {
+  from {
+    background-position: 220% 0;
+  }
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes bsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+
+@include m.down(900px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stageCard {
+    height: auto;
+    min-block-size: clamp(320px, 58vw, 500px);
+  }
+
+  .detailTitle {
+    font-size: clamp(1.75rem, 4.6vw, 2.5rem);
+  }
+}
+
+@include m.down(640px) {
+  .jerseysSection {
+    padding-block: 44px 76px;
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .heading {
+    font-size: clamp(2.05rem, 10.4vw, 2.9rem);
+    max-width: 13ch;
+  }
+
+  .lede {
+    margin-top: 10px;
+    font-size: 0.86rem;
+  }
+
+  .headLink {
+    justify-self: start;
+  }
+
+  .stitch {
+    margin-bottom: 36px;
+  }
+
+  .showcase {
+    gap: 10px;
+  }
+
+  .stageCard {
+    min-block-size: 336px;
+  }
+
+  .stageGhost {
+    left: 8px;
+    bottom: -8px;
+    font-size: clamp(5rem, 26vw, 7.5rem);
+  }
+
+  .stagePoster {
+    padding: 26px 34px;
+  }
+
+  .stageTop {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .stageBottom {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .stageLive,
+  .stageCount,
+  .stageHint {
+    gap: 6px;
+    padding: 7px 10px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .stageReset {
+    width: 34px;
+    height: 34px;
+  }
+
+  .detailsCard {
+    padding: 18px 16px;
+  }
+
+  .detailBadge {
+    padding: 7px 10px;
+    font-size: 0.56rem;
+  }
+
+  .detailCount {
+    font-size: 0.58rem;
+  }
+
+  .detailTitle {
+    margin-top: 16px;
+    font-size: clamp(1.65rem, 8.4vw, 2.2rem);
+  }
+
+  .detailMeta {
+    font-size: 0.56rem;
+    letter-spacing: 0.09em;
+  }
+
+  .detailCopy {
+    font-size: 0.86rem;
+  }
+
+  .detailChip {
+    padding: 6px 10px;
+    font-size: 0.66rem;
+  }
+
+  .detailSwatches {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .detailSwatches i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .detailFoot {
+    gap: 12px 16px;
+    padding-top: 18px;
+  }
+
+  .orderBtn {
+    padding: 12px 16px;
+    font-size: 0.78rem;
+  }
+
+  .ghostLink {
+    font-size: 0.76rem;
+  }
+
+  .pickerHead {
+    font-size: 0.56rem;
+  }
+
+  .pick {
+    gap: 9px;
+    min-height: 56px;
+    padding: 7px 10px 7px 9px;
+    border-radius: 14px;
+  }
+
+  .pick[aria-pressed="true"] {
+    padding-left: 12px;
+  }
+
+  .pickThumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .pickTitle {
+    font-size: 0.86rem;
+  }
+
+  .pickMeta {
+    font-size: 0.53rem;
+    letter-spacing: 0.08em;
+  }
+
+  .pickGo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .skeletonPick {
+    height: 56px;
+    border-radius: 14px;
+  }
+
+  .note {
+    margin-top: 16px;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    align-items: flex-start;
+  }
+
+  .noteDot {
+    margin-top: 5px;
+  }
+
+  .jerseysNote {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headLink,
+  .headLink svg,
+  .stagePoster,
+  .stageCanvas,
+  .stageReset,
+  .orderBtn,
+  .orderBtn svg,
+  .ghostLink,
+  .ghostLink svg,
+  .pick,
+  .pickThumb img,
+  .pickGo,
+  .pickGo svg,
+  .pickNum {
+    transition: none;
+  }
+
+  .stageSpinner,
+  .skeletonStage::before,
+  .skeletonPick {
+    animation: none;
+  }
+
+  @include m.hover-fine {
+    .pick:not([aria-pressed="true"]):hover {
+      transform: none;
+    }
+
+    .pick:hover .pickThumb img,
+    .stageReset:hover {
+      transform: none;
+    }
+
+    .orderBtn:hover svg,
+    .ghostLink:hover svg,
+    .pick:not([aria-pressed="true"]):hover .pickGo svg {
+      transform: none;
+    }
+  }
+}
