@@ -65,7 +65,6 @@ export default function Footer() {
         { label: "Design archive", href: hash("#designs") },
         { label: "Our story", href: hash("#story") },
         { label: "Clients", href: hash("#clients") },
-        { label: "Journal", href: hash("#journal") },
       ],
     },
     {
