@@ -69,7 +69,7 @@ export default function InvoiceHistoryDrawer({
             const reference = isReferenceInvoice(invoice);
             const pdfBusy = busyPdfId === invoice.id;
             const deleteBusy = busyDeleteId === invoice.id;
-            const total = computeTotal(invoice.items);
+            const total = computeTotal(invoice.items, invoice.transport);
 
             return (
               <article key={invoice.id} className={`invoice-history-row ${active ? "is-active" : ""}`}>
