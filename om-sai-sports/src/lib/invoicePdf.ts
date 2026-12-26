@@ -547,7 +547,28 @@ export async function buildInvoicePdf(doc: InvoiceDocument): Promise<Uint8Array>
   drawTableHeader(pdf, tableTop);
   let y = tableTop + 26;
 
-  doc.items.forEach((item, index) => {
+  // Transportation is printed as its own line only when it has been turned on.
+  const transportAmount =
+    doc.transport?.enabled && Number.isFinite(doc.transport.amount) && doc.transport.amount > 0
+      ? doc.transport.amount
+      : 0;
+  const rows: { item: InvoiceItem; index: number }[] = doc.items.map((item, index) => ({ item, index }));
+  if (transportAmount > 0) {
+    rows.push({
+      item: {
+        id: "transportation",
+        productId: "transportation",
+        description: "Transportation",
+        hsn: "",
+        qty: 1,
+        rate: transportAmount,
+        per: "1",
+      },
+      index: doc.items.length,
+    });
+  }
+
+  for (const { item, index } of rows) {
     useFont(pdf, FONT_REGULAR, 9.2);
     const descLines = safeLines(pdf, item.description, DESC_COL_W - 16);
     const rowH = Math.max(34, descLines.length * 11.4 + 16);
@@ -564,14 +585,14 @@ export async function buildInvoicePdf(doc: InvoiceDocument): Promise<Uint8Array>
 
     const drawnH = drawItemRow(pdf, item, index, y);
     y += drawnH;
-  });
+  }
 
   // Table frame bottom line
   setStroke(pdf, LINE);
   pdf.setLineWidth(0.8);
   pdf.line(M, y, X_RIGHT, y);
 
-  const total = computeTotal(doc.items);
+  const total = computeTotal(doc.items, doc.transport);
   const totalH = drawTotalBar(pdf, y, total);
   const wordsTop = y + totalH + 10;
   const wordsH = drawWordsCard(pdf, wordsTop, total);
