@@ -74,19 +74,31 @@ function rethrowDb(error: DbError): never | void {
   const code = error.code ?? "";
   const message = error.message ?? "";
   const text = `${message} ${error.details ?? ""}`;
-  const schemaIssue =
+  const missingTable =
     code === "42P01" ||
+    code === "PGRST205" ||
+    /relation "public\.(invoices|invoice_settings)" does not exist/i.test(text);
+  const outdatedSchema =
     code === "42703" ||
     code === "42883" ||
     code === "PGRST202" ||
     code === "PGRST204" ||
-    code === "PGRST205" ||
-    /invoice_settings|create_invoice|merge_invoice_rates|public\.invoices/i.test(text) ||
-    /schema cache/i.test(text);
+    /invoice_settings|create_invoice|merge_invoice_rates|public\.invoices|schema cache/i.test(text);
 
-  if (schemaIssue) {
+  if (missingTable) {
     throw new InvoiceServiceError(
       "Invoice tables are not set up in Supabase yet. Open the Supabase SQL Editor and run supabase/invoices.sql, then try again.",
+      503,
+    );
+  }
+  if (outdatedSchema) {
+    const detail = /transport/i.test(text)
+      ? "The invoices.transport column is missing. "
+      : /create_invoice/i.test(text)
+        ? "The create_invoice function is an older version. "
+        : "";
+    throw new InvoiceServiceError(
+      `${detail}Your Supabase invoice schema is out of date. Open the Supabase SQL Editor and re-run supabase/invoices.sql, then try again.`,
       503,
     );
   }
