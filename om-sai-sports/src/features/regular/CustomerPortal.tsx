@@ -308,7 +308,7 @@ export default function CustomerPortal({ token }: { token: string }) {
                 <div className="portal-roster-row" key={index}>
                   <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" aria-label="Player name" />
                   <input className="portal-input" inputMode="numeric" value={row.jersey_number} onChange={(e) => updateRow(index, "jersey_number", e.target.value)} placeholder="16" aria-label="Jersey number" />
-                  <input className="portal-input" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" aria-label="Size" />
+                  <input className="portal-input" inputMode="numeric" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" aria-label="Size" />
                   <button type="button" className="portal-row-remove" onClick={() => removeRow(index)} aria-label="Remove row"><X size={14} /></button>
                 </div>
               ))}
