@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import { Download, LoaderCircle, PenLine, ReceiptText, Trash2, X } from "lucide-react";
 import { computeTotal, formatINR, isReferenceInvoice, type InvoiceDocument } from "@/lib/invoice";
+import Pagination, { usePagination } from "@/components/Pagination";
+
+const HISTORY_PAGE_SIZE = 10;
 
 type Props = {
   open: boolean;
@@ -28,6 +31,7 @@ export default function InvoiceHistoryDrawer({
   onDelete,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pager = usePagination(invoices.length, HISTORY_PAGE_SIZE);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -64,7 +68,7 @@ export default function InvoiceHistoryDrawer({
             <p>Save your first invoice and it will stay here for reprints and edits.</p>
           </div>
         ) : (
-          invoices.map((invoice) => {
+          invoices.slice(pager.start, pager.end).map((invoice) => {
             const active = activeId === invoice.id;
             const reference = isReferenceInvoice(invoice);
             const pdfBusy = busyPdfId === invoice.id;
@@ -126,6 +130,17 @@ export default function InvoiceHistoryDrawer({
           })
         )}
       </div>
+
+      <Pagination
+        className="invoice-history-pager"
+        page={pager.page}
+        pageCount={pager.pageCount}
+        onChange={pager.setPage}
+        total={invoices.length}
+        from={invoices.length === 0 ? 0 : pager.start + 1}
+        to={pager.end}
+        label="invoices"
+      />
     </dialog>
   );
 }

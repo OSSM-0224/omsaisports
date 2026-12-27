@@ -916,6 +916,14 @@ html[data-theme="dark"] .invoice-desk {
   scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent;
 }
 
+/* Pagination pinned to the drawer bottom, outside the scrolling list. */
+.invoice-history-dialog .invoice-history-pager {
+  flex: none;
+  margin-top: 0;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--inv-border);
+}
+
 .invoice-history-empty {
   display: grid;
   justify-items: center;

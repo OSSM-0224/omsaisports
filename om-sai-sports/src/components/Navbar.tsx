@@ -110,19 +110,33 @@ export default function Navbar() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    // Scroll-linked UI runs in a single rAF and writes the progress bar
+    // straight to the DOM (transform only, compositor-friendly), so scrolling
+    // never re-renders the Navbar tree and the page holds 60fps.
+    let rafId = 0;
+    let scheduled = false;
+    const update = () => {
+      scheduled = false;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const bar = progressRef.current;
+      if (bar) bar.style.transform = `scaleX(${progress})`;
       setScrolled(window.scrollY > 24);
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
-    onScroll();
+    const onScroll = () => {
+      if (scheduled) return;
+      scheduled = true;
+      rafId = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -298,9 +312,10 @@ export default function Navbar() {
           </div>
 
           <span
+            ref={progressRef}
             className={styles.pillProgress}
             aria-hidden="true"
-            style={{ transform: `scaleX(${progress})` }}
+            style={{ transform: "scaleX(0)" }}
           />
         </div>
       </header>
