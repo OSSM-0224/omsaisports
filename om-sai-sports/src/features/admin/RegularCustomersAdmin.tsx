@@ -13,18 +13,18 @@ import ThemeToggle from "@/components/theme/ThemeToggle";
 // Customer cards are tall (jersey grid + access controls), so keep pages small.
 const CUSTOMERS_PAGE_SIZE = 5;
 
-type Jersey = { id: string; customer_id: string; name: string; image_url: string; model: "collar" | "round"; notes: string };
+type Jersey = { id: string; customer_id: string; name: string; image_url: string; model: "collar" | "round"; notes: string; has_player_names: boolean };
 type Customer = {
   id: string; name: string; phone: string; portal_token: string; is_active: boolean; notes: string;
   jerseys: Jersey[]; balance: { amount: number; note: string } | null;
 };
 type Draft = { name: string; phone: string; notes: string; pin: string };
-type JerseyDraft = { name: string; model: "collar" | "round"; image_url: string; notes: string };
+type JerseyDraft = { name: string; model: "collar" | "round"; image_url: string; notes: string; has_player_names: boolean };
 type JerseyModal = { mode: "add" | "edit"; customerId: string; customerName: string; jersey?: Jersey };
 type Notice = { text: string; tone: "neutral" | "success" | "error" };
 
 const emptyDraft: Draft = { name: "", phone: "", notes: "", pin: "" };
-const emptyJerseyDraft: JerseyDraft = { name: "", model: "collar", image_url: "", notes: "" };
+const emptyJerseyDraft: JerseyDraft = { name: "", model: "collar", image_url: "", notes: "", has_player_names: true };
 
 export default function RegularCustomersAdmin() {
   return <AdminGate>{() => <CustomersScreen />}</AdminGate>;
@@ -109,6 +109,7 @@ function CustomersScreen() {
       model: jersey.model === "round" ? "round" : "collar",
       image_url: jersey.image_url || "",
       notes: jersey.notes || "",
+      has_player_names: jersey.has_player_names !== false,
     });
     setModal({ mode: "edit", customerId: customer.id, customerName: customer.name, jersey });
   }
@@ -337,6 +338,7 @@ function CustomersScreen() {
                               <div className="admin-jersey-card-body">
                                 <strong>{jersey.name}</strong>
                                 <p>{jersey.model === "round" ? "Round neck" : "Collar"}</p>
+                                {jersey.has_player_names === false ? <span className="rc-tag">Numbers only</span> : null}
                                 <div className="rc-jersey-actions">
                                   <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => openEditJersey(customer, jersey)} aria-label={`Edit ${jersey.name}`}><Pencil size={13} /> Edit</button>
                                   <button className="admin-btn admin-btn-danger admin-btn-sm" onClick={() => removeJersey(jersey.id)} disabled={busy === `del-jersey-${jersey.id}`} aria-label={`Delete ${jersey.name}`}><Trash2 size={13} /></button>
@@ -385,7 +387,7 @@ function CustomersScreen() {
                   <div className="rc-modal-preview-empty"><Shirt size={38} /><span>Design preview</span></div>
                 )}
                 <strong>{jerseyForm.name || "Jersey name"}</strong>
-                <span>{jerseyForm.model === "round" ? "Round neck" : "Collar"}</span>
+                <span>{jerseyForm.model === "round" ? "Round neck" : "Collar"} • {jerseyForm.has_player_names ? "Names on back" : "Numbers only"}</span>
               </div>
               <div className="rc-modal-fields">
                 <label className="admin-field admin-field-full">
@@ -412,6 +414,10 @@ function CustomersScreen() {
                 <label className="admin-field admin-field-full">
                   <span className="admin-label">Note (optional)</span>
                   <input className="admin-input" value={jerseyForm.notes} onChange={(e) => setJerseyForm((f) => ({ ...f, notes: e.target.value }))} placeholder="Optional" />
+                </label>
+                <label className="admin-field admin-field-full rc-check">
+                  <input type="checkbox" checked={jerseyForm.has_player_names} onChange={(e) => setJerseyForm((f) => ({ ...f, has_player_names: e.target.checked }))} />
+                  <span><strong>Player names on back</strong><small>Turn off for number-only jerseys — the customer roster will ask only for Number and Size.</small></span>
                 </label>
                 <div className="admin-form-actions admin-field-full">
                   <button type="submit" className="admin-btn admin-btn-primary" disabled={busy === "save-jersey" || busy === "upload-jersey"}>

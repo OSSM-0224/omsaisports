@@ -16,6 +16,7 @@ export type RegularCustomerJersey = {
   image_url: string;
   model: "collar" | "round";
   notes: string;
+  has_player_names: boolean;
   sort_order: number;
   created_at: string;
 };

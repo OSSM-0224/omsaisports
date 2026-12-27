@@ -17,7 +17,7 @@ type CustomerRow = RegularCustomer & {
 };
 
 const CUSTOMER_PUBLIC_FIELDS = "id,name,phone,portal_token,is_active,notes,created_at,updated_at";
-const JERSEY_FIELDS = "id,customer_id,name,image_url,model,notes,sort_order,created_at";
+const JERSEY_FIELDS = "id,customer_id,name,image_url,model,notes,has_player_names,sort_order,created_at";
 const ORDER_FIELDS = "id,customer_id,jersey_id,status,half_sleeve_count,full_sleeve_count,total_pieces,roster_text,customer_note,admin_note,created_at,updated_at";
 const PLAYER_FIELDS = "id,order_id,player_name,jersey_number,size,sort_order,created_at";
 
@@ -65,6 +65,7 @@ export async function getPortalCustomerData(token: string) {
       image_url: j.image_url || "",
       model: j.model || "collar",
       notes: j.notes || "",
+      has_player_names: j.has_player_names !== false,
     })),
   };
 }
@@ -134,9 +135,10 @@ export async function createRegularOrder(input: {
   const full = cleanInt(input.full_sleeve_count);
   const rosterText = cleanText(input.roster_text, 20000);
   const note = cleanText(input.customer_note, 1000);
-  const parsedPlayers = (input.players?.length ? input.players : parseRoster(rosterText))
+  const numberOnly = (jersey as RegularCustomerJersey).has_player_names === false;
+  const parsedPlayers = (input.players?.length ? input.players : parseRoster(rosterText, { numberOnly }))
     .map((p) => ({
-      player_name: cleanText(p.player_name, 120),
+      player_name: numberOnly ? "" : cleanText(p.player_name, 120),
       jersey_number: cleanText(p.jersey_number, 20),
       size: cleanText(p.size, 20).toUpperCase(),
     }))
@@ -261,7 +263,7 @@ export async function deleteAdminCustomer(id: string) {
   if (error) throw new Error(error.message);
 }
 
-export async function createCustomerJersey(input: { customer_id: unknown; name: unknown; image_url?: unknown; model?: unknown; notes?: unknown }) {
+export async function createCustomerJersey(input: { customer_id: unknown; name: unknown; image_url?: unknown; model?: unknown; notes?: unknown; has_player_names?: unknown }) {
   const customer_id = cleanText(input.customer_id, 100);
   const name = cleanText(input.name, 120);
   if (!customer_id || !name) throw new Error("Customer and jersey name are required.");
@@ -275,6 +277,7 @@ export async function createCustomerJersey(input: { customer_id: unknown; name: 
       image_url: cleanText(input.image_url, 2000),
       model,
       notes: cleanText(input.notes, 1000),
+      has_player_names: input.has_player_names !== false,
       sort_order: 0,
     })
     .select(JERSEY_FIELDS)
@@ -283,13 +286,14 @@ export async function createCustomerJersey(input: { customer_id: unknown; name: 
   return data as RegularCustomerJersey;
 }
 
-export async function updateCustomerJersey(id: string, input: { name?: unknown; image_url?: unknown; model?: unknown; notes?: unknown; sort_order?: unknown }) {
+export async function updateCustomerJersey(id: string, input: { name?: unknown; image_url?: unknown; model?: unknown; notes?: unknown; has_player_names?: unknown; sort_order?: unknown }) {
   const db = getSupabaseServer();
   const patch: Record<string, unknown> = {};
   if (input.name !== undefined) patch.name = cleanText(input.name, 120);
   if (input.image_url !== undefined) patch.image_url = cleanText(input.image_url, 2000);
   if (input.model !== undefined) patch.model = input.model === "round" ? "round" : "collar";
   if (input.notes !== undefined) patch.notes = cleanText(input.notes, 1000);
+  if (input.has_player_names !== undefined) patch.has_player_names = input.has_player_names !== false;
   if (input.sort_order !== undefined) patch.sort_order = cleanInt(input.sort_order);
   const { data, error } = await db.from("regular_customer_jerseys").update(patch).eq("id", id).select(JERSEY_FIELDS).single();
   if (error) throw new Error(error.message);

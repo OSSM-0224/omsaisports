@@ -387,6 +387,11 @@
   letter-spacing: 0.08em;
 }
 
+.portal-roster-head.is-number-only,
+.portal-roster-row.is-number-only {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px;
+}
+
 .portal-roster-row .portal-input {
   padding: 9px 11px;
   font-size: 14px;
@@ -506,6 +511,10 @@
 
   .portal-roster-row > :first-child {
     grid-column: 1 / -1;
+  }
+
+  .portal-roster-row.is-number-only > :first-child {
+    grid-column: auto;
   }
 
   .portal-roster-row .portal-input {

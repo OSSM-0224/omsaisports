@@ -4,7 +4,7 @@ export type RosterPlayerInput = {
   size: string;
 };
 
-export function parseRoster(text: string): RosterPlayerInput[] {
+export function parseRoster(text: string, options?: { numberOnly?: boolean }): RosterPlayerInput[] {
   const lines = String(text || "")
     .split(/\r?\n/)
     .map((l) => l.trim())
@@ -23,6 +23,19 @@ export function parseRoster(text: string): RosterPlayerInput[] {
       .replace(/\bno\.?\b\s*[:#-]?\s*/gi, " ")
       .replace(/\s+/g, " ")
       .trim();
+
+    if (options?.numberOnly) {
+      const parts = cleaned.split(/[\s,|/]+/).filter(Boolean);
+      const prev = parts.length >= 2 ? parts[parts.length - 2] : "";
+      const last = parts.length >= 2 ? parts[parts.length - 1] : "";
+      if (/^\d{1,3}$/.test(prev) && /^[A-Za-z0-9]{1,6}$/.test(last)) {
+        rows.push({ player_name: "", jersey_number: prev, size: last.toUpperCase() });
+      } else {
+        const nums = cleaned.match(/\d{1,3}/g) || [];
+        rows.push({ player_name: "", jersey_number: nums[0] || "", size: (nums[1] || "").toUpperCase() });
+      }
+      continue;
+    }
 
     let m = cleaned.match(/^(.+?)\s*[-,|/]+\s*(\d{1,3})\s*[-,|/]+\s*([A-Za-z0-9]{1,6})$/);
     if (!m) m = cleaned.match(/^(.+?)\s+(\d{1,3})\s+([A-Za-z0-9]{1,6})$/);

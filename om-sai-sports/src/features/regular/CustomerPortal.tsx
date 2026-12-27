@@ -10,6 +10,7 @@ type Jersey = {
   image_url: string;
   model: "collar" | "round";
   notes: string;
+  has_player_names: boolean;
 };
 
 type PortalData = {
@@ -40,7 +41,8 @@ export default function CustomerPortal({ token }: { token: string }) {
     [data, selectedJerseyId],
   );
 
-  const parsedPreview = useMemo(() => parseRoster(rosterText), [rosterText]);
+  const numberOnly = selectedJersey ? selectedJersey.has_player_names === false : false;
+  const parsedPreview = useMemo(() => parseRoster(rosterText, { numberOnly }), [rosterText, numberOnly]);
   const piecesCount = Math.max(0, Math.floor(Number(pieces) || 0));
   const typedRowCount = rows.filter((r) => r.player_name.trim() || r.jersey_number.trim() || r.size.trim()).length;
   const totalPieces = piecesCount || typedRowCount || parsedPreview.length;
@@ -113,7 +115,9 @@ export default function CustomerPortal({ token }: { token: string }) {
       return;
     }
     const typedRows = rows.filter((r) => r.player_name.trim() || r.jersey_number.trim() || r.size.trim());
-    const finalPlayers = typedRows.length > 0 ? typedRows : parsedPreview;
+    const finalPlayers = (typedRows.length > 0 ? typedRows : parsedPreview).map((p) =>
+      numberOnly ? { ...p, player_name: "" } : p,
+    );
     if (finalPlayers.length === 0 && piecesCount === 0) {
       setError("Add players or total pieces.");
       return;
@@ -296,24 +300,30 @@ export default function CustomerPortal({ token }: { token: string }) {
               <span className="portal-step">03</span>
               <div>
                 <h2>Roster</h2>
-                <p>Add player rows or paste the list. Example: <code>GRANTH 16 38</code></p>
+                <p>
+                  {numberOnly ? "Numbers only on this jersey. " : "Add player rows or paste the list. "}
+                  Example: <code>{numberOnly ? "16 38" : "GRANTH 16 38"}</code>
+                </p>
               </div>
             </div>
 
             <div className="portal-roster-table">
-              <div className="portal-roster-head">
-                <span>Name</span><span>Number</span><span>Size</span><span />
+              <div className={`portal-roster-head${numberOnly ? " is-number-only" : ""}`}>
+                {numberOnly ? null : <span>Name</span>}
+                <span>Number</span><span>Size</span><span />
               </div>
               {rows.map((row, index) => (
-                <div className="portal-roster-row" key={index}>
-                  <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" aria-label="Player name" />
+                <div className={`portal-roster-row${numberOnly ? " is-number-only" : ""}`} key={index}>
+                  {numberOnly ? null : (
+                    <input className="portal-input" value={row.player_name} onChange={(e) => updateRow(index, "player_name", e.target.value)} placeholder="Player name" aria-label="Player name" />
+                  )}
                   <input className="portal-input" inputMode="numeric" value={row.jersey_number} onChange={(e) => updateRow(index, "jersey_number", e.target.value)} placeholder="16" aria-label="Jersey number" />
                   <input className="portal-input" inputMode="numeric" value={row.size} onChange={(e) => updateRow(index, "size", e.target.value)} placeholder="38 / M" aria-label="Size" />
                   <button type="button" className="portal-row-remove" onClick={() => removeRow(index)} aria-label="Remove row"><X size={14} /></button>
                 </div>
               ))}
             </div>
-            <button type="button" className="portal-btn portal-btn-ghost portal-add-row" onClick={addRow}><Plus size={15} /> Add player</button>
+            <button type="button" className="portal-btn portal-btn-ghost portal-add-row" onClick={addRow}><Plus size={15} /> {numberOnly ? "Add row" : "Add player"}</button>
 
             <label className="portal-field portal-field-full">
               <span>Or paste list</span>
@@ -322,16 +332,16 @@ export default function CustomerPortal({ token }: { token: string }) {
                 rows={4}
                 value={rosterText}
                 onChange={(e) => setRosterText(e.target.value)}
-                placeholder={"GRANTH 16 38\nARJUN 7 36\n..."}
+                placeholder={numberOnly ? "16 38\n7 36\n..." : "GRANTH 16 38\nARJUN 7 36\n..."}
               />
             </label>
 
             {parsedPreview.length > 0 ? (
               <div className="portal-preview">
-                <p className="portal-preview-title">Preview ({parsedPreview.length} players)</p>
+                <p className="portal-preview-title">Preview ({parsedPreview.length} {numberOnly ? "entries" : "players"})</p>
                 <div className="portal-preview-list">
                   {parsedPreview.slice(0, 12).map((p, i) => (
-                    <span key={i} className="portal-preview-chip">{p.player_name} {p.jersey_number} {p.size}</span>
+                    <span key={i} className="portal-preview-chip">{[p.player_name, p.jersey_number, p.size].filter(Boolean).join(" ")}</span>
                   ))}
                   {parsedPreview.length > 12 ? <span className="portal-preview-chip">+{parsedPreview.length - 12} more</span> : null}
                 </div>

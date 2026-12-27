@@ -24,9 +24,14 @@ create table if not exists public.regular_customer_jerseys (
   image_url text not null default '',
   model text default 'collar' check (model in ('collar', 'round')),
   notes text default '',
+  has_player_names boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
 );
+
+-- Existing databases: add the flag without touching saved jerseys (defaults to names on back).
+alter table public.regular_customer_jerseys
+  add column if not exists has_player_names boolean not null default true;
 
 create table if not exists public.regular_orders (
   id uuid primary key default gen_random_uuid(),
