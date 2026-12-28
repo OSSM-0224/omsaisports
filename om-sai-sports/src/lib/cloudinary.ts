@@ -46,3 +46,11 @@ export async function uploadImageToCloudinary(
 
   return data.secure_url;
 }
+
+/** Request a small, auto-formatted Cloudinary derivative for admin thumbnails. */
+export function cloudinaryThumbnail(url: string, width = 160): string {
+  const marker = "/upload/";
+  const index = url.indexOf(marker);
+  if (index === -1 || !url.includes("res.cloudinary.com")) return url;
+  return `${url.slice(0, index + marker.length)}f_auto,q_auto,w_${width},c_fit/${url.slice(index + marker.length)}`;
+}

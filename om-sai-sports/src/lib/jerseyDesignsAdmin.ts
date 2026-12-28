@@ -77,14 +77,27 @@ function mapRow(row: JerseyDesignRow): JerseyDesign {
   };
 }
 
-export async function getJerseyDesignsFromDb(): Promise<JerseyDesign[]> {
-  if (!supabase) return [];
-  const { data, error } = await supabase
+export type JerseyDesignsPage = {
+  items: JerseyDesign[];
+  total: number;
+};
+
+/** Fetch only the requested page so the admin library stays fast as the catalog grows. */
+export async function getJerseyDesignsPage(page: number, pageSize: number): Promise<JerseyDesignsPage> {
+  if (!supabase) return { items: [], total: 0 };
+  const safePage = Math.max(1, Math.floor(page));
+  const safeSize = Math.max(1, Math.min(50, Math.floor(pageSize)));
+  const from = (safePage - 1) * safeSize;
+  const { data, count, error } = await supabase
     .from("jersey_designs")
-    .select("*")
-    .order("created_at", { ascending: false });
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range(from, from + safeSize - 1);
   if (error) throw new Error(error.message || "Supabase request failed.");
-  return ((data as JerseyDesignRow[] | null) ?? []).map(mapRow);
+  return {
+    items: ((data as JerseyDesignRow[] | null) ?? []).map(mapRow),
+    total: count ?? 0,
+  };
 }
 
 export async function saveJerseyDesign(input: JerseyDesignInput): Promise<void> {

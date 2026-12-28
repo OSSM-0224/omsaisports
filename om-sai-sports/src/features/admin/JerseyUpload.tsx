@@ -1,7 +1,8 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -17,14 +18,16 @@ import {
   Upload,
 } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "../../lib/supabase";
-import { uploadImageToCloudinary } from "../../lib/cloudinary";
+import { cloudinaryThumbnail, uploadImageToCloudinary } from "../../lib/cloudinary";
 import type { JerseyDesign } from "../../lib/designs";
-import { deleteJerseyDesign, getJerseyDesignsFromDb, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
+import { deleteJerseyDesign, getJerseyDesignsPage, saveJerseyDesign } from "../../lib/jerseyDesignsAdmin";
 import Pagination, { usePagination } from "../../components/Pagination";
 import ThemeToggle from "../../components/theme/ThemeToggle";
 import AdminLoginScreen from "./AdminLoginScreen";
-import AdminJerseyPreview from "./AdminJerseyPreview";
 import AdminNav from "./AdminNav";
+
+// Three.js and the ~29 MB GLB template load only when a preview is actually shown.
+const AdminJerseyPreview = dynamic(() => import("./AdminJerseyPreview"), { ssr: false });
 
 const categories = ["sports", "festival", "school", "college", "corporate", "custom"] as const;
 
@@ -78,12 +81,14 @@ export default function JerseyUpload() {
   const [session, setSession] = useState<Session | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [items, setItems] = useState<JerseyDesign[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState<"thumb" | "image" | "save" | null>(null);
   const [thumbName, setThumbName] = useState("");
   const [imageName, setImageName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
-  const library = usePagination(items.length, LIBRARY_PAGE_SIZE);
+  const library = usePagination(total, LIBRARY_PAGE_SIZE);
 
   function startEdit(design: JerseyDesign) {
     setEditingId(design.id);
@@ -112,17 +117,23 @@ export default function JerseyUpload() {
     setMsg("");
   }
 
-  async function refresh() {
+  const refresh = useCallback(async (targetPage = library.page) => {
+    setLoading(true);
     try {
-      setItems(await getJerseyDesignsFromDb());
+      const result = await getJerseyDesignsPage(targetPage, LIBRARY_PAGE_SIZE);
+      setItems(result.items);
+      setTotal(result.total);
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Could not load jersey designs.");
+    } finally {
+      setLoading(false);
     }
-  }
+  }, [library.page]);
 
   useEffect(() => {
     if (!supabase) {
       setMsg("Supabase is not configured. Add environment variables to enable admin.");
+      setLoading(false);
       return;
     }
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -133,7 +144,7 @@ export default function JerseyUpload() {
   useEffect(() => {
     if (!session) return;
     refresh();
-  }, [session]);
+  }, [session, refresh]);
 
   async function login(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -227,7 +238,7 @@ export default function JerseyUpload() {
         silhouette: existing?.silhouette || "athletic",
         madeFor: existing?.madeFor || "Custom",
         seasonYear: existing?.seasonYear || String(new Date().getFullYear()),
-        jerseyNumber: existing?.jerseyNumber || String(items.length + 1).padStart(2, "0"),
+        jerseyNumber: existing?.jerseyNumber || String(total + 1).padStart(2, "0"),
         colors: [form.collarColor, form.sleeveColor],
         specs: existing?.specs?.length ? existing.specs : ["Sublimation print", "Custom design"],
         isNew: existing?.isNew ?? true,
@@ -237,7 +248,12 @@ export default function JerseyUpload() {
       setThumbName("");
       setImageName("");
       setEditingId(null);
-      await refresh();
+      if (!wasEditing) {
+        library.setPage(1);
+        await refresh(1);
+      } else {
+        await refresh();
+      }
       setMsg(wasEditing ? "Jersey design updated." : "Jersey design published. It will appear in cards and 3D view.");
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Could not save jersey design.");
@@ -343,7 +359,7 @@ export default function JerseyUpload() {
             <div>
               <p className="admin-stat-label">Published designs</p>
               <p className="admin-stat-value">
-                {String(items.length).padStart(2, "0")}
+                {String(total).padStart(2, "0")}
                 <sup>items</sup>
               </p>
             </div>
@@ -537,7 +553,7 @@ export default function JerseyUpload() {
                 <p className="admin-drop-copy">JPG, PNG or WebP. Square or portrait works best.</p>
                 {form.thumbUrl && (
                   <div className="admin-drop-preview">
-                    <img src={form.thumbUrl} alt="Thumbnail preview" />
+                    <img src={cloudinaryThumbnail(form.thumbUrl, 320)} alt="Thumbnail preview" />
                   </div>
                 )}
                 <div className="admin-drop-file">
@@ -585,17 +601,19 @@ export default function JerseyUpload() {
                 <h2 id="library-title" className="admin-tile-title">Published jersey designs</h2>
                 <p className="admin-tile-desc">Every design here appears in the public catalog and 3D viewer.</p>
               </div>
-              <span className="admin-library-count">{String(items.length).padStart(2, "0")} total</span>
+              <span className="admin-library-count">{String(total).padStart(2, "0")} total</span>
             </div>
 
-            {items.length === 0 ? (
+            {loading ? (
+              <div className="admin-empty">Loading designs...</div>
+            ) : items.length === 0 ? (
               <div className="admin-empty">
                 <strong>No designs yet</strong>
                 Upload your first jersey design using the form above. It will show up here once published.
               </div>
             ) : (
               <div className="admin-list" role="list">
-                {items.slice(library.start, library.end).map((d) => (
+                {items.map((d) => (
                   <article
                     key={d.id}
                     className={`admin-list-item ${editingId === d.id ? "is-editing" : ""}`}
@@ -603,9 +621,10 @@ export default function JerseyUpload() {
                   >
                     <img
                       className="admin-list-thumb"
-                      src={d.thumb || d.image || "/hero-poster.svg"}
+                      src={cloudinaryThumbnail(d.thumb || d.image || "/hero-poster.svg")}
                       alt={d.title}
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="admin-list-body">
                       <p className="admin-list-title" title={d.title}>{d.title}</p>
@@ -652,9 +671,9 @@ export default function JerseyUpload() {
               page={library.page}
               pageCount={library.pageCount}
               onChange={library.setPage}
-              total={items.length}
-              from={items.length === 0 ? 0 : library.start + 1}
-              to={library.end}
+              total={total}
+              from={total === 0 ? 0 : library.start + 1}
+              to={loading ? library.start : library.end}
               label="designs"
             />
           </section>
