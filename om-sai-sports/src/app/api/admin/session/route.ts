@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseServer } from "@/lib/supabaseServer";
 
 const COOKIE = "oss_admin";
+
+async function isAllowedAdmin(email: string) {
+  if (!email) return false;
+  if (!supabaseServer) return true; // No server key: Supabase RLS is still the write gate.
+  const { data, error } = await supabaseServer.from("admin_users").select("email");
+  if (error) return true; // Allowlist not installed yet: keep legacy Supabase Auth behavior.
+  return (data ?? []).some((row) => String(row.email).toLowerCase() === email.toLowerCase());
+}
 
 function getServerSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -44,6 +53,13 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: error?.message || "Invalid login." }, { status: 401 });
       }
       userEmail = data.user.email ?? email;
+    }
+
+    if (!(await isAllowedAdmin(userEmail))) {
+      return NextResponse.json(
+        { error: "This account is not authorized as an admin." },
+        { status: 403 },
+      );
     }
 
     const res = NextResponse.json({ ok: true, email: userEmail });

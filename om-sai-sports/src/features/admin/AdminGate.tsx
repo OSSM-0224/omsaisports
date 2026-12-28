@@ -25,11 +25,18 @@ export default function AdminGate({ children }: { children: (session: Session) =
       setSession(data.session);
       if (data.session?.access_token) {
         // Re-establish the middleware/API cookie from the persisted Supabase session.
-        await fetch("/api/admin/session", {
+        const res = await fetch("/api/admin/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ accessToken: data.session.access_token }),
-        }).catch(() => {});
+        }).catch(() => null);
+        if (res && !res.ok) {
+          await supabase.auth.signOut();
+          if (mounted) {
+            setSession(null);
+            setMsg("This account is not authorized as an admin.");
+          }
+        }
       }
       if (mounted) setReady(true);
     })();

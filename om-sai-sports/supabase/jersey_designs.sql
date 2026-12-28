@@ -1,4 +1,5 @@
--- Jersey designs shown in cards + 3D viewer. Run in Supabase SQL Editor.
+-- Jersey designs shown in cards + 3D viewer.
+-- Run in Supabase SQL Editor after supabase/admin_users.sql (defines public.is_admin()).
 create table if not exists public.jersey_designs (
   id uuid primary key default gen_random_uuid(),
   design_id text unique not null,
@@ -31,17 +32,23 @@ create policy "Public can read jersey designs" on public.jersey_designs
 for select to anon, authenticated
 using (true);
 
-create policy "Admin can insert jersey designs" on public.jersey_designs
+drop policy if exists "Admin can insert jersey designs" on public.jersey_designs;
+drop policy if exists "Admin insert jersey_designs" on public.jersey_designs;
+create policy "Admin insert jersey_designs" on public.jersey_designs
 for insert to authenticated
-with check (true);
+with check (public.is_admin());
 
-create policy "Admin can update jersey designs" on public.jersey_designs
+drop policy if exists "Admin can update jersey designs" on public.jersey_designs;
+drop policy if exists "Admin update jersey_designs" on public.jersey_designs;
+create policy "Admin update jersey_designs" on public.jersey_designs
 for update to authenticated
-using (true)
-with check (true);
+using (public.is_admin())
+with check (public.is_admin());
 
-create policy "Admin can delete jersey designs" on public.jersey_designs
+drop policy if exists "Admin can delete jersey designs" on public.jersey_designs;
+drop policy if exists "Admin delete jersey_designs" on public.jersey_designs;
+create policy "Admin delete jersey_designs" on public.jersey_designs
 for delete to authenticated
-using (true);
+using (public.is_admin());
 
 create index if not exists jersey_designs_created_at_idx on public.jersey_designs(created_at desc);

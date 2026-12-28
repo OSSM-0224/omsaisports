@@ -141,17 +141,23 @@ Runtime jersey models live in `public/models/` (GLB). They are large (tens of MB
 
 `src/middleware.ts` redirects `/admin` to `/admin/jersey-upload` and sends signed-out visitors to the login screen.
 
-**Security note:** the `oss_admin` cookie is a simple UI gate, not a signed session. The real write protection is Supabase RLS. Before production, disable public signups and tighten `jersey_designs` policies to the single admin email. Everyone authenticated currently has write access to that table in `supabase/jersey_designs.sql`.
+**Security note:** the `oss_admin` cookie is a simple UI gate, not a signed session. The real write protection is Supabase RLS, scoped to the emails in `public.admin_users` via `public.is_admin()`. `/api/admin/session` checks the same allowlist before setting the cookie. Keep public signups disabled in Supabase.
 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. In the SQL Editor, run both:
+2. In the SQL Editor, run in this order:
+   - `supabase/admin_users.sql` - admin allowlist (`public.admin_users`, `public.is_admin()`) and email-scoped RLS policies for all admin tables.
    - `supabase/schema.sql` - legacy `designs` table plus the single-row `site_settings` table.
    - `supabase/jersey_designs.sql` - the active archive table used by `/designs`, the 3D viewer and the admin.
-3. Replace `YOUR_ADMIN_EMAIL@example.com` in `schema.sql` with the real admin email. For `jersey_designs.sql`, replace `for insert/update/delete to authenticated` policies with email-scoped checks before launch.
-4. Create the admin user under **Authentication > Users**. Disable public signups after creating it.
-5. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env`.
+   - `supabase/regular_customers.sql`, `supabase/invoices.sql` - regular customer portal and invoice desk.
+3. Create each admin user under **Authentication > Users** with email + password, using an email listed in `public.admin_users`:
+   - `omsaisports1975@gmail.com` (phone `9920200218` for reference)
+   - `yashmhatre1975@gmail.com` (phone `9920200218` for reference)
+4. Disable public signups after creating the admin users.
+5. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to `.env`.
+
+To add another admin later: create the Supabase Auth user (email + password), then run `insert into public.admin_users (email, phone) values ('new-admin@example.com', 'phone');` in the SQL Editor. Phone is for reference only; login uses email + password.
 
 Public visitors can read designs. Never expose a Supabase service-role key in this frontend.
 
@@ -183,7 +189,7 @@ The unsigned preset is public by design. Restrict allowed formats, size and fold
 ## ⚠️ Notes before production
 
 - Replace remaining demo/seed content and confirm phone, email, WhatsApp number and factory address in `src/lib/config.ts` and `.env`.
-- Disable Supabase public signups and restrict `jersey_designs` RLS to the admin account.
+- Disable Supabase public signups and keep `public.admin_users` limited to trusted admin emails.
 - Compress the GLB models and any hero video, and add Cloudinary delivery transformations.
 - The legacy `designs` table and `src/lib/data.ts` seed data are still used by some detail-page fallbacks; the live archive is driven by `jersey_designs` + `public/designs/manifest.json`.
 - There is no automated test suite yet. Run `npm run typecheck` and `npm run build` before every deploy.
