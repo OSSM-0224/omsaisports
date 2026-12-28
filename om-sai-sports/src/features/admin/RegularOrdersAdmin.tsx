@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Bell, BellRing, LogOut, RefreshCw, Shirt } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { cloudinaryThumbnail } from "@/lib/cloudinary";
 import AdminGate from "./AdminGate";
 import AdminNav from "./AdminNav";
 import Pagination, { usePagination } from "@/components/Pagination";
@@ -30,6 +31,13 @@ type PushStatus = {
   configured: boolean;
   publicKey: string;
   subscriptions: number;
+};
+
+type LoadOptions = {
+  quiet?: boolean;
+  announce?: boolean;
+  page?: number;
+  poll?: boolean;
 };
 
 type MsgTone = "neutral" | "success" | "error";
@@ -76,6 +84,8 @@ export default function RegularOrdersAdmin() {
 
 function OrdersScreen() {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [total, setTotal] = useState(0);
+  const [newCount, setNewCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [msg, setMsg] = useState("");
@@ -87,7 +97,10 @@ function OrdersScreen() {
   const knownIdsRef = useRef<Set<string>>(new Set());
   const initializedRef = useRef(false);
   const deviceSubscribedRef = useRef(false);
-  const pager = usePagination(orders.length, ORDERS_PAGE_SIZE);
+  const pager = usePagination(total, ORDERS_PAGE_SIZE);
+  const pageRef = useRef(pager.page);
+  const lastLoadedPageRef = useRef(1);
+  pageRef.current = pager.page;
 
   function setMessage(tone: MsgTone, text: string) {
     setMsgTone(tone);
@@ -115,27 +128,37 @@ function OrdersScreen() {
     }
   }
 
-  function applyOrders(nextOrders: Order[], announce: boolean) {
+  function announceOrders(nextOrders: Order[], announce: boolean) {
     const prevIds = knownIdsRef.current;
     const fresh = announce && initializedRef.current ? nextOrders.filter((o) => !prevIds.has(o.id)) : [];
     knownIdsRef.current = new Set(nextOrders.map((o) => o.id));
     initializedRef.current = true;
-    setOrders(nextOrders);
     if (fresh.length > 0) {
       setMessage("success", `${fresh.length} new order${fresh.length === 1 ? "" : "s"} received.`);
       showLocalNotification(fresh);
     }
   }
 
-  async function load(options: { quiet?: boolean; announce?: boolean } = {}) {
-    const { quiet = false, announce = false } = options;
+  async function load(options: LoadOptions = {}) {
+    const { quiet = false, announce = false, poll = false, page = poll ? 1 : pageRef.current } = options;
     if (quiet) setRefreshing(true);
     else setLoading(true);
     try {
-      const res = await fetch("/api/admin/regular/orders", { cache: "no-store" });
+      const res = await fetch(`/api/admin/regular/orders?page=${page}&pageSize=${ORDERS_PAGE_SIZE}`, {
+        cache: "no-store",
+      });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Could not load orders.");
-      applyOrders((json.orders || []) as Order[], announce);
+      const nextOrders = (json.orders || []) as Order[];
+      setTotal(Number(json.total ?? nextOrders.length));
+      setNewCount(Number(json.newCount ?? nextOrders.filter((o) => o.status === "new").length));
+      if (page === pageRef.current) {
+        announceOrders(nextOrders, announce);
+        setOrders(nextOrders);
+      } else if (poll) {
+        // Poll checks the newest page for alerts without replacing the page being viewed.
+        announceOrders(nextOrders, announce);
+      }
     } catch (err) {
       if (!quiet) setMessage("error", err instanceof Error ? err.message : "Could not load orders.");
     } finally {
@@ -175,12 +198,12 @@ function OrdersScreen() {
     void syncPushState();
 
     const interval = window.setInterval(() => {
-      if (document.visibilityState === "visible") void load({ quiet: true, announce: true });
+      if (document.visibilityState === "visible") void load({ quiet: true, announce: true, poll: true });
     }, 20000);
 
     const onWake = () => {
       if (document.visibilityState !== "visible") return;
-      void load({ quiet: true, announce: true });
+      void load({ quiet: true, announce: true, poll: true });
       void syncPushState();
     };
 
@@ -194,7 +217,12 @@ function OrdersScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const newCount = orders.filter((o) => o.status === "new").length;
+  useEffect(() => {
+    if (lastLoadedPageRef.current === pager.page) return;
+    lastLoadedPageRef.current = pager.page;
+    void load({ page: pager.page });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pager.page]);
 
   useEffect(() => {
     document.title =
@@ -217,6 +245,9 @@ function OrdersScreen() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Could not update.");
+      const previousStatus = orders.find((o) => o.id === id)?.status;
+      if (previousStatus === "new" && status !== "new") setNewCount((count) => Math.max(0, count - 1));
+      if (previousStatus !== "new" && status === "new") setNewCount((count) => count + 1);
       setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
       setMessage("success", "Order status updated.");
     } catch (err) {
@@ -351,7 +382,7 @@ function OrdersScreen() {
             </div>
             <div className="admin-hero-meta">
               <div className="admin-meta-pill"><strong>{newCount}</strong> new</div>
-              <div className="admin-meta-pill"><strong>{orders.length}</strong> total</div>
+              <div className="admin-meta-pill"><strong>{total}</strong> total</div>
             </div>
           </section>
 
@@ -408,7 +439,7 @@ function OrdersScreen() {
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                       <div className="admin-order-jersey-thumb">
                         {order.jersey?.image_url ? (
-                          <img src={order.jersey.image_url} alt={order.jersey.name} loading="lazy" />
+                          <img src={cloudinaryThumbnail(order.jersey.image_url)} alt={order.jersey.name} loading="lazy" decoding="async" />
                         ) : (
                           <div className="admin-order-jersey-empty"><Shirt size={22} /></div>
                         )}
@@ -449,7 +480,7 @@ function OrdersScreen() {
                   </div>
                 </article>
               ))}
-              {loading && orders.length === 0 ? <div className="admin-empty">Loading orders...</div> : null}
+              {loading && orders.slice(pager.start, pager.end).length === 0 ? <div className="admin-empty">Loading orders...</div> : null}
               {!loading && orders.length === 0 ? <div className="admin-empty">No orders yet. New orders from any customer link will appear here.</div> : null}
             </div>
 
@@ -457,8 +488,8 @@ function OrdersScreen() {
               page={pager.page}
               pageCount={pager.pageCount}
               onChange={pager.setPage}
-              total={orders.length}
-              from={orders.length === 0 ? 0 : pager.start + 1}
+              total={total}
+              from={total === 0 ? 0 : pager.start + 1}
               to={pager.end}
               label="orders"
             />

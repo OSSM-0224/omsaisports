@@ -152,7 +152,7 @@ Runtime jersey models live in `public/models/` (GLB). They are large (tens of MB
    - `supabase/jersey_designs.sql` - the active archive table used by `/designs`, the 3D viewer and the admin.
    - `supabase/regular_customers.sql`, `supabase/invoices.sql` - regular customer portal and invoice desk.
 3. Create each admin user under **Authentication > Users** with email + password, using an email listed in `public.admin_users`:
-   - `omsaisports1975@gmail.com` (phone `9920200218` for reference)
+   - `ommmhatre379@gmail.com` (phone `9920200218` for reference)
    - `yashmhatre1975@gmail.com` (phone `9920200218` for reference)
 4. Disable public signups after creating the admin users.
 5. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to `.env`.

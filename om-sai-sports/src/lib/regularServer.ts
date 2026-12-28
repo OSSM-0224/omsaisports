@@ -306,16 +306,37 @@ export async function deleteCustomerJersey(id: string) {
   if (error) throw new Error(error.message);
 }
 
-export async function listAdminOrders() {
+export type AdminOrdersPage = {
+  orders: RegularOrderWithDetails[];
+  total: number;
+  newCount: number;
+};
+
+/** Fetch one page of orders plus lightweight totals (no full-history download). */
+export async function listAdminOrders(page = 1, pageSize = 10): Promise<AdminOrdersPage> {
   const db = getSupabaseServer();
-  const { data: orders, error } = await db
-    .from("regular_orders")
-    .select(ORDER_FIELDS)
-    .order("created_at", { ascending: false })
-    .limit(200);
+  const safePage = Math.max(1, Number.isFinite(page) ? Math.floor(page) : 1);
+  const safeSize = Math.max(1, Math.min(50, Number.isFinite(pageSize) ? Math.floor(pageSize) : 10));
+  const from = (safePage - 1) * safeSize;
+
+  const [{ data: orders, count, error }, { count: newCount, error: countError }] = await Promise.all([
+    db
+      .from("regular_orders")
+      .select(ORDER_FIELDS, { count: "exact" })
+      .order("created_at", { ascending: false })
+      .range(from, from + safeSize - 1),
+    db
+      .from("regular_orders")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "new"),
+  ]);
   if (error) throw new Error(error.message);
+  if (countError) throw new Error(countError.message);
+
+  const total = count ?? 0;
+  const totalNew = newCount ?? 0;
   const orderList = (orders as RegularOrder[] | null) ?? [];
-  if (orderList.length === 0) return [] as RegularOrderWithDetails[];
+  if (orderList.length === 0) return { orders: [] as RegularOrderWithDetails[], total, newCount: totalNew };
 
   const customerIds = [...new Set(orderList.map((o) => o.customer_id))];
   const jerseyIds = [...new Set(orderList.map((o) => o.jersey_id))];
@@ -329,13 +350,22 @@ export async function listAdminOrders() {
 
   const customerMap = new Map(((customers as any[]) ?? []).map((c) => [c.id, c]));
   const jerseyMap = new Map(((jerseys as any[]) ?? []).map((j) => [j.id, j]));
-  const playersList = ((players as RegularOrderPlayer[] | null) ?? []);
-  return orderList.map((o) => ({
-    ...o,
-    customer: customerMap.get(o.customer_id) ?? null,
-    jersey: jerseyMap.get(o.jersey_id) ?? null,
-    players: playersList.filter((p) => p.order_id === o.id),
-  }));
+  const playersByOrder = new Map<string, RegularOrderPlayer[]>();
+  for (const player of ((players as RegularOrderPlayer[] | null) ?? [])) {
+    const list = playersByOrder.get(player.order_id);
+    if (list) list.push(player);
+    else playersByOrder.set(player.order_id, [player]);
+  }
+  return {
+    orders: orderList.map((o) => ({
+      ...o,
+      customer: customerMap.get(o.customer_id) ?? null,
+      jersey: jerseyMap.get(o.jersey_id) ?? null,
+      players: playersByOrder.get(o.id) ?? [],
+    })),
+    total,
+    newCount: totalNew,
+  };
 }
 
 export async function updateAdminOrder(id: string, input: { status?: unknown; admin_note?: unknown }) {

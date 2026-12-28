@@ -31,10 +31,10 @@ $$;
 revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated, service_role;
 
--- The two authorized admin accounts. Add more rows (and matching Supabase Auth users)
+-- The authorized admin accounts. Add more rows (and matching Supabase Auth users)
 -- to grant additional admins access.
 insert into public.admin_users (email, phone) values
-  ('omsaisports1975@gmail.com', '9920200218'),
+  ('ommmhatre379@gmail.com', '7506380156'),
   ('yashmhatre1975@gmail.com', '9920200218')
 on conflict (email) do update set phone = excluded.phone;
 
